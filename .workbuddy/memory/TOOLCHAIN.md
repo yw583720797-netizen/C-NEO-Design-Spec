@@ -132,3 +132,15 @@
   前-稿差分×6 / 後-稿差分×6，並畫一條全高紅虛線＝正文左緣（`CNEO_LEFT_CSS=360`）。
   裁切盒用 **css 座標**（同 `node_at.py`，內部乘 S）。印出該盒內的 MAE 前後對比。
   輸出 `_qa/ba_<tag>_list.png`。實例：`2-2` 該盒 MAE 11.25 → 4.47，`1358-1091` 23.77 → 17.88。
+- `qa_tidy.py [--list|--purge]`：**整理 `_qa/` 根目錄**。保留清單**從記憶文件與 `tools/*`
+  推導**（硬約定 35），支援 `<tag>` 通配寫法；`*_profile`（Chrome user-data-dir）一律歸檔。
+  默認搬到 `_qa/_archive_<日期>/`（可逆）；`--purge` 才真刪（`cmd //c "rd /s /q"`，見硬約定 40）。
+  2026-10-08 結果：保留 34 項 / 歸檔 249 項（76 MB、920 檔）。
+
+## git（2026-10-08 起）
+- 分支 `main`，首個提交 `6365582`；`.gitignore` 有完整取捨註解（見硬約定 45~47）。
+- 只看「這次改了什麼」：`git status --short`；**大目錄是否漏入庫**複查：
+  `git ls-files | grep -E "^(site/assets/fig/|\.figma/(raw|refs|shots)/|_qa/)"`（要空）。
+- 入庫 **260 檔 / 11.3 MB**（專案本體 1.3 GB）。`_backup/` 的快照職責已交給 git。
+- 妙搭那份是**另一個**倉庫（`_miaoda/repo`，分支 `sprint/default`），兩者互不相干；
+  發布流程見 `MIAODA.md`。
