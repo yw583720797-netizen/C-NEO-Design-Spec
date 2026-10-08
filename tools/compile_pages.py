@@ -45,12 +45,60 @@ warnings = []
 img_missing = set()
 
 
+STYLE_FIXES = os.path.join(ROOT, ".figma", "style_fixes.json")
+
+
+def _apply_style_fixes(root):
+    """套用 `.figma/style_fixes.json` 的「實例級意外覆蓋」還原（見該檔 _note）。
+
+    Figma 的組件實例可以單獨覆蓋文字樣式，設計稿裡難免留下改到一半的殘留
+    —— 同一個組件節點展開出來的十幾個實例裡，冒出一兩個字號/行距/顏色不同
+    的。這種東西在 REST 回傳裡看不出來（每個實例都是完整的 style，沒有
+    「這是覆蓋」的標記），只能靠「同頁同組件、多數派為預設」推出來。
+    修正在這裡做而不是改 `.figma/raw/`：raw 是 Figma 快照，重跑
+    fetch_frames.py 會被覆蓋，而這份表會一直被讀。
+    查證工具：`tools/verify_style_fixes.py`（全站掃同頁同組件的樣式分歧）。
+    """
+    try:
+        raw = json.load(open(STYLE_FIXES, encoding="utf-8"))
+    except (OSError, ValueError):
+        return root
+    fixes = {k: v for k, v in raw.items() if not k.startswith("_")}
+    if not fixes:
+        return root
+    hit = []
+
+    def walk(n):
+        f = fixes.get(n.get("id"))
+        if f:
+            hit.append(n.get("id"))
+            st = n.setdefault("style", {})
+            for k in ("fontSize", "lineHeightPx", "fontWeight"):
+                if k in f:
+                    st[k] = f[k]
+            if f.get("color"):
+                c = f["color"].lstrip("#")
+                r, g, b = (int(c[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+                for fl in n.get("fills") or []:
+                    if fl.get("type") == "SOLID":
+                        fl["color"] = {"r": r, "g": g, "b": b, "a": 1.0}
+                        fl.pop("boundVariables", None)
+        for k in n.get("children") or []:
+            walk(k)
+
+    walk(root)
+    missing = sorted(set(fixes) - set(hit))
+    if missing:
+        print("  [style_fixes] 未命中: %s" % ", ".join(missing))
+    return root
+
+
 def load(tag):
     for base, pre in ((FRAMES, ""), (RAW, "tree_")):
         p = os.path.join(base, pre + tag + ".json")
         if os.path.exists(p):
             d = json.load(open(p, encoding="utf-8"))
-            return list(d["nodes"].values())[0]["document"]
+            return _apply_style_fixes(list(d["nodes"].values())[0]["document"])
     raise SystemExit("not found " + tag)
 
 

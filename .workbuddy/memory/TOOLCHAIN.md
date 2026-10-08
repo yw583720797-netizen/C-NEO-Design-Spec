@@ -136,6 +136,13 @@
   推導**（硬約定 35），支援 `<tag>` 通配寫法；`*_profile`（Chrome user-data-dir）一律歸檔。
   默認搬到 `_qa/_archive_<日期>/`（可逆）；`--purge` 才真刪（`cmd //c "rd /s /q"`，見硬約定 40）。
   2026-10-08 結果：保留 34 項 / 歸檔 249 項（76 MB、920 檔）。
+- `verify_style_fixes.py [--all] [--fixes F]`：**掃「同頁同組件實例」的文字樣式分歧**，
+  並對帳 `.figma/style_fixes.json`。Figma 的實例覆蓋在 REST 裡沒有標記，這是唯一能
+  自動揪出「設計稿改到一半的殘留」的判據（見硬約定 48）。默認只報 ≥3 個實例的組
+  （2 個實例時多數派不可靠），`--all` 全報。退出碼 1 ＝有未入表的分歧，可接 CI。
+  它只報告、不改任何東西；`compile_pages.py` 的 `load()` 才是套用修正的地方。
+- `compile_pages.py` 的 `load()` 新增 `_apply_style_fixes()`：讀
+  `.figma/style_fixes.json` 還原實例覆蓋（硬約定 49）。未命中的 key 會印警告。
 
 ## git（2026-10-08 起）
 - 分支 `main`，首個提交 `6365582`；`.gitignore` 有完整取捨註解（見硬約定 45~47）。
