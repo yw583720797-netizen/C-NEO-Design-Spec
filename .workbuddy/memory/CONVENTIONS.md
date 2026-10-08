@@ -265,18 +265,30 @@
     **注意 H1 是外殼 `.banner__title` 渲的，不走編譯器** —— 編譯器補了 `text_stroke_css()`
     也治不到它，得同時改 `app.css`。
 
-55. **Figma 的 `blendMode` 全程沒被讀**（`compile_pages.py` 0 處引用）。
-    渲染節點上：`effect.blendMode` **OVERLAY 2658 / MULTIPLY 98**、
-    `fill.blendMode` **LUMINOSITY 616**，涉及 33 頁。
-    後果：這些投影按 normal 疊 → **偏重**；這些填充按 normal 畫 → 疊色不對。
-    這是目前最大的一塊未實現面（用戶早先抱怨的「投影太大了」很可能是它）。
+55. **Figma 的 `blendMode` 全程沒被讀**（`compile_pages.py` 0 處引用）——
+    **但這不是缺口，別去做**（2026-10-08 量化後翻案，推翻本文原結論）：
+    · **必須按「可見鏈」統計**：`effect.OVERLAY 2658` 與 `fill.LUMINOSITY 616`
+      全在**隱藏節點**上，可見影響面是 **0**；真正可見的只有
+      `effect.DROP_SHADOW:MULTIPLY` **98** 處、`stroke.SOLID:LUMINOSITY` **136** 處。
+      工具：`tools/blend_audit.py`。
+    · 陰影 MULTIPLY 與 NORMAL 的差 = `α·Cs·(1−Cb)`。這些陰影落在 #F9F9FB 上
+      （Cb≈0.97）→ **≤0.4/255**，肉眼不可見（`tools/blend_probe.py` 實測印證）。
+    · `stroke.LUMINOSITY` 只有兩色：`#FFFFFF`（白→白，數學上等於 NORMAL）與
+      `#D4F4F4`（每頁 1~2 處、僅 0.47px 寬，只改色度 ~10/255）。
+    · 教訓：**「沒實現」≠「看得出差」**，先算「可見影響面 × 每處的像素後果」再排優先級。
 
-56. **`cornerSmoothing` 沒被讀** —— Figma 用 iOS 式超橢圓（squircle），
-    CSS `border-radius` 是正圓。本站 **3425 個節點 / 33 頁** 是 `cornerSmoothing=1.0`
-    （r=11.4 側欄膠囊、r=12 一級項、r=26 卡片、r=30 頂欄）。
-    量法 `tools/corner_probe.py`（逐行次像素找形狀左邊界）→ 平均輪廓偏差 **1.39 CSS px**，
-    8× 放大肉眼可辨。**Chrome 154 已支持 `corner-shape: squircle`**，是乾淨的修法；
-    別用 `clip-path`（會把 `box-shadow` 一起裁掉）。
+56. **`cornerSmoothing` 沒被讀**（Figma 用 iOS 式超橢圓，CSS `border-radius` 是正圓）——
+    **但收益遠比看上去小，暫不做**（2026-10-08 標定後降級）：
+    · 可見鏈上只有 **996 個節點 / 33 頁**（不是 3425，那個數含隱藏件）；
+      r=12 有 521 個、r=26 有 198、r=11.4 有 173、r=30 有 96。
+    · `tools/corner_ab.py` 掃過 round / superellipse(2.5 / 3 / 3.5) / squircle：
+      **正圓的區域 MAE 最低（0.80）**，任何超橢圓都更差；round 與 squircle 的
+      差異最大只有 **12.77/255**、只涉及 **0.039% 的像素**（對比度太低看不出來）。
+    · 換算下來稿的超橢圓程度 ≈ n=2.17，**離正圓極近**。
+      Chrome 154 確實支持 `corner-shape: squircle`（`CSS.supports` 為真），
+      但沒有收益 —— 等以後有更高倍率的稿再重估。
+    · 附註：`corner_probe.py` 報的「平均輪廓偏差 1.39 CSS px」是**邊界位置**的差，
+      不等於強度差 —— 白卡疊白底時，邊界挪 3px 只讓像素差 13/255。
 
 57. **同字體同字號下，Chrome 的大號字比 Figma 渲得細**：
     48px 時 400/500 都缺 **~15%** 墨量；14~24px 只差 0~2%。
@@ -297,6 +309,42 @@
     · 影子站點截圖與批量 QA **不能並發**（共用 `_qa/chrome_profile`，Chrome exit=21）；
       建影子站點用 `copytree('site', …)` ＋ `git show HEAD:site/assets/css/app.css` 寫回舊樣式，
       比用舊產物目錄可靠。
+
+60. **banner 副標題的行高要按頁還原**（2026-10-08 的實修，收益最大的一條）。
+    稿裡 31 頁是 `19/32`，但 `1080-282` 是 `19/28.5`、`809-197` 是 `19/26`。
+    `.banner__sub` 走 CSS token（`--t-intro: 19/32`）只能寫一個值 → 那 2 頁每行多
+    3.5px，**第 5 行累積偏移 16px**，正是 `hotspot.py` 上密度最高的熱點（密度 96.8）。
+    修法：`extract_banner()` 一併取副標題的 `lineHeightPx` → 寫進 `_index.json` 的
+    `subLh` → `app.js` 渲染時給 `.banner__sub` 寫 inline `line-height`。
+    效果（同批次影子站點對照）：副標題區 MAE **−19.4%**、全頁 **−9.0%**、全站零回歸。
+
+61. **「行數相同但 y 逐行遞增偏移」= 行高問題，不是折行問題。**
+    段落之間的「空行」來自 `\n\n`，Chrome 的 `white-space: pre-line` **會保留**它
+    （不會折成一個），別先入為主往那邊查。
+    診斷順序：先看**行數**（不同 → 折行/換行）→ 再看**行距**（不同 → line-height）
+    → 最後才看 x（同 x 不同寬 → 字距/字寬）。工具 `tools/line_probe.py`。
+
+62. **「墨量偏輕」≠「該加粗」。** `tools/text_metrics.py` 報側欄一級項墨量比 0.928
+    （偏輕 7%），但同口徑 A/B（`--t-nav` 400 vs 500）顯示 **400 的 MAE 反而更小**
+    （側欄文字帶 8.371 vs 8.487）。墨量是總量指標，加粗補墨量的同時會讓筆畫形狀偏離稿面。
+    `tokens.css` 裡「實測 400 更貼合稿面，故取 400」那條註釋是對的 —— **不要再翻**。
+
+63. **全站誤差熱點幾乎全在 TEXT 上**（`tools/hotspot.py`：熱點密度 75~97，
+    而全頁 MAE 只有 1.6~8.6）。所以「細節不足」優先查文字，順序是
+    **行高/行數 → 墨色（fill 的 alpha/opacity）→ 字重**。
+    內容區文字排版本身是準的（墨量比 0.98~1.00），別瞎改。
+
+64. **兩套 MAE 口徑不可混用**：
+    · `qa_all.py` / `diff_page.py` → `|a-b|.max(axis=2).mean()`（**最大通道差**）；
+    · `hotspot.py` / `line_probe.py` / 手算 → 亮度差（`0.299R+0.587G+0.114B`）。
+    同一頁同一狀態下兩者差約 **25%**（1.81 vs 1.44）。引用任何絕對值前先確認它出自哪一套；
+    **做前後對照時兩邊必須同一套、同一 budget**（`qa_all` 用 `shot(..., 12000)`）。
+
+65. **判斷「改動是否真的有效」要做同批次對照**：`qa_all.py` 的絕對值會因截圖參數
+    （budget、scrollbars）與渲染時序而漂移，直接比較不同批次的 MAE 會得出相反結論
+    （本輪就出現過「qa_all 說變差 1.58→1.81，同批次影子站點卻顯示變好 −9%」）。
+    標準做法：`cp -r site _qa/site_xxx` ＋ `git show HEAD:<file>` 寫回舊版，
+    兩邊各截一張、同一個腳本算區域 MAE（`_qa/sub_before.png` / `sub_after.png`）。
 
 ## 站點外殼要點
 - `.stage` 用 `overflow: clip`（不是 hidden，否則 sticky 全失效）；寬度不足 1920 時用

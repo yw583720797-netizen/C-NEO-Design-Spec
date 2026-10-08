@@ -574,7 +574,11 @@
       icon.style.display = 'none';
     }
     $('.banner__title').textContent = p.title || '';
-    $('.banner__sub').textContent = (p.sub || '').replace(/\u2028/g, '\n');
+    var subEl = $('.banner__sub');
+    subEl.textContent = (p.sub || '').replace(/\u2028/g, '\n');
+    /* banner 副標題的行高按頁還原：稿中多數頁 19/32，但 1080-282 與 809-197 是
+       19/28.5。CSS token 只能寫一個值，差 3.5px 多行就整段累積位移（第 5 行差 16px）。 */
+    subEl.style.lineHeight = p.subLh ? (p.subLh + 'px') : '';
   }
 
   function renderCompiled(tag) {

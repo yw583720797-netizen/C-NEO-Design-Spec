@@ -182,3 +182,46 @@ $PY tools/detail_evidence.py                               # 出「設計稿/修
 - `shell_attr` 在 1:1 頁（S=2）上，**外殼誤差密度是內容區的 2~10 倍**（頂欄 ~4.6 vs 內容 0.45）。
 - `text_metrics` 讀 `.figma/shots/p_<tag>.png`；`qa_all.py` 只寫 `q_*`，**跑完要手動複製**。
 - 字重是否還原：看**墨量比**（目標 1.00±0.03）。墨跡外接框寬度對不上才是字距/字號問題。
+
+## 誤差定位 / 排版診斷（2026-10-08 第二輪，全部只讀 `site/`）
+第一輪那一組（`err_attr` / `shell_attr` / `text_metrics`…）回答的是「差在哪一類區域」；
+這一組回答**「這一頁上具體哪幾塊最不像、為什麼」**——「乍看一樣、細節不足」用它。
+
+```bash
+PY=C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe
+$PY tools/hotspot.py <tag…|--all> --top 8 [--sheet] [--json out.json]
+#  滑窗絕對差積分 → top-N 熱點 → 回畫板 JSON 查該座標上的節點名/尺寸。
+#  --sheet 出「設計稿 | 實拍」並排圖（_qa/hotspot_<tag>.png），一眼看到問題。
+#  站內現狀：熱點幾乎全是 TEXT，密度 75~97（全頁 MAE 才 1.6~8.6）。
+
+$PY tools/line_probe.py <tag> [--name 副标题] [--image out.png]
+#  逐行比對一個 TEXT 節點：行數、每行的 y 帶 + 墨跡 x0..x1 + Δ。
+#  **診斷排版差異的順序：行數 → 行距(y) → x/寬度。**
+#  --image 出「設計稿 | 實拍 | 差異(×4 反相)」三聯 + 行高參考線。
+
+$PY tools/font_audit.py [--tag X]
+#  設計稿全部 TEXT 的 (字號, 行高, 字重, 字族) 組合按次數排序，並與 tokens.css 的
+#  `--t-*` 表逐條對照，直接指出「字號同但行高不同」。查「外殼文字是不是寫錯了」用這個。
+
+$PY tools/blend_audit.py [--detail] [--json out.json]
+#  混合模式影響面審計：**按可見鏈拆分**（節點可見 ∧ paint 可見 ∧ 祖先可見）。
+#  含隱藏件會虛高一個數量級 —— overlay 2658 可見數其實是 0。
+
+$PY tools/blend_probe.py <tag…>
+#  量 blendMode 的實際像素後果：陰影環帶的 |Δ亮度| 與理論值 α·Cs·(1−Cb)；
+#  描邊另量**色度**(R−B) —— LUMINOSITY 換掉的是色度，用亮度量會漏報。
+
+$PY tools/corner_ab.py <tag> --vals "round,superellipse(3),squircle"
+#  超橢圓圓角標定：造影子站點、逐檔注入 corner-shape、量圓角輪廓偏差。
+#  注意 bash 要把含括號的值**整體加引號**，否則報 syntax error near `(`。
+
+$PY tools/corner_view.py <tag> [--n 4] [--zoom 5]
+#  用 |round − squircle| 的差異圖找「看得見的角」再放大四聯 ——
+#  直接挑圓角節點會挑到白卡疊白底、對比度不足看不出來。
+```
+
+判讀要點：
+- **口徑**：本組工具與手算用**亮度差**；`qa_all.py` / `diff_page.py` 用**最大通道差**。
+  同頁差 ~25%，不可混引。
+- **改動是否有效**要看同批次影子站點對照，別比不同批次的 `qa_all` 絕對值。
+- 每頁 `qa_all` 後 `.figma/shots/p_<tag>.png` 不會自動更新，本組工具讀的是 `p_`。

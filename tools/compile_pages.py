@@ -1024,7 +1024,7 @@ def _emit(node, parent_org, depth, html):
 
 # ---------------------------------------------------------------- 提取 banner 文案
 def extract_banner(doc):
-    res = {"title": None, "sub": None, "icon": None, "w": 1920}
+    res = {"title": None, "sub": None, "subLh": None, "icon": None, "w": 1920}
     for c in doc.get("children", []):
         if str(c.get("name")) != "banner组合":
             continue
@@ -1038,6 +1038,10 @@ def extract_banner(doc):
                         res["title"] = txt
                     elif nm == "副标题" and not res["sub"]:
                         res["sub"] = txt
+                        # banner 副標題的行高：31 頁是 19/32，但 1080-282 與 809-197
+                        # 是 19/28.5。差 3.5px 單行看不出，多行就整段累積位移
+                        # （第 5 行差 16px）——hotspot 上密度最高的熱點就來自這裡。
+                        res["subLh"] = (k.get("style") or {}).get("lineHeightPx")
                 # banner 底图：背景图.bg（静态底）优先，取不到再看 视频.bg
                 if k.get("type") == "RECTANGLE" and nm == "bg" and not res.get("bg"):
                     u, ref, mode = node_image(k)
@@ -1185,6 +1189,8 @@ def compile_one(tag, order):
         "h": H,
         "title": b.get("title") or doc.get("name"),
         "sub": b.get("sub") or "",
+        # banner 副標題的行高（見 extract_banner 的註釋）；空 = 用 CSS token 的預設值
+        "subLh": b.get("subLh"),
         "icon": b.get("icon"),
         "icon_w": b.get("icon_w"),
         "icon_h": b.get("icon_h"),
