@@ -142,7 +142,16 @@
   （2 個實例時多數派不可靠），`--all` 全報。退出碼 1 ＝有未入表的分歧，可接 CI。
   它只報告、不改任何東西；`compile_pages.py` 的 `load()` 才是套用修正的地方。
 - `compile_pages.py` 的 `load()` 新增 `_apply_style_fixes()`：讀
-  `.figma/style_fixes.json` 還原實例覆蓋（硬約定 49）。未命中的 key 會印警告。
+  `.figma/style_fixes.json` 還原實例覆蓋（硬約定 49）。**只在「命中了一部分、
+  另一部分沒中」時才印警告**——這張表是全站共用的，絕大多數頁面本來就不含那些 id，
+  以前的寫法會在 33 頁上誤報「未命中」。
+- `probe_dup_top.py [tag]`：**列出頁面上所有「TOP」元素的來源與幾何**。
+  用 iframe 載真實站點、`--dump-dom` 把探針結果從 `<title>` 帶回來，逐個印出
+  `shell=/pos=/z=/rect=/docY=/class=/chain=`。用來確認「回到頂部」是不是被渲染了兩份
+  （外殼 `.to-top` 是 `fixed`；畫板那份靜態副本是 `absolute` 且掛在 `DIV.page` 下）。
+  結論必須是「外殼 1 個 / 內容 0 個」。見硬約定 50。
+- **編譯器決定性自檢**（改完 `compile_pages.py` 值得跑一次）：
+  `compile_pages.py all` 兩次 + 逐檔 `cmp`，要求 0 個不同。見硬約定 51。
 
 ## git（2026-10-08 起）
 - 分支 `main`，首個提交 `6365582`；`.gitignore` 有完整取捨註解（見硬約定 45~47）。

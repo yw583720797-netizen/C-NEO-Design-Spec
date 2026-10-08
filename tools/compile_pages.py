@@ -18,6 +18,7 @@
 import json
 import math
 import os
+import zlib
 import re
 import sys
 
@@ -30,6 +31,15 @@ os.makedirs(OUT, exist_ok=True)
 
 # 由外壳（index.html）承担的节点，编译时跳过
 SHELL_NAMES = {"菜单栏", "header", "遮罩", "banner组合"}
+
+# 「回到頂部」也由外殼承擔（index.html 的 `.to-top`，position:fixed）。
+# 畫板把它當**規格示意**貼在每一張畫板的 (1792, 947) ——
+# 即 1920x1080 視口的右下角（x = 1920-64-64，y = 1080-69-64），
+# 全站 30 張畫板座標一模一樣，因為 Figma 表達不了 fixed 定位，設計師只能
+# 把它畫在「第一屏右下角」那個位置。照編的後果是頁面上出現**第二個 TOP**：
+# 跟着內容流滾、滾到 doc y=947 才看見、點下去沒反應（外殼那個才是真的）。
+# 判據用「名稱 top ＋ INSTANCE ＋ 64x64」，比只比名字穩。
+SHELL_FIXED_TOP = ("top", 64.0, 64.0)
 
 # 畫板 id -> 前端 hash 路由。顏色系統是手寫頁，畫板 id 是 1023-374 但路由是 color。
 ROUTE = {"1023-374": "color"}
@@ -88,7 +98,9 @@ def _apply_style_fixes(root):
 
     walk(root)
     missing = sorted(set(fixes) - set(hit))
-    if missing:
+    # 這張表是全站共用的，絕大多數頁面本來就不含被修的那些 id —— 只有
+    # 「命中了一部分、另一部分沒中」才說明 id 可能寫錯了，那才值得報。
+    if missing and hit:
         print("  [style_fixes] 未命中: %s" % ", ".join(missing))
     return root
 
@@ -495,7 +507,10 @@ def svg_for(node, bx):
     if strokes and strokes[0].get("type") == "SOLID":
         scol = hexonly(strokes[0].get("color"))
     defs = []
-    grad_id = "g%d" % (abs(hash(node.get("id", ""))) % 100000)
+    # 漸變 id 要**跨進程穩定**：Python 的 hash() 對 str 按進程隨機加鹽
+    # （PYTHONHASHSEED），用它生成的 id 每次重編都不一樣 —— 頁面本身沒改，
+    # 產物卻整片變動，git 與前後對比全被污染。改用 crc32（決定性）。
+    grad_id = "g%08x" % (zlib.crc32(str(node.get("id", "")).encode("utf-8")) & 0xffffffff)
     if fills and fills[0].get("type", "").startswith("GRADIENT"):
         f = fills[0]
         stops = "".join('<stop offset="%s" stop-color="%s" stop-opacity="%s"/>'
@@ -744,6 +759,17 @@ def should_skip(node):
     if node.get("type") == "SLICE":
         return True
     return False
+
+
+def is_shell_fixed_top(node):
+    """画板里那个「回到顶部」**静态示意副本**（外殼已有 .to-top，见 SHELL_FIXED_TOP）。"""
+    if str(node.get("name") or "").strip().lower() != SHELL_FIXED_TOP[0]:
+        return False
+    if node.get("type") != "INSTANCE":
+        return False
+    bb = node.get("absoluteBoundingBox") or {}
+    return (round(bb.get("width") or 0, 1), round(bb.get("height") or 0, 1)) == \
+           (SHELL_FIXED_TOP[1], SHELL_FIXED_TOP[2])
 
 
 # ---------------------------------------------------------------- 總覽頁卡片跳轉
@@ -1104,6 +1130,8 @@ def compile_one(tag, order):
     html = []
     for c in doc.get("children", []):
         if not bare and str(c.get("name")) in SHELL_NAMES:
+            continue
+        if not bare and is_shell_fixed_top(c):
             continue
         emit(c, org, 0, html)
     body = "".join(html)
