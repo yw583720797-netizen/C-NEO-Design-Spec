@@ -1,0 +1,36 @@
+ROOT header (1023:382) 1400.0x64.0 @(13188.0,20.0)  fills=[]
+     opacity=None radius=30.0 strokes=[('SOLID', {'r': 1.0, 'g': 1.0, 'b': 1.0, 'a': 1.0})]
+  RECTANGLE  Background                             (  13188.0,     20.0)   1400.0x64.0     fill=#FFFFFF@0.50 r=30.0 stroke=#FFFFFF/1.0 fx=DROP_SHADOW #47615E@0.15 y10.0 b60.0 sNone fx=GLASS #000000@1 yNone bNone sNone
+  FRAME      光晕                                     (  13188.0,     20.0)   1400.0x64.0     r=30.0
+    RECTANGLE  Rectangle                              (  14233.0,     16.0)    597.0x11.0     fill=#22C3F1 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13176.0,     12.0)    379.0x11.0     fill=#516CF7 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  14043.0,     27.0)    448.0x9.0      fill=#4AC06F r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  14043.0,     79.0)    672.0x10.0     fill=#22C3F1 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13630.0,     84.0)    448.0x12.0     fill=#4AC06F r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  14313.0,     92.0)    586.0x11.0     fill=#9251F7 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  14233.0,     44.0)    482.0x17.0     fill=#22B4B3 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13201.0,     44.0)    226.0x17.0     fill=#17EE91 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+  GROUP      名字                                     (  14456.0,     36.0)     92.0x32.0     r=[0.0, 0.0, 0.0, 0.0]
+    TEXT       管理員                                    (  14496.0,     36.0)     30.0x10.0     fill=#8D8D8D <<管理員>> [Source Han Sans CN 700 10.0/16.0 ls0.0 LEFT]
+    TEXT       閆威                                     (  14496.0,     54.0)     28.0x14.0     fill=#202020 <<閆威>> [Source Han Sans CN 700 14.0/22.0 ls0.0 LEFT]
+    GROUP      Pic                                    (  14456.0,     36.1)     31.9x31.9     r=[0.0, 0.0, 0.0, 0.0]
+      ELLIPSE    Ellipse                                (  14456.0,     36.1)     31.9x31.9     fill=#BDEEEE
+      RECTANGLE  Avatar                                 (  14456.0,     36.1)     31.9x31.9     fill=IMAGE r=34.38203430175781
+    INSTANCE   Icon / 4                               (  14532.0,     52.0)     16.0x16.0    
+      VECTOR     路径                                     (  14534.0,     56.5)     12.0x6.7      fill=#8D8D8D
+  FRAME      right                                  (  13856.0,     20.0)    560.0x64.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+    INSTANCE   菜单                                     (  13856.0,     20.0)    140.0x64.0     AUTO:VERTICAL gapNone pad(None,None,None,None)
+      FRAME      菜单                                     (  13856.0,     20.0)    140.0x64.0     AUTO:VERTICAL gap10.0 pad(24.0,24.0,22.0,22.0)
+    INSTANCE   菜单                                     (  13996.0,     20.0)    140.0x64.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+      FRAME      菜单                                     (  13996.0,     20.0)    140.0x64.0     AUTO:HORIZONTAL gap10.0 pad(24.0,24.0,22.0,22.0)
+    INSTANCE   菜单                                     (  14136.0,     20.0)    140.0x64.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+      FRAME      菜单                                     (  14136.0,     20.0)    140.0x64.0     AUTO:HORIZONTAL gap10.0 pad(24.0,24.0,22.0,22.0)
+    INSTANCE   菜单                                     (  14276.0,     20.0)    140.0x64.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+      FRAME      菜单                                     (  14276.0,     20.0)    140.0x64.0     AUTO:HORIZONTAL gap10.0 pad(24.0,24.0,22.0,22.0)
+  FRAME      left                                   (  13288.0,     33.0)    464.0x38.0     AUTO:HORIZONTAL gap56.0 pad(None,None,None,None)
+    GROUP      logo                                   (  13288.0,     36.0)    183.0x32.0    
+      FRAME      logo                                   (  13288.0,     36.0)     38.0x32.0    
+      GROUP      Group 2                                (  13334.0,     43.0)    137.0x18.0     r=[0.0, 0.0, 0.0, 0.0]
+    FRAME      文本输入框                                  (  13527.0,     33.0)    225.0x38.0     fill=#F0F0F3 r=48.0 op=0.800000011920929 AUTO:HORIZONTAL gap12.0 pad(12.0,12.0,8.0,8.0)
+      INSTANCE   通用/搜索                                  (  13539.0,     44.0)     16.0x16.0    
+      TEXT       请输入                                    (  13567.0,     41.0)    153.0x22.0     fill=#8D8D8D <<在C-NEO  Design中搜索>> [Source Han Sans CN 700 14.0/22.0 ls0.0 LEFT]

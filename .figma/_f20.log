@@ -1,0 +1,23 @@
+ROOT Frame 20 (1023:509) 1200.0x60.0 @(13288.0,2795.0)  fills=[]
+     opacity=None radius=None strokes=[]
+  FRAME      Frame 1                                (  13288.0,   2795.0)   1200.0x60.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+    RECTANGLE  Rectangle 32                           (  13288.0,   2795.0)     60.0x60.0     fill=#00B98D
+    RECTANGLE  Rectangle 28                           (  13348.0,   2795.0)     60.0x60.0     fill=#00C2CE
+    RECTANGLE  Rectangle 29                           (  13408.0,   2795.0)     60.0x60.0     fill=#23A3FF
+    RECTANGLE  Rectangle 31                           (  13468.0,   2795.0)     60.0x60.0     fill=#5579FB
+    RECTANGLE  Rectangle 30                           (  13528.0,   2795.0)     60.0x60.0     fill=#9B64F6
+    RECTANGLE  Rectangle 35                           (  13588.0,   2795.0)     60.0x60.0     fill=#D666F2
+    RECTANGLE  Rectangle 34                           (  13648.0,   2795.0)     60.0x60.0     fill=#F26BA4
+    RECTANGLE  Rectangle 27                           (  13708.0,   2795.0)     60.0x60.0     fill=#F25059
+    RECTANGLE  Rectangle 26                           (  13768.0,   2795.0)     60.0x60.0     fill=#FA6C1C
+    RECTANGLE  Rectangle 33                           (  13828.0,   2795.0)     60.0x60.0     fill=#ABADAF
+    RECTANGLE  Rectangle 36                           (  13888.0,   2795.0)     60.0x60.0     fill=#3E9B4F
+    RECTANGLE  Rectangle 37                           (  13948.0,   2795.0)     60.0x60.0     fill=#EF5F00
+    RECTANGLE  Rectangle 38                           (  14008.0,   2795.0)     60.0x60.0     fill=#DC3E42
+    RECTANGLE  Rectangle 39                           (  14068.0,   2795.0)     60.0x60.0     fill=#17EE91
+    RECTANGLE  Rectangle 40                           (  14128.0,   2795.0)     60.0x60.0     fill=#7DE0CB
+    RECTANGLE  Rectangle 41                           (  14188.0,   2795.0)     60.0x60.0     fill=#FFDC00
+    RECTANGLE  Rectangle 42                           (  14248.0,   2795.0)     60.0x60.0     fill=#FFBA18
+    RECTANGLE  Rectangle 43                           (  14308.0,   2795.0)     60.0x60.0     fill=#B0E64C
+    RECTANGLE  Rectangle 44                           (  14368.0,   2795.0)     60.0x60.0     fill=#74DAF8
+    RECTANGLE  Rectangle 45                           (  14428.0,   2795.0)     60.0x60.0     fill=#ABADAF

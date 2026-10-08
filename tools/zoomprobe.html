@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>zoom probe</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #fff; color: #111; }
+  .stage { position: relative; width: 1000px; margin: 0 auto; zoom: 0.8; background: #f2f2f2; }
+  .sticky { position: sticky; top: 0; height: 0; z-index: 5; }
+  .sticky > div { position: absolute; left: 0; top: 0; width: 200px; height: 40px; background: #17EE91; }
+  .fixed { position: fixed; right: max(40px, calc(50vw - 500px + 40px)); bottom: 40px; width: 60px; height: 60px; background: #22B4B3; }
+  .fixed--in { background: #F0503C; right: 40px; bottom: 120px; }
+  .vw { position: absolute; left: 0; top: 60px; width: 50vw; height: 10px; background: #FF00FF; }
+  .box { height: 600px; background: #eee; margin: 4px 0; }
+  #out { position: fixed; left: 4px; top: 4px; z-index: 99; background: #fff; padding: 4px; white-space: pre; font: 13px/18px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="sticky" id="sticky"><div></div></div>
+  <div class="vw" id="vw"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="fixed fixed--in" id="fixedIn"></div>
+</div>
+<div class="fixed" id="fixed"></div>
+<pre id="out">PENDING</pre>
+<script>
+function measure(tag) {
+  var st = document.getElementById('sticky').getBoundingClientRect();
+  var fx = document.getElementById('fixed').getBoundingClientRect();
+  var vw = document.getElementById('vw').getBoundingClientRect();
+  var sg = document.getElementById('stage').getBoundingClientRect();
+  var fi = document.getElementById('fixedIn').getBoundingClientRect();
+  return tag + ' | scrollY=' + Math.round(window.scrollY) +
+    ' | stage.w=' + sg.width.toFixed(1) + ' stage.left=' + sg.left.toFixed(1) +
+    ' | 50vw.w=' + vw.width.toFixed(1) +
+    ' | sticky.top=' + st.top.toFixed(1) + ' sticky.left=' + st.left.toFixed(1) +
+    ' | fixedOUT.rightEdge=' + (window.innerWidth - fx.right).toFixed(1) +
+    ' fixedOUT.w=' + fx.width.toFixed(1) +
+    ' | fixedIN.rightEdge=' + (window.innerWidth - fi.right).toFixed(1) +
+    ' fixedIN.w=' + fi.width.toFixed(1) + ' bottomEdge=' + (window.innerHeight - fi.bottom).toFixed(1);
+}
+var r = [];
+r.push('innerWidth=' + window.innerWidth + ' clientWidth=' + document.documentElement.clientWidth + ' innerHeight=' + window.innerHeight);
+r.push(measure('AT0'));
+window.scrollTo(0, 500);
+r.push(measure('AT500'));
+document.getElementById('out').textContent = r.join('\n');
+</script>
+</body>
+</html>

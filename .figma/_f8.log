@@ -1,0 +1,52 @@
+ROOT Frame 8 (1023:504) 1200.0x1108.0 @(13288.0,1485.0)  fills=[]
+     opacity=None radius=None strokes=[]
+  GROUP      Group 17                               (  13288.0,   1485.0)   1200.0x342.0   
+    RECTANGLE  image 2                                (  13288.0,   1485.0)   1200.0x338.0    fill=IMAGE
+    RECTANGLE  Rectangle 874                          (  13288.0,   1485.0)    939.0x342.0    fill=#22B4B3
+    FRAME      Frame 26                               (  14227.0,   1485.0)    261.0x342.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      RECTANGLE  Rectangle 875                          (  14227.0,   1485.0)    261.0x38.0     fill=#3E9B4F
+      RECTANGLE  Rectangle 876                          (  14227.0,   1523.0)    261.0x38.0     fill=#EF5F00
+      RECTANGLE  Rectangle 877                          (  14227.0,   1561.0)    261.0x38.0     fill=#DC3E42
+      RECTANGLE  Rectangle 878                          (  14227.0,   1599.0)    261.0x38.0     fill=#17EE91
+      RECTANGLE  Rectangle 879                          (  14227.0,   1637.0)    261.0x38.0     fill=#7DE0CB
+      RECTANGLE  Rectangle 880                          (  14227.0,   1675.0)    261.0x38.0     fill=#FFDC00
+      RECTANGLE  Rectangle 881                          (  14227.0,   1713.0)    261.0x38.0     fill=#FFBA18
+      RECTANGLE  Rectangle 882                          (  14227.0,   1751.0)    261.0x38.0     fill=#B0E64C
+      RECTANGLE  Rectangle 883                          (  14227.0,   1789.0)    261.0x38.0     fill=#74DAF8
+    TEXT       C-NEO Design V1.0                      (  13320.0,   1537.0)    273.0x30.0     fill=#FFFFFF <<C-NEO  Design V1.0>> [Source Han Sans CN 700 30.0/30.0 ls0.0 CENTER]
+    TEXT       Primary Color                          (  13324.0,   1580.0)    156.0x30.0     fill=#FFFFFF <<Primary Color>> [Source Han Sans CN 400 24.0/30.0 ls0.0 LEFT]
+    TEXT       C-NEO 青11                              (  13320.0,   1739.0)    109.0x20.0     fill=#FFFFFF <<C-NEO 青11>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT       HSB 180 81 71                          (  13320.0,   1769.0)     98.0x22.0     fill=#FFFFFF <<HSB 180  81  71>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       HEX #22B4B3                            (  13450.0,   1769.0)     87.0x22.0     fill=#FFFFFF <<HEX #22B4B3>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #3E9B4F                                (  14410.0,   1493.0)     57.0x22.0     fill=#FFFFFF <<#3E9B4F>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #EF5F00                                (  14410.0,   1531.0)     55.0x22.0     fill=#FFFFFF <<#EF5F00>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #DC3E42                                (  14410.0,   1569.0)     58.0x22.0     fill=#FFFFFF <<#DC3E42>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #17EE91                                (  14410.0,   1607.0)     56.0x22.0     fill=#FFFFFF <<#17EE91>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #7DE0CB                                (  14410.0,   1645.0)     60.0x22.0     fill=#FFFFFF <<#7DE0CB>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #FFDC00                                (  14410.0,   1683.0)     58.0x22.0     fill=#FFFFFF <<#FFDC00>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #FFBA18                                (  14410.0,   1721.0)     57.0x22.0     fill=#FFFFFF <<#FFBA18>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #B0E64C                                (  14410.0,   1759.0)     58.0x22.0     fill=#FFFFFF <<#B0E64C>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       #74DAF8                                (  14410.0,   1797.0)     57.0x22.0     fill=#FFFFFF <<#74DAF8>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+  TEXT       中文版頁面                                  (  13288.0,   1843.0)   1200.0x24.0     fill=#8D8D8D <<中文版頁面>> [Source Han Sans CN 400 16.0/24.0 ls0.0 CENTER]
+  GROUP      Group 18                               (  13288.0,   1883.0)   1200.0x710.0    r=[0.0, 0.0, 0.0, 0.0]
+    RECTANGLE  image 9                                (  13288.0,   1883.0)   1200.0x710.0    fill=IMAGE
+    GROUP      Group 19                               (  14093.0,   2013.0)    332.0x189.0    r=14.0
+      RECTANGLE  Rectangle 885                          (  14093.0,   2013.0)    332.0x189.0    fill=#22B4B3 r=14.0
+      TEXT       C-NEO青                                 (  14118.0,   2072.0)     82.0x20.0     fill=#FFFFFF <<C-NEO青>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+      TEXT       #22B4B3                                (  14118.0,   2043.0)     66.0x24.0     fill=#FFFFFF <<#22B4B3>> [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+      TEXT       青11                                    (  14118.0,   2157.0)     30.0x22.0     fill=#FFFFFF <<青11>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    GROUP      Group 20                               (  14024.0,   2267.0)    283.0x110.0    r=14.0
+      RECTANGLE  Rectangle 885                          (  14024.0,   2267.0)    283.0x110.0    fill=#17EE91 r=14.0
+      TEXT       C-NEO綠                                 (  14048.0,   2329.0)     82.0x20.0     fill=#FFFFFF <<C-NEO綠>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+      TEXT       #17EE91                                (  14048.0,   2291.0)     64.0x24.0     fill=#FFFFFF <<#17EE91>> [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+      TEXT       綠 10                                   (  14250.0,   2291.0)     33.0x22.0     fill=#FFFFFF <<綠 10>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    GROUP      Group 21                               (  13351.0,   2270.0)    283.0x110.0    r=14.0
+      RECTANGLE  Rectangle 885                          (  13351.0,   2270.0)    283.0x110.0    fill=#646464 r=14.0
+      TEXT       二級文本                                   (  13375.0,   2332.0)     80.0x20.0     fill=#FFFFFF <<二級文本>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+      TEXT       #646464                                (  13375.0,   2294.0)     63.0x24.0     fill=#FFFFFF <<#646464>> [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+      TEXT       灰色11                                   (  13566.0,   2294.0)     44.0x22.0     fill=#FFFFFF <<灰色11>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    GROUP      Group 22                               (  13537.0,   2424.0)    288.0x110.0    r=14.0
+      RECTANGLE  Rectangle 885                          (  13537.0,   2424.0)    288.0x110.0    fill=#202020 r=14.0
+      TEXT       一級文本                                   (  13561.0,   2486.0)     80.0x20.0     fill=#FFFFFF <<一級文本>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+      TEXT       #202020                                (  13561.0,   2448.0)     63.0x24.0     fill=#FFFFFF <<#202020>> [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+      TEXT       灰色12                                   (  13757.0,   2448.0)     44.0x22.0     fill=#FFFFFF <<灰色12>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]

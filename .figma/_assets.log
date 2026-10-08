@@ -1,0 +1,68 @@
+VECTOR with geometry: 105
+  /7颜色系统/设计原则/Rectangle 858
+     1200.0x1.0  winding=NONZERO
+     path[:260]=M0 0L1200 0L1200 1L0 1L0 0Z
+  /7颜色系统/色板/Rectangle 858
+     1200.0x1.0  winding=NONZERO
+     path[:260]=M0 0L1200 0L1200 1L0 1L0 0Z
+  /7颜色系统/Frame 1669/右/方向/箭头右_线条/路径
+     18.0x12.0  winding=EVENODD
+     path[:260]=M17.7821 5.45641L12.5237 0.218377C12.2314 -0.0727922 11.7574 -0.0727922 11.4651 0.218377C11.1728 0.509545 11.1728 0.981623 11.4651 1.27279L15.4539 5.24532L0.748484 5.24472C0.335108 5.24472 0 5.57951 0 5.99251C0 6.35961 0.264777 6.66494 0.613943 6.72825L0.74848
+  /7颜色系统/Frame 1669/左/方向/箭头左_线条/路径
+     18.0x12.0  winding=EVENODD
+     path[:260]=M0.217939 5.45641L5.47635 0.218377C5.76865 -0.0727922 6.24256 -0.0727922 6.53487 0.218377C6.82717 0.509545 6.82717 0.981623 6.53487 1.27279L2.54607 5.24532L17.2515 5.24472C17.6649 5.24472 18 5.57951 18 5.99251C18 6.35961 17.7352 6.66494 17.3861 6.72825L17.2515
+
+IMAGE fills: 9
+  /7颜色系统/banner组合/背景图/bg  1920.0x564.0 ref=19bf2dd80459e1c3e0a4 scale=FILL id=I1140:888;1090:569;1090:439
+  /7颜色系统/banner组合/图标/icon  600.0x500.0 ref=142080ea28b02b39221b scale=FILL id=I1140:888;1124:907;1124:733
+  /7颜色系统/设计原则/Frame 2/Group 13/image 2  1200.0x480.0 ref=b38822ae0b9d0c993e62 scale=FILL id=1023:388
+  /7颜色系统/色板/Frame 2/Frame 8/Group 17/image 2  1200.0x338.0 ref=fe254707bb0e4122f2c9 scale=FILL id=1023:505
+  /7颜色系统/色板/Frame 2/Frame 8/Group 18/image 9  1200.0x710.0 ref=3956b0cba2646754b043 scale=FILL id=1046:398
+  /7颜色系统/色板/Frame 2/Frame 21/image 2  1200.0x1316.0 ref=dfa635b0127614d52eed scale=FILL id=1023:515
+  /7颜色系统/色板/Frame 2/Frame 21/image 3  1200.0x1316.0 ref=5cc11a22b4b8b9f83fc1 scale=FILL id=1068:282
+  /7颜色系统/header/名字/Pic/Avatar  31.9493408203125x31.9493408203125 ref=b24745fcb2f3b6fd6f82 scale=FILL id=I1023:382;2285:16089
+  /7颜色系统/header/left/logo/logo/Clip path group/Rectangle  25.600494384765625x32.04088592529297 ref=e9ae1a3ab7c249e5687b scale=STRETCH id=I1023:382;124:12
+
+INTERACTIONS: 124
+  /7颜色系统/Frame 1669/右 (1314:1002) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/Frame 1669/左 (1314:1005) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/总览 (I1572:11343;1533:2382;2597:9721) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/总览 (I1572:11343;1533:2382;2597:9721) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/设计原则 (I1572:11343;1533:2382;1526:946) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/设计原则 (I1572:11343;1533:2382;1526:946) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": "2:2", "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则 (I1572:11343;1533:2382;1526:947) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则 (I1572:11343;1533:2382;1526:947) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1 (I1572:11343;1533:2382;1526:969) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18717", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2 (I1572:11343;1533:2382;1526:1850) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3 (I1572:11343;1533:2382;1526:1857) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4 (I1572:11343;1533:2382;1526:1864) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范 (I1572:11343;1533:2382;1526:957) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范 (I1572:11343;1533:2382;1526:957) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1 (I1572:11343;1533:2382;1526:1886) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18717", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2 (I1572:11343;1533:2382;1526:1887) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2 (I1572:11343;1533:2382;1640:7027) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3 (I1572:11343;1533:2382;1526:1888) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4 (I1572:11343;1533:2382;1526:1889) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/框架 (I1572:11343;1533:2382;1526:963) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/框架 (I1572:11343;1533:2382;1526:963) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/框架/菜单 (I1572:11343;1533:2382;1526:1911) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18717", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/框架/菜单 (I1572:11343;1533:2382;1526:1912) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/框架/菜单 (I1572:11343;1533:2382;1526:1913) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/板式 (I1572:11343;1533:2382;1526:1935) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/板式 (I1572:11343;1533:2382;1526:1935) {"trigger": {"type": "ON_CLICK"}, "actions": [{"type": "NODE", "destinationId": null, "navigation": "NAVIGATE", "transition": null}]}
+  /7颜色系统/菜单栏/菜单/设计/板式/菜单 (I1572:11343;1533:2382;1526:1936) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18717", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/板式/菜单 (I1572:11343;1533:2382;1526:1937) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/板式/菜单 (I1572:11343;1533:2382;1526:1938) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1583:28022", "navigation": "CHANGE_TO", "transition": {"type": "SMART
+  /7颜色系统/菜单栏/菜单/设计/间距 (I1572:11343;1533:2382;1533:1982) {"trigger": {"type": "ON_HOVER"}, "actions": [{"type": "NODE", "destinationId": "1574:18706", "navigation": "CHANGE_TO", "transition": null}]}
+
+BOUND VARIABLES: 386
+  /7颜色系统 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:97c98a70071f34f7c7dc6409191fe4d7b1a7251f/50609:1199"}]
+  /7颜色系统/banner组合/副标题 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:1682819e0545ff2d0d84352e2fe800112d81d3e8/50609:1195"}]
+  /7颜色系统/banner组合/主标题 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:1682819e0545ff2d0d84352e2fe800112d81d3e8/50609:1195"}]
+  /7颜色系统/设计原则/Frame 2/設計原則 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:1682819e0545ff2d0d84352e2fe800112d81d3e8/50609:1195"}]
+  /7颜色系统/设计原则/Rectangle 858 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:8ed723e2d8b2b6dae970b7866d62302f5c6b475b/50609:1206"}]
+  /7颜色系统/色板/Frame 2/色板 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:1682819e0545ff2d0d84352e2fe800112d81d3e8/50609:1195"}]
+  /7颜色系统/色板/Frame 2/1. 基礎色版 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:1682819e0545ff2d0d84352e2fe800112d81d3e8/50609:1195"}]
+  /7颜色系统/色板/Frame 2/基礎色板包含了我們在搭建界面中最常用到的顏色。 如黑 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:1682819e0545ff2d0d84352e2fe800112d81d3e8/50609:1195"}]
+  /7颜色系统/色板/Frame 2/Frame 8/Group 17/Rectangle 874 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:dfc9d859823faf7800958ec4a5b7c72cbdd71d68/50708:25"}]
+  /7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 875 fills -> [{"type": "VARIABLE_ALIAS", "id": "VariableID:343b0ed1787d6c52fd5629f0ecbc7781db4833d1/50609:1185"}]

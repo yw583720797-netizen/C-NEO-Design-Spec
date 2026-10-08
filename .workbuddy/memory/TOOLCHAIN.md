@@ -1,0 +1,134 @@
+# C-NEO 設計規範 · 工具鏈清單（tools/）
+
+> 本檔由 MEMORY.md 拆出（2026-10-08），因為 MEMORY.md 超過注入上限。
+> 動這個專案的工具/產物前先讀這裡。
+
+## 工具鏈（tools/）
+- `compile_pages.py <tag…|all>`：畫板 JSON → HTML 片段。外殼（菜单栏/header/遮罩/banner组合）
+  由 index.html 承擔，編譯時跳過。
+- `build_nav.py`：生成 `_nav.js`（設計 18 項 / 模式 14 項 / 組件、資源為空）。
+- `subset_font.py`：思源黑體 CN 子集化 → `site/assets/fonts/SourceHanSansCN-{400,500,700}.woff2`。
+- `fetch_gifs.py`：抓稿中真動圖（`gifRef`）→ `site/assets/gif/`。
+- `shot.py <tag> <W> <H> <out> [scale] [budget]`：Chrome headless 截圖。
+- `diff_page.py <tag>`：與設計稿同解析度逐像素比對（平均絕對差 / >32 佔比 / 最差條帶）。
+- `qa_all.py`：批量跑 diff 並增量合併 `_qa/qa_report.json`。
+- `hover_preview.py <out.png> [tag] [W] [H] [top] [cssfile]`：**hover/focus 態可視化**。
+  把 app.css 指定小節抽出來，機器具換 `:hover→.is-hover`、`:focus-visible→.is-focus`
+  注入真實站點 iframe，再給頭幾個元素分別打上狀態類 → 一張圖看到三態。
+  順帶輸出焦點項的 `.g` 真實盒模型到 `<out>.rect.json`。cssfile 參數可載入舊版樣式出對照圖。
+  **換區塊不必改腳本**，用環境變數：
+  `CNEO_SECTION_START='九、頁腳翻頁條鏈接' CNEO_SECTION_END='十、未還原章節佔位' CNEO_LINK_SEL='a.pager-link'`。
+- `pager_routes.py [--write]`：推導頁腳翻頁條（`Frame 1669` 的 `左/右`）該跳去哪一頁 →
+  `.figma/pager_routes.json`。用 nav label 與 page title 配對**自動推繁→簡逐字映射**，
+  再按文字反查路由（同 tab 優先、精確→包含退化），並列出 `visible=False` 的隱藏槽位、
+  跑鏈自檢。**加頁/改頁名後要重跑它再重編譯。**
+- `verify_links.py`：**鏈接體檢（通用）**——全站 `card-link` + `pager-link` 的路由是否有效、
+  **文案是否真的指向目標頁**（按 {title, nav label, nav name} 一起比）、覆蓋數、NUL、order。
+  加任何鏈接後都先跑它。
+- `ab_pager.py <tag…|--all>`：證明「包 `<a>` 對版面零影響」——把產物裡的 `<a …>` 外殼
+  機器拆掉造影子站點，同頁各截一張逐像素比（門檻是 **max diff = 0**）。
+- `pager_evidence.py [tag]`：出翻頁條證據圖 `_qa/pager_evidence.png`（設計稿/實拍/懸停焦點態
+  三行；裁切位置由畫板 JSON 的 `Frame 1669` 座標 × 倍率算出，不靠目測）。
+- `ring_metric.py`：量化焦點環與卡面的上下左右留邊（環是 2px 細線，用「整行/整列 teal
+  像素數 > 150」精準挑邊，卡面內圖標湊不出整行整列，天然被排除）。
+- `inspect_cards.py`：校驗全部卡片 `.card-link > .g > .s:first-child` 是否都是白色圓角卡面。
+- `grid_map.py`：列出總覽頁每張卡的絕對座標（確認 384 寬 / 列距 408 / 行距 542 的節奏）。
+- `text_color_audit.py`：設計稿 TEXT 節點顏色分布（按 visible 拆「可見/隱藏」）＋產物側對比。
+- `text_color_match.py`：按**文本內容**把稿與產物逐條配對、比對顏色，出混淆矩陣。
+  可帶 `CNEO_PAGES_DIR=<舊產物目錄>` 對任意歷史產物跑（做前後對照用）。
+- `make_shadow_site.py`：把 `site/` 複製成 `_qa/site_before/` 並換入指定舊產物 → **前後對比用**。
+- `ab_pages.py <tag…|--all>`：修復前/後同頁各截一張、各自與設計稿算 MAE，出改善表。
+- `color_fix_evidence.py`：出「正文顏色」證據圖 `_qa/color_fix_evidence.png`
+  （上半逐條配對柱狀圖、下半實拍局部）。
+- `cmp_page.py <a.js> <b.js>`：兩個頁面產物的欄位級差異（排查重編結果與舊備份不一致）。
+- `spy_anchors.py [--write]`：推導「側欄二級菜單子項 → 頁內小節標題」→ `.figma/spy_anchors.json`
+  （29 頁 157 條，全命中）。做法：全半角/繁簡歸一 → 相似度 → **DP 單調對齊**
+  （菜單順序 = 小節先後順序）→ 對不上的借鄰項 → 再與畫板 JSON 對帳 y/fs。
+  **加頁、改頁名後要重跑它，再跑 `build_nav.py`**（anchors 欄位寫進 `_nav.js`）。
+- `verify_spy.py`：純精確匹配的基線審計（157 條裡只乾淨命中 142）——用來說明模糊對齊為何必要。
+- `spy_probe.py [--routes a,b,…]`：**真機滾動聯動探針**。iframe 載真站，逐頁逐子項四條斷言
+  （點擊後選中 / 標題剛過分界線 / 標題未到分界線 / 下滾 300px）＋滾到底＋選中項是否在側欄可視區。
+  現狀 **29 頁 / 157 小節全部符合**。能滾到位就嚴格斷言，被頁首頁尾夾住或相鄰小節距 < 300px
+  時改按實際落點幾何對帳（環境限制不是代碼 bug）。
+- `spy_evidence.py [tag]` → `_qa/spy_evidence.png`：一頁三個滾動位置同框截圖（紅虛線=分界線），
+  每格的「線上小節標題」與「側欄選中項」由實測 DOM 現算；第一格是組件規格 1:1 重繪＋實測膠囊數值。
+- `check_sub_deeplink.py [--routes a,b] [--deep]`：**跨頁子項深連結探針**（29/29）。
+  分組默認折疊，得先用搜索框展開目標分組才點得到；起點必須與目標**同頁籤**
+  （側欄一次只畫當前頁籤）。斷言：hash 對、側欄選中項與被點項**指向同一小節**、頁面真的滾了。
+- `ab_nav_scope.py [tag…]`：**證明局部改動不外溢**（沒有舊快照時的最佳辦法）——影子站點分別注入
+  `.nav-sub{display:none}` / `.nav-sub__item::after{display:none}`，與基線逐像素比，
+  要求差異像素 max x < 側欄右界、內容區（x≥300）max diff = 0。
+- `nav_glow_tune.py [tag]`：**柔光調參圖**。候選 `--nav-glow` 逐個注入真實站點，同一項 2× 放大並排，
+  並以「無投影」那格為基準做逐像素差，量「光暈像素 / 膠囊外像素 / 平均亮度差」再回填進圖。
+  圖上紅框＝膠囊邊界，按同一組幾何現算（紅框沒套住膠囊即圖本身錯了）。→ `_qa/nav_glow_compare.png`。
+- `check_banner_motion.py [--file x]`：**banner 動效影片體檢**。解碼後量「動沒動、循環斷沒斷」。
+  接縫跟**全片最大步長**比（≤1.15 倍才算 OK，別跟中位數比，會誤報）；
+  卡不卡看**連續**靜止幀數（≤2 幀）。→ `_qa/banner_motion.json` + 抽樣幀拼圖。
+- `check_banner_runtime.py [tag…]`：讀真機運行時狀態（video 的 paused/loop/readyState/duration、
+  `.banner` 的 class、`.banner__bg` 的 animation 三件套）。
+  **`--virtual-time-budget` 下動畫與媒體不推進**，兩時刻截圖必然一樣 → 只用來讀狀態。
+- `nav_active_ab.py [tag]`：一級選中態「去徑向光暈」前後對照圖（左：注入舊規則；右：現站）。
+- `shot.py` 支援 `CNEO_SITE=<index.html>`：改截影子站點，真實 `site/` 只讀。
+- 備份：`_backup/pages_before_colorfix`（顏色修復前）、`_backup/pages_after`（當前快照）、
+  `_backup/tools/` + `_backup/css/` + `_backup/js/`（關鍵源碼、每次大改後同步）。
+- 跑 `diff_page.py` / `ab_pages.py` / `ab_nav_scope.py` 要用**裝了 PIL+numpy 的解釋器**：
+  `C:\Users\Administrator\.workbuddy\binaries\python\envs\default\Scripts\python.exe`
+  （默認的 managed python 沒有這兩個包）。
+
+## 飛書妙搭發布鏈（詳見 MIAODA.md）
+- `prep_miaoda_assets.py`：素材 → `_miaoda/upload/`（PNG/JPG→WebP q82）。
+  `DIRS` = fig / img / gif / **fonts**（fonts 也走存儲，平台規則不讓進 git）。
+  默認**續跑**；只有 `--fresh` 才清目錄（這個沙箱刪除通道會壞，別讓它擋在中間）。
+- `miaoda_list.py`：由 `_manifest.json` 生成 `_list.tsv`（key <TAB> 上傳集內路徑）。
+  取代之前那段硬編碼 5 個字體的臨時腳本。
+- `miaoda_upload.sh --app-id <id> [--conc 6] [--list X] [--out Y]`：
+  批量傳到應用存儲 → `_urls.tsv`。**必須是 shell** —— 沙箱讓 Node 的
+  `child_process.spawn` 一律 `EBUSY`。加 `--out` 後可只傳變動的幾條再自己合併。
+- `miaoda_build_map.py`：`_urls.tsv` → `site/assets/js/img-map.js`（運行時替換器＋字體注入）。
+  字體清單**從 `tokens.css` 的 `@font-face` 推導**，不要再硬編碼。
+- `check_miaoda_map.py`：**不需要登入**就能驗證替換生效 —— 造影子倉庫把環境閘門
+  `return` 抹掉，用 `file://` + Chrome dump DOM 數遠端 src 條數；
+  真倉庫 `file://` 則必須一條都不換。
+- **發布**：`git push origin refs/heads/sprint/default:refs/heads/sprint/default`
+  → `apps +release-create` → `apps +release-get` 核對三條
+  （`status=finished` / `error_logs=[]` / `commit_id == 本地 HEAD`）。
+
+## 字體／路由（2026-10-08 新增）
+- `subset_display_fonts.py`：把 display 字體按**站點實際用字**子集化並轉 woff2。
+  `--out-dir` 可先寫到別處試。參數見硬約定 32。實測 3.49 MB → 205 KB（省 94%）。
+- `check_route_error.py`：驗「hash 不成路由要報錯、空 hash 與合法路由照舊」，
+  6 種情形一次釘死（含「報錯頁有沒有把 hash 印出來」）。
+- `qa_all.py` / `diff_page.py`：尺寸與參考圖不一致時**不再靜默按最小公共區比對**
+  （差 >2px 直接失敗／記進報告並印出）。報告多一個 `size_delta` 欄位。
+
+## 錯塊定位與排版診斷（2026-10-08 新增）
+- `block_diag.py <tag…|--all> [--blocks N] [--cached]`：**錯塊定位器**。自動挑最差條帶
+  （按 40css px 條帶的 p32 排序、塊間不重疊），塊內再按列均值滑窗找最差橫向窗口，
+  出「REF / RENDER / DIFF×4」三層**原生解析度**對照圖 + 全頁縮略熱力圖 →
+  `_qa/blocks/<tag>_{overview,b1..bN}.png`。
+  **`ensure_shot()` 裡別用 `os.remove`**（見硬約定 40），清場用 `os.replace(...,+".old")`。
+- `node_at.py <tag> <y0> <y1> [--all]`：**某 css y 區間裡有哪些節點**。默認只看 TEXT，
+  `--all` 看全部；輸出節點名、類型、css 座標、字號/行高/字距/字體、文本前 150 字。
+  用來把「某 y 有一條錯帶」直接翻譯成「是這幾個節點」。
+- `text_rows.py <tag> [--thr N]`：**逐行墨跡左右邊界**（css），設計稿與實拍並排 + `dy/dxL/dxR`。
+  用於區分「換行容量差」與「整體位移」——修標點/列表之後就是靠它看到
+  「8 行每一行左右邊界都改成恆定的 +1.6px」，而不是隨行漂移。
+  **`--thr` 要按文字顏色調**：深色文字（#535353）在 `<190` 下會被抗鋸齒切碎，
+  要 `--thr 235`。量寬度時**裁剪盒要內縮 2px**，否則會把相鄰元素墨跡算進來。
+- `list_metrics.py <tag…>`：從稿面 PNG 反推 Figma 列表的縮進/符號幾何（按空隙分簇）。
+  3 頁一致：正文縮進 +24.78、符號中心 +11.97（→ 編譯常數 24.5 / 11.75）。
+- `font_chars.py`：**唯一取字來源**。`collect(site)`＝站點真實用字（覆蓋判定用，不含 EXTRA）；
+  `subset_chars(site)`＝`collect() ∪ EXTRA`（子集化用）；`unescape()` 處理 `\uXXXX`。
+  `subset_font.py` 與 `check_font_coverage.py` 都 import 它，別再各寫一份。
+- `feat_adv_probe.py [--text X]`：**破案工具**。在真實瀏覽器裡逐字量 advance
+  （用 `--dump-dom` 把 JS 量到的值帶回），把候選 CSS 屬性/OpenType 特性各渲一行對比。
+  揪出 `text-spacing-trim` 就是它（只有 `space-all` 把「）」從 8 改回 16）。
+- `font_adv_probe.py`：逐字量 advance 並同時比對 `C-NEO Sans` 與系統思源名，
+  用於發現「瀏覽器把某字寬改了」（第 23 字 `'）'` 瀏覽器 8.016 / 字體 hmtx 16.000）。
+- `feat_probe.py`：受控實驗頁（同一段前綴、同字體、多特性開關各一行）——
+  用來反證「沒有任何 OpenType 開關能改變那 7px」。**左側標籤要裁掉**（x≥395）再量墨跡。
+- `ba_figure.py <tag> <css_x> <css_y> <css_w> <css_h> <before.png> <after.png> [out.png]`：
+  **修復前/後對照圖**（同一裁切盒、原生解析度，不縮放）。五行：設計稿 / 修前 / 修後 /
+  前-稿差分×6 / 後-稿差分×6，並畫一條全高紅虛線＝正文左緣（`CNEO_LEFT_CSS=360`）。
+  裁切盒用 **css 座標**（同 `node_at.py`，內部乘 S）。印出該盒內的 MAE 前後對比。
+  輸出 `_qa/ba_<tag>_list.png`。實例：`2-2` 該盒 MAE 11.25 → 4.47，`1358-1091` 23.77 → 17.88。

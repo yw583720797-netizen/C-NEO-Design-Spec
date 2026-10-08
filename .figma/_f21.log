@@ -1,0 +1,54 @@
+ROOT Frame 21 (1023:514) 1200.0x3111.5 @(13288.0,3497.0)  fills=[]
+     opacity=None radius=None strokes=[]
+  GROUP      Group 23                               (  13288.0,   3497.0)   1197.0x196.0   
+    FRAME      light青色                                (  13288.0,   3497.0)   1197.0x63.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+      RECTANGLE  矩形复制 5备份                               (  13288.0,   3497.0)     63.0x63.0     fill=#E9F9F9
+      RECTANGLE  矩形复制 5备份                               (  13351.0,   3497.0)     63.0x63.0     fill=#D4F4F4
+      RECTANGLE  矩形复制 5备份                               (  13414.0,   3497.0)     63.0x63.0     fill=#BDEEEE
+      RECTANGLE  矩形复制 5备份                               (  13477.0,   3497.0)     63.0x63.0     fill=#A8E9E8
+      RECTANGLE  矩形复制 5备份                               (  13540.0,   3497.0)     63.0x63.0     fill=#92E3E2
+      RECTANGLE  矩形复制 5备份                               (  13603.0,   3497.0)     63.0x63.0     fill=#7DDEDD
+      RECTANGLE  矩形复制 5备份                               (  13666.0,   3497.0)     63.0x63.0     fill=#67D8D7
+      RECTANGLE  矩形复制 5备份                               (  13729.0,   3497.0)     63.0x63.0     fill=#51D3D1
+      RECTANGLE  矩形复制 5备份                               (  13792.0,   3497.0)     63.0x63.0     fill=#3BCDCC
+      RECTANGLE  矩形复制 5备份                               (  13855.0,   3497.0)     63.0x63.0     fill=#26C8C6 stroke=#979797/0.0
+      RECTANGLE  矩形复制 5备份                               (  13918.0,   3497.0)     63.0x63.0     fill=#22B4B3
+      RECTANGLE  矩形复制 5备份                               (  13981.0,   3497.0)     63.0x63.0     fill=#1EA09E
+      RECTANGLE  矩形复制 5备份                               (  14044.0,   3497.0)     63.0x63.0     fill=#1B8C8B
+      RECTANGLE  矩形复制 5备份                               (  14107.0,   3497.0)     63.0x63.0     fill=#177877
+      RECTANGLE  矩形复制 5备份                               (  14170.0,   3497.0)     63.0x63.0     fill=#136463
+      RECTANGLE  矩形复制 5备份                               (  14233.0,   3497.0)     63.0x63.0     fill=#0F504F
+      RECTANGLE  矩形复制 5备份                               (  14296.0,   3497.0)     63.0x63.0     fill=#0B3C3C
+      RECTANGLE  矩形复制 5备份                               (  14359.0,   3497.0)     63.0x63.0     fill=#082828
+      RECTANGLE  矩形复制 5备份                               (  14422.0,   3497.0)     63.0x63.0     fill=#041414
+    RECTANGLE  Rectangle 874                          (  13288.0,   3560.0)   1197.0x133.0    fill=#22B4B3
+    TEXT       C-NEO 青11                              (  13320.0,   3601.0)    109.0x20.0     fill=#FFFFFF <<C-NEO 青11>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT       HSB 180 81 71                          (  13320.0,   3631.0)     98.0x22.0     fill=#FFFFFF <<HSB 180  81  71>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       HEX #22B4B3                            (  13450.0,   3631.0)     87.0x22.0     fill=#FFFFFF <<HEX #22B4B3>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+  GROUP      Group 24                               (  13288.0,   3709.0)   1197.0x195.5   
+    FRAME      light绿色                                (  13288.0,   3709.0)   1197.0x63.0     AUTO:HORIZONTAL gapNone pad(None,None,None,None)
+      RECTANGLE  矩形复制 5备份                               (  13288.0,   3709.0)     63.0x63.0     fill=#E7FDF4
+      RECTANGLE  矩形复制 5备份                               (  13351.0,   3709.0)     63.0x63.0     fill=#D1FCE9
+      RECTANGLE  矩形复制 5备份                               (  13414.0,   3709.0)     63.0x63.0     fill=#B9FADE
+      RECTANGLE  矩形复制 5备份                               (  13477.0,   3709.0)     63.0x63.0     fill=#A2F8D3
+      RECTANGLE  矩形复制 5备份                               (  13540.0,   3709.0)     63.0x63.0     fill=#8BF6C8
+      RECTANGLE  矩形复制 5备份                               (  13603.0,   3709.0)     63.0x63.0     fill=#74F5BD
+      RECTANGLE  矩形复制 5备份                               (  13666.0,   3709.0)     63.0x63.0     fill=#5CF3B2
+      RECTANGLE  矩形复制 5备份                               (  13729.0,   3709.0)     63.0x63.0     fill=#45F1A7
+      RECTANGLE  矩形复制 5备份                               (  13792.0,   3709.0)     63.0x63.0     fill=#2EF09C
+      RECTANGLE  矩形复制 5备份                               (  13855.0,   3709.5)     63.0x62.0     fill=#17EE91 stroke=#979797/0.0
+      RECTANGLE  矩形复制 5备份                               (  13918.0,   3709.0)     63.0x63.0     fill=#15D783
+      RECTANGLE  矩形复制 5备份                               (  13981.0,   3709.0)     63.0x63.0     fill=#12BE74
+      RECTANGLE  矩形复制 5备份                               (  14044.0,   3709.0)     63.0x63.0     fill=#10A766
+      RECTANGLE  矩形复制 5备份                               (  14107.0,   3709.0)     63.0x63.0     fill=#0E8F57
+      RECTANGLE  矩形复制 5备份                               (  14170.0,   3709.0)     63.0x63.0     fill=#0C7749
+      RECTANGLE  矩形复制 5备份                               (  14233.0,   3709.0)     63.0x63.0     fill=#095F3A
+      RECTANGLE  矩形复制 5备份                               (  14296.0,   3709.0)     63.0x63.0     fill=#07482C
+      RECTANGLE  矩形复制 5备份                               (  14359.0,   3709.0)     63.0x63.0     fill=#05301D
+      RECTANGLE  矩形复制 5备份                               (  14422.0,   3709.0)     63.0x63.0     fill=#02180F
+    RECTANGLE  Rectangle 874                          (  13288.0,   3771.5)   1197.0x133.0    fill=#17EE91
+    TEXT       C-NEO 綠10                              (  13320.0,   3813.5)    109.0x20.0     fill=#FFFFFF <<C-NEO 綠10>> [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT       HSB 154 90 93                          (  13320.0,   3843.5)     98.0x22.0     fill=#FFFFFF <<HSB 154  90  93>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT       HEX #17EE91                            (  13450.0,   3843.5)     85.0x22.0     fill=#FFFFFF <<HEX #17EE91>> [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+  RECTANGLE  image 2                                (  13288.0,   3920.5)   1200.0x1316.0   fill=IMAGE
+  RECTANGLE  image 3                                (  13288.0,   5252.5)   1200.0x1316.0   fill=IMAGE

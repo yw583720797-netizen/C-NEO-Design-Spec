@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>font probe</title>
+</head>
+<body>
+<pre id="out"></pre>
+<style>
+body { background:#fff; color:#111; margin:16px; }
+#out { font: 16px/24px Consolas, monospace; white-space: pre; }
+</style>
+<script>
+var families = [
+  'DingTalk JinBuTi', '钉钉进步体', 'DingTalkJinBuTi',
+  'Source Han Sans CN', 'Source Han Sans CN Regular', 'Source Han Sans CN Medium',
+  'Source Han Sans CN Bold', '思源黑体 CN',
+  'Alimama ShuHeiTi', 'Alimama ShuHeiTi Bold', '阿里妈妈数黑体',
+  'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC'
+];
+var sizes = [['颜色系统', 48, 400], ['設計原則', 24, 500], ['基礎色板共計 422 個顏色，包含', 16, 400], ['TOP', 12, 700]];
+var lines = [];
+families.forEach(function (f) {
+  var ok = document.fonts.check('48px "' + f + '"');
+  var w = [];
+  sizes.forEach(function (s) {
+    var el = document.createElement('span');
+    el.style.cssText = 'font-family:"' + f + '", monospace; font-size:' + s[1] + 'px; font-weight:' + s[2] + '; letter-spacing:1px; position:absolute; white-space:pre; visibility:hidden;';
+    el.textContent = s[0];
+    document.body.appendChild(el);
+    w.push(s[0].slice(0, 2) + '@' + s[1] + '=' + el.getBoundingClientRect().width.toFixed(2));
+    el.remove();
+  });
+  lines.push((ok ? '[OK]  ' : '[--]  ') + f + '   ' + w.join('  '));
+});
+document.getElementById('out').textContent = lines.join('\n');
+</script>
+</body>
+</html>

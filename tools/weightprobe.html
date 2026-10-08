@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>weight probe</title>
+<style>
+body { background:#fff; color:#111; margin:16px; }
+#out { font: 14px/22px Consolas, monospace; white-space: pre; }
+</style>
+</head>
+<body>
+<pre id="out"></pre>
+<script>
+var T = '基礎色板共計 422 個顏色，包含';
+var fams = ['Source Han Sans CN', 'Source Han Sans CN Regular', 'Source Han Sans CN Medium', 'Source Han Sans CN Bold', 'Noto Sans SC', 'Microsoft YaHei'];
+var lines = [];
+fams.forEach(function (f) {
+  var row = f + ' : ';
+  [400, 500, 700].forEach(function (w) {
+    var el = document.createElement('span');
+    el.style.cssText = 'font-family:"' + f + '", monospace; font-size:16px; font-weight:' + w + '; letter-spacing:1px; position:absolute; white-space:pre; visibility:hidden;';
+    el.textContent = T;
+    document.body.appendChild(el);
+    row += ' w' + w + '=' + el.getBoundingClientRect().width.toFixed(2);
+    el.remove();
+  });
+  lines.push(row);
+});
+document.getElementById('out').textContent = lines.join('\n');
+</script>
+</body>
+</html>

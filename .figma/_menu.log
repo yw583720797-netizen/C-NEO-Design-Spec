@@ -1,0 +1,348 @@
+ROOT 菜单栏 (1572:11343) 228.0x956.0 @(12948.0,104.0)  fills=[]
+     opacity=None radius=None strokes=[]
+  RECTANGLE  Background                             (  12948.0,    104.0)    228.0x956.0    fill=#FFFFFF@0.00 r=26.0 stroke=#FFFFFF/1.0 fx=DROP_SHADOW #47615E@0.1 y10.0 b60.0 sNone fx=GLASS #000000@1 yNone bNone sNone
+  FRAME      彩色                                     (  12948.0,    104.0)    228.0x956.0    r=26.0 op=0.6000000238418579
+    RECTANGLE  Rectangle                              (  13120.0,    186.0)    104.0x106.0    fill=#22C3F1 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  12936.0,    138.0)     66.0x106.0    fill=#516CF7 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13087.0,    293.0)     78.0x87.0     fill=#4AC06F r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13087.0,    813.0)    117.0x100.0    fill=#22C3F1 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13015.0,    875.0)     78.0x113.0    fill=#4AC06F r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13134.0,    945.0)    102.0x113.0    fill=#9251F7 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+    RECTANGLE  Rectangle                              (  13120.0,    460.0)     84.0x183.0    fill=#516CF7 r=100.0 op=0.10000000149011612 fx=LAYER_BLUR #000000@1 yNone b64.0 sNone
+  RECTANGLE  Background                             (  12948.0,    124.0)    228.0x916.0    fill=#FFFFFF r=26.0
+  INSTANCE   菜单/设计                                  (  12964.0,    124.0)    196.0x918.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+    INSTANCE   总览                                     (  12964.0,    124.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    140.0)    148.0x22.0     fill=#646464 <<總覽>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    143.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    144.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    124.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    INSTANCE   设计原则                                   (  12964.0,    178.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    194.0)    148.0x22.0     fill=#646464 <<設計原則>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    197.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    198.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    178.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    INSTANCE   C-NEO UX设计准则                           (  12964.0,    232.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    248.0)    148.0x22.0     fill=#646464 <<C-NEO UX設計准則>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    251.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    252.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    232.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      C-NEO UX设计准则                           (  12964.0,    286.0)    196.0x176.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单1                                    (  12964.0,    286.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    286.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    290.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单2                                    (  12964.0,    330.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    300.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    334.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单3                                    (  12964.0,    374.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    344.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    378.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单4                                    (  12964.0,    418.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    388.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    422.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   产品体验一致性规范                              (  12964.0,    286.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    302.0)    148.0x22.0     fill=#646464 <<產品體驗一致性規范>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    305.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    306.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    286.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      产品体验一致性规范                              (  12964.0,    516.0)    196.0x220.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单1                                    (  12964.0,    516.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    516.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    520.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单2                                    (  12964.0,    560.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    530.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    564.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单2                                    (  12964.0,    604.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    574.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    608.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单3                                    (  12964.0,    648.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    618.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    652.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单4                                    (  12964.0,    692.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    662.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    696.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   框架                                     (  12964.0,    340.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    356.0)    148.0x22.0     fill=#646464 <<框架>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    359.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    360.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    340.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      框架                                     (  12964.0,    790.0)    196.0x132.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,    790.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    790.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    794.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,    834.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    804.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    838.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,    878.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    848.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    882.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   板式                                     (  12964.0,    394.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    410.0)    148.0x22.0     fill=#646464 <<板式>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    413.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    414.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    394.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      板式                                     (  12964.0,    976.0)    196.0x132.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,    976.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    976.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    980.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1020.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    990.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1024.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1064.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1034.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1068.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   间距                                     (  12964.0,    448.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    464.0)    148.0x22.0     fill=#646464 <<間距>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    467.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    468.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    448.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      间距                                     (  12964.0,   1162.0)    196.0x132.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1162.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1162.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1166.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1206.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1176.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1210.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1250.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1220.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1254.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   颜色系统                                   (  12964.0,    502.0)    196.0x54.0     fill=#D4F4F4 r=12.0 stroke=#D4F4F4/0.4746094048023224 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    518.0)    148.0x22.0     fill=#1B8C8B <<顏色系統>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    521.0)     16.0x16.0    
+        VECTOR     路径                                     (  13130.0,    525.5)     12.0x6.7      fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12964.0,    502.2)    195.0x54.0     fill=RADIAL[#8BCCC1>#3BA397] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b40.0 sNone
+    FRAME      颜色系统                                   (  12964.0,    556.0)    196.0x88.0     AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,    556.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    556.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    560.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,    600.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,    570.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,    604.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   字体                                     (  12964.0,    644.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    660.0)    148.0x22.0     fill=#646464 <<字體>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    663.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    664.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    644.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      字体                                     (  12964.0,   1490.0)    196.0x220.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1490.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1490.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1494.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1534.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1504.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1538.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1578.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1548.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1582.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1622.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1592.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1626.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1666.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1636.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1670.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   图标                                     (  12964.0,    698.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    714.0)    148.0x22.0     fill=#646464 <<圖標>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    717.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    718.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    698.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      图标                                     (  12964.0,   1764.0)    196.0x220.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1764.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1764.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1768.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1808.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1778.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1812.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1852.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1822.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1856.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1896.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1866.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1900.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   1940.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   1910.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   1944.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   插画                                     (  12964.0,    752.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    768.0)    148.0x22.0     fill=#646464 <<插畫>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    771.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    772.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    752.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      插画                                     (  12964.0,   2038.0)    196.0x176.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2038.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2038.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2042.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2082.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2052.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2086.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2126.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2096.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2130.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2170.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2140.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2174.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   图表可视化                                  (  12964.0,    806.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    822.0)    148.0x22.0     fill=#646464 <<圖表可視化>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    825.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    826.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    806.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      图表可视化                                  (  12964.0,   2268.0)    196.0x352.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2268.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2268.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2272.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2312.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2282.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2316.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2356.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2326.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2360.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2400.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2370.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2404.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2444.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2414.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2448.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2488.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2458.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2492.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2532.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2502.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2536.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2576.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2546.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2580.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   动效                                     (  12964.0,    860.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    876.0)    148.0x22.0     fill=#646464 <<動效>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    879.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    880.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    860.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      动效                                     (  12964.0,   2674.0)    196.0x132.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2674.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2674.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2678.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2718.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2688.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2722.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2762.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2732.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2766.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   模型通用规范                                 (  12964.0,    914.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    930.0)    148.0x22.0     fill=#646464 <<模型通用規范>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    933.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    934.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    914.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      模型通用规范                                 (  12964.0,   2860.0)    196.0x264.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2860.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2860.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2864.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2904.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2874.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2908.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2948.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2918.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2952.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   2992.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   2962.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   2996.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3036.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3006.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3040.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3080.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3050.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3084.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   UE平台模型规范                               (  12964.0,    968.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,    984.0)    148.0x22.0     fill=#646464 <<UE平台模型規范>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,    987.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,    988.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,    968.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      UE平台模型规范                               (  12964.0,   3178.0)    196.0x352.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3178.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3178.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3182.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3222.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3192.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3226.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3266.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3236.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3270.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3310.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3280.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3314.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3354.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3324.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3358.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3398.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3368.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3402.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3442.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3412.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3446.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3486.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3456.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3490.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   WEB-3D模型规范                             (  12964.0,   1022.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,   1038.0)    148.0x22.0     fill=#646464 <<WEB-3D模型規范>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,   1041.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,   1042.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,   1022.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      WEB-3D模型规范                             (  12964.0,   3584.0)    196.0x352.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3584.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3584.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3588.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3628.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3598.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3632.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3672.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3642.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3676.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3716.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3686.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3720.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3760.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3730.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3764.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3804.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3774.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3808.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3848.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3818.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3852.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   3892.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   3862.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   3896.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+    INSTANCE   加载                                     (  12964.0,   1076.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,   1092.0)    148.0x22.0     fill=#646464 <<加載>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,   1095.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,   1096.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,   1076.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    GROUP      加载                                     (  12964.0,   3990.0)    196.0x132.0   
+      FRAME      Frame 1681                             (  12964.0,   3990.0)    196.0x132.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+        INSTANCE   菜单                                     (  12964.0,   3990.0)    196.0x44.0    
+        INSTANCE   菜单                                     (  12964.0,   4034.0)    196.0x44.0    
+        INSTANCE   菜单                                     (  12964.0,   4078.0)    196.0x44.0    
+    INSTANCE   文案                                     (  12964.0,   1130.0)    196.0x54.0     r=12.0 AUTO:HORIZONTAL gapNone pad(16.0,16.0,16.0,16.0)
+      TEXT       文本                                     (  12980.0,   1146.0)    148.0x22.0     fill=#646464 <<文案>> [Source Han Sans CN 500 14.0/22.0 ls0.0 LEFT]
+      INSTANCE   Icon / 4                               (  13128.0,   1149.0)     16.0x16.0    
+        VECTOR     路径                                     (  13132.7,   1150.8)      6.7x12.0     fill=#8D8D8D
+      RECTANGLE  Lights                                 (  12913.6,   1130.0)    278.1x53.2     fill=RADIAL[#CC8B8B>#A33B3B] op=0.47999998927116394 fx=LAYER_BLUR #000000@1 yNone b37.96875 sNone
+    FRAME      文案                                     (  12964.0,   4176.0)    196.0x352.0    AUTO:VERTICAL gapNone pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4176.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4176.0)     15.4x20.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4180.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4220.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4190.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4224.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4264.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4234.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4268.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4308.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4278.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4312.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4352.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4322.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4356.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4396.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4366.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4400.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4440.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4410.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4444.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)
+      INSTANCE   菜单                                     (  12964.0,   4484.0)    196.0x44.0    
+        VECTOR     Vector                                 (  12990.9,   4454.0)     15.4x50.8     stroke=#E0E1E6/1.0
+        FRAME      List                                   (  13007.0,   4488.0)    150.0x36.0     AUTO:VERTICAL gap8.0 pad(None,None,None,None)

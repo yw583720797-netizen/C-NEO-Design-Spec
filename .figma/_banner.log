@@ -1,0 +1,9 @@
+ROOT banner组合 (1140:888) 1920.0x564.0 @(12928.0,0.0)  fills=['#FFFFFF']
+     opacity=None radius=None strokes=[]
+  INSTANCE   背景图                                    (  12928.0,      0.0)   1920.0x564.0   
+    RECTANGLE  bg                                     (  12928.0,      0.0)   1920.0x564.0    fill=IMAGE
+    RECTANGLE  遮罩                                     (  12928.0,      0.0)   1460.0x564.0    fill=LINEAR[#F4FEFC>#F4FEFC>#F4FEFC] op=0.5
+  INSTANCE   图标                                     (  14108.0,     64.0)    600.0x500.0   
+    RECTANGLE  icon                                   (  14118.0,     64.0)    600.0x500.0    fill=IMAGE
+  TEXT       副标题                                    (  13288.0,    244.0)    680.0x192.0    fill=#202020 <<顏色是用戶感知界面內容及產品特性的直觀方式和媒介，合理且和諧的顏色搭配能夠提高界面的可用性，為我們的界面帶來統一且可識別的一致性，提升用戶體>> [Source Han Sans CN 400 19.0/32.0 ls0.0 LEFT]
+  TEXT       主标题                                    (  13288.0,    164.0)    195.0x56.0     fill=#202020 stroke=#333333/0.4000000059604645 <<颜色系统>> [DingTalk JinBuTi 400 48.0/56.0 ls1.0 LEFT]

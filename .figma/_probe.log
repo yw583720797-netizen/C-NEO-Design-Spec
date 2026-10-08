@@ -1,0 +1,16 @@
+-- top overlay column x=100 --
+0:#FCFEFE 10:#FCFEFE 20:#FBFEFC 30:#FBFEFC 40:#FBFEFC 50:#FAFCFB 60:#F9FCFA 70:#F6FBF9 80:#F3F9F8 90:#F6FBFA 100:#F7FCFB 110:#F7FCFB
+-- page bg (x=100) --
+600:#F8F8FA 800:#F6F7F8 1000:#F9F9FB 1200:#F9F9FB 1400:#F9F9FB 1600:#F9F9FB 1800:#F9F9FB 2000:#F9F9FB
+-- nav row scan y=510 (颜色系统) --
+-- nav row scan y=140 (總覽) --
+-- nav col scan x=13000 --
+-- content bg x=1300 --
+-- banner top-left --
+(100,10) = #FCFEFE
+(100,50) = #FAFCFB
+(100,90) = #F6FBFA
+(100,120) = #F6FBFA
+(600,10) = #F6FAF8
+(600,90) = #F3F8F6
+-- right of content --

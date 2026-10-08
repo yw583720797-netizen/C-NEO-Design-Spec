@@ -1,0 +1,316 @@
+[13288.0,244.0 680.0x192.0] Source Han Sans CN 400 19.0/32.0 LEFT
+    "顏色是用戶感知界面內容及產品特性的直觀方式和媒介，合理且和諧的顏色搭配能夠提高界面的可用性，為我們的界面帶來統一且可識別的一致性，提升用戶體驗和感知。\n\nC-NEO Design 系統采用安全感和專業性並存的青綠做為主色，並采用有梯度的字體顏色，讓整體界面更加有質感。"
+[13288.0,164.0 195.0x56.0] DingTalk JinBuTi 400 48.0/56.0 LEFT
+    "颜色系统"
+[13288.0,664.0 96.0x31.0] Source Han Sans CN 500 24.0/31.0 LEFT
+    "設計原則"
+[13288.0,1316.0 1200.0x31.0] Source Han Sans CN 500 24.0/31.0 LEFT
+    "色板"
+[13288.0,1367.0 1200.0x30.0] Source Han Sans CN 500 20.0/30.0 LEFT
+    "1. 基礎色版"
+[13288.0,1417.0 1200.0x48.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "基礎色板包含了我們在搭建界面中最常用到的顏色。 如黑色的灰階用於界面中不同場景和組件的字體用色，能用顏色區分內容層級和重要級別。"
+[13320.0,1537.0 273.0x30.0] Source Han Sans CN 700 30.0/30.0 CENTER
+    "C-NEO  Design V1.0"
+[13324.0,1580.0 156.0x30.0] Source Han Sans CN 400 24.0/30.0 LEFT
+    "Primary Color"
+[13320.0,1739.0 109.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "C-NEO 青11"
+[13320.0,1769.0 98.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "HSB 180  81  71"
+[13450.0,1769.0 87.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "HEX #22B4B3"
+[14410.0,1493.0 57.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#3E9B4F"
+[14410.0,1531.0 55.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#EF5F00"
+[14410.0,1569.0 58.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#DC3E42"
+[14410.0,1607.0 56.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#17EE91"
+[14410.0,1645.0 60.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#7DE0CB"
+[14410.0,1683.0 58.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#FFDC00"
+[14410.0,1721.0 57.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#FFBA18"
+[14410.0,1759.0 58.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#B0E64C"
+[14410.0,1797.0 57.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "#74DAF8"
+[13288.0,1843.0 1200.0x24.0] Source Han Sans CN 400 16.0/24.0 CENTER
+    "中文版頁面"
+[14118.0,2072.0 82.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "C-NEO青"
+[14118.0,2043.0 66.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "#22B4B3"
+[14118.0,2157.0 30.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "青11"
+[14048.0,2329.0 82.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "C-NEO綠"
+[14048.0,2291.0 64.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "#17EE91"
+[14250.0,2291.0 33.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "綠 10"
+[13375.0,2332.0 80.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "二級文本"
+[13375.0,2294.0 63.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "#646464"
+[13566.0,2294.0 44.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "灰色11"
+[13561.0,2486.0 80.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "一級文本"
+[13561.0,2448.0 63.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "#202020"
+[13757.0,2448.0 44.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "灰色12"
+[13288.0,2613.0 1200.0x30.0] Source Han Sans CN 500 20.0/30.0 LEFT
+    "2. 分類色版"
+[13288.0,2663.0 1200.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "分類色板以這些顏色分類，顏色本身不代表其他含義。提供 20 種顏色，依次使用。超過 10 種，再依次循環使用。"
+[13288.0,2707.0 1200.0x24.0] Source Han Sans CN 500 16.0/24.0 LEFT
+    "普通色彩展示順序"
+[13288.0,2751.0 1200.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "超過 20 條顏色重復使用。"
+[13288.0,2875.0 1200.0x24.0] Source Han Sans CN 500 16.0/24.0 LEFT
+    "重點強調色展示順序"
+[13288.0,2919.0 1200.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "適用於需突出某一項數據的情況，超過 7 條數據灰色部分重復。"
+[13288.0,3043.0 1200.0x24.0] Source Han Sans CN 500 16.0/24.0 LEFT
+    "同色系展示"
+[13288.0,3087.0 1200.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "適用於數據小於 7 條，希望色調保持統一的情況。"
+[13288.0,3211.0 80.0x24.0] Source Han Sans CN 500 16.0/24.0 LEFT
+    "功能色展示"
+[13288.0,3255.0 1200.0x24.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "根據具體狀態選用色彩。"
+[13288.0,3379.0 1200.0x30.0] Source Han Sans CN 500 20.0/30.0 LEFT
+    "3. 全部色板"
+[13288.0,3429.0 1200.0x48.0] Source Han Sans CN 400 16.0/24.0 LEFT
+    "基礎色板共計 422 個顏色，包含 多個主色以及衍生色。 基本可以滿足中後台設計中對於顏色的需求，如果以下的色板還不能滿足一些特定的使用場景，可以結合透明度的推薦值，輸出顏色。"
+[13320.0,3601.0 109.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "C-NEO 青11"
+[13320.0,3631.0 98.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "HSB 180  81  71"
+[13450.0,3631.0 87.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "HEX #22B4B3"
+[13320.0,3813.5 109.0x20.0] Source Han Sans CN 500 20.0/20.0 LEFT
+    "C-NEO 綠10"
+[13320.0,3843.5 98.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "HSB 154  90  93"
+[13450.0,3843.5 85.0x22.0] Source Han Sans CN 400 14.0/22.0 LEFT
+    "HEX #17EE91"
+[14416.0,6729.5 40.0x30.0] Source Han Sans CN 500 20.0/30.0 RIGHT
+    "字體"
+[13320.0,6729.5 40.0x30.0] Source Han Sans CN 500 20.0/30.0 RIGHT
+    "間距"
+[12980.0,140.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "總覽"
+[12980.0,194.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "設計原則"
+[12980.0,248.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "C-NEO UX設計准則"
+[13019.0,298.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "產品氣質"
+[13019.0,342.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "全局設計原則"
+[13019.0,386.0 95.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "C-NEO 設計准則"
+[13019.0,430.0 95.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "C-NEO 設計指南"
+[12980.0,302.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "產品體驗一致性規范"
+[13019.0,528.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "通用視覺"
+[13019.0,572.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "導航"
+[13019.0,616.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "數據錄入"
+[13019.0,660.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "數據展示"
+[13019.0,704.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "反饋"
+[12980.0,356.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "框架"
+[13019.0,802.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "柵格"
+[13019.0,846.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "布局"
+[13019.0,890.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "層級"
+[12980.0,410.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "板式"
+[13019.0,988.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "通欄布局樣式"
+[13019.0,1032.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "多列布局樣式"
+[13019.0,1076.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "卡片布局樣式"
+[12980.0,464.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "間距"
+[13019.0,1174.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "間距規則"
+[13019.0,1218.0 65.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "間距尺度表"
+[13019.0,1262.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "間距類型"
+[12980.0,518.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "顏色系統"
+[13019.0,568.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,612.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "色板"
+[12980.0,660.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "字體"
+[13019.0,1502.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,1546.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "字體設置"
+[13019.0,1590.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計用字"
+[13019.0,1634.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "回退邏輯"
+[13019.0,1678.0 39.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "無障礙"
+[12980.0,714.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "圖標"
+[13019.0,1776.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,1820.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "繪制規則"
+[13019.0,1864.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "尺寸"
+[13019.0,1908.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "圖標用色"
+[13019.0,1952.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "圖標展示"
+[12980.0,768.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "插畫"
+[13019.0,2050.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,2094.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "色彩規范"
+[13019.0,2138.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "插畫設計"
+[13019.0,2182.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "使用場景"
+[12980.0,822.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "圖表可視化"
+[13019.0,2280.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,2324.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "色彩原則"
+[13019.0,2368.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "布局樣式"
+[13019.0,2412.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "圖表總覽"
+[13019.0,2456.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "構成"
+[13019.0,2500.0 58.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "比較/趨勢"
+[13019.0,2544.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "聯系"
+[13019.0,2588.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "分布"
+[12980.0,876.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "動效"
+[13019.0,2686.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,2730.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "組件動效規則"
+[13019.0,2774.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "加載動效類型"
+[12980.0,930.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "模型通用規范"
+[13019.0,2872.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,2916.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "基本要求"
+[13019.0,2960.0 65.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "幾何體規范"
+[13019.0,3004.0 91.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "材質與貼圖規范"
+[13019.0,3048.0 91.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "命名與層級規范"
+[13019.0,3092.0 78.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "性能優化指標"
+[12980.0,984.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "UE平台模型規范"
+[13019.0,3190.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,3234.0 70.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "UE模型規范"
+[13019.0,3278.0 148.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "UE平台模型分級交付標准"
+[13019.0,3322.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L1體塊級"
+[13019.0,3366.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L2外觀級"
+[13019.0,3410.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L3標准級"
+[13019.0,3454.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L4特寫級"
+[13019.0,3498.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L5仿真級"
+[12980.0,1038.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "WEB-3D模型規范"
+[13019.0,3596.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "設計原則"
+[13019.0,3640.0 128.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "WEB-3D模型執行規范"
+[13019.0,3684.0 139.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "WEB-3D模型分級交付..."
+[13019.0,3728.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L1體塊級"
+[13019.0,3772.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L2外觀級"
+[13019.0,3816.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L3標准級"
+[13019.0,3860.0 54.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L4特寫級"
+[13019.0,3904.0 80.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "L5級超寫實級"
+[12980.0,1092.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "加載"
+[13019.0,4002.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "通用加載"
+[13019.0,4046.0 65.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "骨架屏加載"
+[13019.0,4090.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "加載策略"
+[12980.0,1146.0 148.0x22.0] Source Han Sans CN 500 14.0/22.0 LEFT
+    "文案"
+[13019.0,4188.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "通用原則"
+[13019.0,4232.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "專業准確"
+[13019.0,4276.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "簡潔易懂"
+[13019.0,4320.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "積極友好"
+[13019.0,4364.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "一致熟悉"
+[13019.0,4408.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "標點符號"
+[13019.0,4452.0 26.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "詞表"
+[13019.0,4496.0 52.0x20.0] Source Han Sans CN 500 13.0/20.0 LEFT
+    "數據格式"
+[14496.0,36.0 30.0x10.0] Source Han Sans CN 700 10.0/16.0 LEFT
+    "管理員"
+[14496.0,54.0 28.0x14.0] Source Han Sans CN 700 14.0/22.0 LEFT
+    "閆威"
+[13908.0,39.0 36.0x26.0] Source Han Sans CN 700 18.0/26.0 CENTER
+    "設計"
+[14048.0,39.0 36.0x26.0] Source Han Sans CN 700 18.0/26.0 CENTER
+    "模式"
+[14188.0,39.0 36.0x26.0] Source Han Sans CN 700 18.0/26.0 CENTER
+    "組件"
+[14328.0,39.0 36.0x26.0] Source Han Sans CN 700 18.0/26.0 CENTER
+    "資源"
+[13334.0,43.0 137.0x18.0] Source Han Sans CN 700 18.0/18.0 LEFT
+    "C-NEO  Design"
+[13567.0,41.0 153.0x22.0] Source Han Sans CN 700 14.0/22.0 LEFT
+    "在C-NEO  Design中搜索"
+[14740.0,976.0 25.0x20.0] Alimama ShuHeiTi 700 12.0/20.0 LEFT
+    "TOP"

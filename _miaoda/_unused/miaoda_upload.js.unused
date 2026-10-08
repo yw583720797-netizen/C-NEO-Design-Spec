@@ -1,0 +1,290 @@
+#!/usr/bin/env node
+/**
+ * 把 `_miaoda/upload/` 裡的素材批量傳到妙搭應用存儲，並生成
+ * `site/assets/js/img-map.js`（運行時把本地路徑換成遠端地址）。
+ *
+ *   node tools/miaoda_upload.js --app-id <app_id>
+ *   node tools/miaoda_upload.js --app-id <app_id> --concurrency 6
+ *
+ * 已傳過的文件記在 `_miaoda/uploaded.json`，重跑只補缺的（可中斷續傳）。
+ * 一律用 spawnSync + encoding:"buffer"，並打印 exit code 與位元組數
+ * —— 這個倉庫的 CLI 會出現「退出碼 0 但 stdout 是空的」，
+ * 用 execFileSync(...).stdout 會把成功誤讀成失敗。
+ */
+"use strict";
+
+const cp = require("child_process");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const UP = path.join(ROOT, "_miaoda", "upload");
+const MANIFEST = path.join(UP, "_manifest.json");
+const CACHE = path.join(ROOT, "_miaoda", "uploaded.json");
+const OUT_JS = path.join(ROOT, "site", "assets", "js", "img-map.js");
+const SITE = path.join(ROOT, "site");
+
+// 字體也走應用存儲（平台規則：字體屬資源型文件，不進 git）。
+// 直接從 site/ 上傳，不經 upload/ 壓縮集。key = 站內相對路徑。
+const FONTS = [
+  "assets/fonts/SourceHanSansCN-400.woff2",
+  "assets/fonts/SourceHanSansCN-500.woff2",
+  "assets/fonts/SourceHanSansCN-700.woff2",
+  "assets/fonts/DingTalkJinBuTi-Regular.ttf",
+  "assets/fonts/AlimamaShuHeiTi-Bold.ttf",
+];
+
+const NODE = "C:/Users/Administrator/.workbuddy/binaries/node/versions/22.22.2-6/node.exe";
+const RUN = "C:/Users/Administrator/.workbuddy/binaries/node/cli-connector-packages/node_modules/@larksuite/cli/scripts/run.js";
+
+function arg(name, dflt) {
+  const i = process.argv.indexOf("--" + name);
+  return i > -1 ? process.argv[i + 1] : dflt;
+}
+
+function cli(args, timeout) {
+  // cwd 必須是專案根目錄：apps 的 --file 只接受「cwd 下的相對路徑」，傳絕對路徑會報錯。
+  const r = cp.spawnSync(NODE, [RUN, ...args], {
+    cwd: ROOT,
+    maxBuffer: 2e8,
+    timeout: timeout || 180000,
+    encoding: "buffer",
+  });
+  const out = (r.stdout ? r.stdout.toString("utf8") : "") +
+              (r.stderr ? r.stderr.toString("utf8") : "");
+  return { status: r.status, out: out.trim(), bytes: Buffer.byteLength(out) };
+}
+
+function relFromRoot(p) {
+  return path.relative(ROOT, p).split(path.sep).join("/");
+}
+
+function uploadOne(appId, localPath) {
+  const r = cli(["apps", "+file-upload", "--app-id", appId,
+                 "--file", relFromRoot(localPath),
+                 "--as", "user", "--format", "json"]);
+  if (!r.out) return { ok: false, err: "empty output (exit=" + r.status + ")" };
+  let j;
+  try { j = JSON.parse(r.out); } catch (e) {
+    return { ok: false, err: "non-json: " + r.out.slice(0, 200) };
+  }
+  const d = j.data || j;
+  if (j.ok === false) return { ok: false, err: JSON.stringify(j.error || j).slice(0, 200) };
+  if (!d.download_url) return { ok: false, err: "no download_url: " + r.out.slice(0, 200) };
+  return { ok: true, url: d.download_url, remotePath: d.path };
+}
+
+async function main() {
+  const appId = arg("app-id");
+  const conc = parseInt(arg("concurrency", "5"), 10);
+  if (!appId) { console.error("缺少 --app-id"); process.exit(2); }
+  if (!fs.existsSync(MANIFEST)) { console.error("缺少 " + MANIFEST + "，先跑 tools/prep_miaoda_assets.py"); process.exit(2); }
+
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
+  const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, "utf8")) : {};
+
+  // 待傳清單 = upload 集 + 字體
+  const items = [];
+  for (const k of Object.keys(manifest)) {
+    items.push({ key: k, local: path.join(UP, manifest[k].upload) });
+  }
+  for (const k of FONTS) {
+    items.push({ key: k, local: path.join(SITE, k) });
+  }
+
+  const todo = items.filter(it => !cache[it.key] || !cache[it.key].url);
+  console.log("素材共 %d 個（含字體 %d），已完成 %d，待傳 %d",
+    items.length, FONTS.length, items.length - todo.length, todo.length);
+
+  let done = 0, failed = [];
+  let i = 0;
+
+  async function worker(id) {
+    while (i < todo.length) {
+      const it = todo[i++];
+      const res = uploadOne(appId, it.local);
+      if (res.ok) {
+        cache[it.key] = { url: res.url, remote: res.remotePath };
+        done++;
+        if (done % 25 === 0 || done === todo.length) {
+          console.log("  ... %d/%d", done, todo.length);
+          fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
+        }
+      } else {
+        failed.push(it.key + " :: " + res.err);
+        console.log("  ! 失敗 %s :: %s", it.key, res.err);
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: conc }, (_, n) => worker(n)));
+  fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
+  console.log("上傳完成 %d，失敗 %d", done, failed.length);
+  if (failed.length) console.log(failed.slice(0, 10).join("\n"));
+
+  // ---- 生成 img-map.js ----
+  const exact = {};   // 全相對路徑（含擴展名）
+  const stem = {};    // 去擴展名（目錄 + 主名）
+  for (const k of Object.keys(cache)) {
+    if (!cache[k].url) continue;
+    exact[k] = cache[k].url;
+    const dir = k.slice(0, k.lastIndexOf("/"));
+    const base = k.slice(k.lastIndexOf("/") + 1).replace(/\.[^.]+$/, "");
+    stem[dir + "/" + base] = cache[k].url;
+  }
+
+  // ---- 生成字體覆寫 CSS（8 條 @font-face，指向應用存儲）----
+  // 與 tokens.css 的宣告同名同字重；注入的 <style> 更靠後 → 生效。
+  const FF = [
+    ["C-NEO Sans", 400, "assets/fonts/SourceHanSansCN-400.woff2", "woff2"],
+    ["C-NEO Sans", 500, "assets/fonts/SourceHanSansCN-500.woff2", "woff2"],
+    ["C-NEO Sans", 700, "assets/fonts/SourceHanSansCN-700.woff2", "woff2"],
+    ["Source Han Sans CN", 400, "assets/fonts/SourceHanSansCN-400.woff2", "woff2"],
+    ["Source Han Sans CN", 500, "assets/fonts/SourceHanSansCN-500.woff2", "woff2"],
+    ["Source Han Sans CN", 700, "assets/fonts/SourceHanSansCN-700.woff2", "woff2"],
+    ["DingTalk JinBuTi", 400, "assets/fonts/DingTalkJinBuTi-Regular.ttf", "truetype"],
+    ["Alimama ShuHeiTi", 700, "assets/fonts/AlimamaShuHeiTi-Bold.ttf", "truetype"],
+  ];
+  const fontCss = FF.map(([fam, w, file, fmt]) => {
+    const u = cache[file] && cache[file].url;
+    if (!u) return "";
+    return '@font-face{font-family:"' + fam + '";src:url("' + u + '") format("' + fmt +
+      '");font-weight:' + w + ';font-style:normal;font-display:block}';
+  }).filter(Boolean).join("");
+  console.log("字體覆寫 %d/%d 條",
+    fontCss.split("@font-face").length - 1, FF.length);
+
+  const js = `/* 自動生成，勿手改 —— 由 tools/miaoda_upload.js 產出。
+ *
+ * 妙搭應用存儲的素材映射。站點裡照舊寫 assets/fig/xxx.png，
+ * 由下面的替換器在**運行時**換成遠端地址；本地開發（file:// 與 localhost）
+ * 不替換，繼續走本地 PNG，所以本地那套 1:1 像素校驗不受影響。
+ *
+ * 換素材後重跑：tools/prep_miaoda_assets.py && tools/miaoda_upload.js --app-id <id>
+ */
+(function () {
+  "use strict";
+  var EXACT = ${JSON.stringify(exact)};
+  var STEM = ${JSON.stringify(stem)};
+  var FONT_CSS = ${JSON.stringify(fontCss)};
+
+  // 本地開發不替換
+  var h = location.hostname;
+  if (location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" ||
+      h === "[::1]" || h === "0.0.0.0" || h === "") return;
+
+  // 字體：在 head 裡同步注入，搶在任何文字渲染之前
+  if (FONT_CSS) {
+    var st = document.createElement("style");
+    st.setAttribute("data-miaoda", "fonts");
+    st.textContent = FONT_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function lookup(v) {
+    if (!v) return null;
+    v = String(v);
+    // 歸一化：'./assets/...'、'http://host/assets/...'、'file:///C:/…/assets/...'
+    // 都收斂成 'assets/...'（鍵就是站內相對路徑）
+    var i = v.indexOf("assets/");
+    if (i > 0) v = v.slice(i); else v = v.replace(/^\\.\\//, "");
+    if (EXACT[v]) return EXACT[v];
+    var p = v.lastIndexOf("/"), dir = p > -1 ? v.slice(0, p) : "";
+    var base = (p > -1 ? v.slice(p + 1) : v).replace(/\\.[^.]+$/, "");
+    return STEM[dir + "/" + base] || null;
+  }
+
+  function swap(el, attr) {
+    var cur = el.getAttribute(attr);
+    if (!cur || el.dataset.miaodaSwap === "1" || el.dataset.miaodaLocal) return;
+    var url = lookup(cur);
+    if (!url) return;
+    el.dataset.miaodaLocal = cur;      // 記住本地路徑，失敗時回退
+    el.setAttribute(attr, url);
+    el.dataset.miaodaSwap = "1";
+  }
+
+  // 行內 style 裡的 url(...)：稿裡有 1 處背景圖走的是
+  // style="background-image:url('assets/fig/p942266.png')" 這種寫法，
+  // 不會出現在 <img src> 上，必須單獨處理。
+  var URL_RE = /url\\(\\s*(['"]?)([^)'"]+)\\1\\s*\\)/g;
+  function swapInline(el) {
+    if (!el.getAttribute || el.dataset.miaodaStyle === "1") return;
+    if (!el.hasAttribute || !el.hasAttribute("style")) return;
+    var raw = el.getAttribute("style");
+    if (!raw || raw.indexOf("url(") < 0) return;
+    var changed = false;
+    var out = raw.replace(URL_RE, function (whole, q, target) {
+      var u = lookup(target);
+      if (!u) return whole;
+      changed = true;
+      return 'url("' + u + '")';
+    });
+    if (!changed) return;
+    el.dataset.miaodaStyleLocal = raw;
+    el.dataset.miaodaStyle = "1";
+    el.setAttribute("style", out);
+  }
+
+  function sweep(list) {
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var t = el.tagName;
+      if (t === "IMG" || t === "VIDEO" || t === "SOURCE") {
+        swap(el, "src");
+        if (el.hasAttribute("poster")) swap(el, "poster");
+      }
+      swapInline(el);
+    }
+  }
+
+  // 加載失敗 → 換回本地相對路徑（只回退一次，避免死循環）
+  document.addEventListener("error", function (e) {
+    var el = e.target;
+    if (!el || !el.dataset || el.dataset.miaodaSwap !== "1") return;
+    var local = el.dataset.miaodaLocal;
+    if (!local) return;
+    delete el.dataset.miaodaSwap;
+    el.removeAttribute("data-miaoda-local");
+    el.setAttribute("src", local);
+  }, true);
+
+  // 觀察者立刻註冊（本檔案在 head 裡）：解析階段插入的 <img> 也會被 MutationObserver
+  // 以微任務捕獲，通常早於網路回應到達 → 不等瀏覽器去請求那個不存在的本地路徑。
+  new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === "attributes") {
+        if (m.attributeName === "style") swapInline(m.target);
+        else swap(m.target, m.attributeName);
+        continue;
+      }
+      for (var j = 0; j < m.addedNodes.length; j++) {
+        var n = m.addedNodes[j];
+        if (n.nodeType !== 1) continue;
+        if (/^(IMG|VIDEO|SOURCE)$/.test(n.tagName)) sweep([n]);
+        if (n.querySelectorAll) sweep(n.querySelectorAll("img, video, source, [style]"));
+      }
+    }
+  }).observe(document.documentElement, {
+    childList: true, subtree: true,
+    attributes: true, attributeFilter: ["src", "poster", "style"]
+  });
+
+  function boot() {
+    // 補一遍兜底：內容區是 JS 模板渲染的，插入時若已錯過觀察者也在這裡撈回來
+    sweep(document.querySelectorAll("img, video, source, [style]"));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else { boot(); }
+})();
+`;
+
+  fs.writeFileSync(OUT_JS, js, "utf8");
+  console.log("映射 %d 條（exact %d / stem %d）-> %s",
+    Object.keys(cache).length, Object.keys(exact).length, Object.keys(stem).length, OUT_JS);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,5 @@
+ROOT Frame 2 (1023:384) 1200.0x531.0 @(13288.0,664.0)  fills=[]
+     opacity=None radius=None strokes=[]
+  TEXT       設計原則                                   (  13288.0,    664.0)     96.0x31.0     fill=#202020 <<設計原則>> [Source Han Sans CN 500 24.0/31.0 ls0.0 LEFT]
+  GROUP      Group 13                               (  13288.0,    715.0)   1200.0x480.0   
+    RECTANGLE  image 2                                (  13288.0,    715.0)   1200.0x480.0    fill=IMAGE

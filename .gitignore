@@ -1,0 +1,61 @@
+# ============================================================================
+# C-NEO 設計規範 · 1:1 HTML 還原站
+#
+# 原則：只追蹤「人手寫的」與「改不動的小檔」。
+#       凡能由 tools/ 重新生成的（Figma 導出、截圖、QA 產物、上傳中間層）一律不進倉庫
+#       —— 專案本體 1.3 GB，按下面規則入庫約 15 MB。
+#
+# 注意：gitignore 的 `#` 只在「行首」才是註解，寫在模式後面會被當成模式的一部分，
+#       所以下面一律把說明放自己一行。
+# ============================================================================
+
+# --- 憑證：絕對不進倉庫 ---------------------------------------------------
+.figma/token.txt
+*.token
+*credential*
+
+# --- 由 Figma API 重新導出 -------------------------------------------------
+# tools/export_images.py  -> site/assets/fig/
+# tools/fetch_frames.py   -> .figma/raw/frames/
+# tools/export_refs.py    -> .figma/refs/pages/（1:1 比對基準圖，134 MB）
+# tools/shot.py、qa_all.py -> .figma/shots/（756 MB，每次 QA 都重生）
+.figma/raw/
+.figma/refs/
+.figma/shots/
+.figma/crops/
+.figma/diff/
+.figma_thumbnail.png
+site/assets/fig/
+
+# --- QA 產物：全部可由 tools/ 重跑生成（100 MB）-----------------------------
+_qa/
+
+# --- 妙搭發布的中間層與嵌套倉庫 ---------------------------------------------
+# _miaoda/repo 自己是一個 git 倉庫（分支 sprint/default），不能套娃
+_miaoda/repo/
+# _miaoda/src ＝ site/ 去掉素材的鏡像，可由 site/ 重新生成
+_miaoda/src/
+# _unused 裡那份字體是 _backup/fonts-src 的重複（4.3 MB），只留 .unused 腳本
+_miaoda/_unused/fonts_from_repo/
+_miaoda/_upwork_*/
+_miaoda/_shadow_*/
+# 25 MB 素材集（PNG→WebP 產物）
+_miaoda/upload/*
+# 下面三個是「線上狀態的紀錄」，值得留
+!_miaoda/upload/_urls.tsv
+!_miaoda/upload/_list.tsv
+!_miaoda/upload/_manifest.json
+
+# --- 備份快照：git 從此承擔版本歷史，快照只留兩個例外 ------------------------
+_backup/*
+# display 字體的源 TTF（3.4 MB，沒有它無法重新子集化）
+!_backup/fonts-src/
+# 全站像素基線報告（幾十 KB，用來跨版本比對 p32/MAE）
+!_backup/*.json
+
+# --- 系統垃圾 / 臨時改名 ----------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+*.old
+*.tmp

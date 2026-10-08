@@ -1,0 +1,840 @@
+y     0.0 x     0.0   1920.0x6860.0   FRAME       7颜色系统                           fill:#F9F9FB CLIP | 7颜色系统
+  y     0.0 x     0.0   1920.0x564.0    INSTANCE    banner组合                        fill:#FFFFFF CLIP | 7颜色系统/banner组合
+    y     0.0 x     0.0   1920.0x564.0    INSTANCE    背景图                             | 7颜色系统/banner组合/背景图
+      y     0.0 x     0.0   1920.0x564.0    RECTANGLE   bg                              fill:IMG | 7颜色系统/banner组合/背景图/bg
+      y     0.0 x     0.0   1460.0x564.0    RECTANGLE   遮罩                              fill:LINEAR[#F4FEFC>#F4FEFC>#F4FEFC]@(0.0,0.5),(1.0,0.5 op:0.5 | 7颜色系统/banner组合/背景图/遮罩
+  y     0.0 x     0.0   1920.0x100.0    INSTANCE    遮罩                              | 7颜色系统/遮罩
+    y     0.0 x     0.0   1920.0x100.0    RECTANGLE   遮罩                              fill:LINEAR[#FFFFFF>#FFFFFF]@(0.5,0.0),(0.5,1.0),(0.5,0 fx:BACKGROUND_BLUR/#000000@1/yNone/b0.0 | 7颜色系统/遮罩/遮罩
+      y    12.0 x   248.0    379.0x11.0     RECTANGLE   Rectangle                       fill:#516CF7 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+      y    16.0 x  1305.0    597.0x11.0     RECTANGLE   Rectangle                       fill:#22C3F1 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+  y    20.0 x   260.0   1400.0x64.0     INSTANCE    header                          str:#FFFFFF/1.0 r:30.0 | 7颜色系统/header
+    y    20.0 x   260.0   1400.0x64.0     RECTANGLE   Background                      fill:#FFFFFF@0.50 str:#FFFFFF/1.0 r:30.0 fx:DROP_SHADOW/#47615E@0.15/y10.0/b60.0 fx:GLASS/#000000@1/yNone/bNone | 7颜色系统/header/Background
+    y    20.0 x   260.0   1400.0x64.0     FRAME       光晕                              r:30.0 CLIP | 7颜色系统/header/光晕
+    y    20.0 x   928.0    560.0x64.0     FRAME       right                           AUTOH/gapNone/padNone,None,None,None/,CENTER | 7颜色系统/header/right
+      y    20.0 x   928.0    140.0x64.0     INSTANCE    菜单                              AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/header/right/菜单
+        y    20.0 x   928.0    140.0x64.0     FRAME       菜单                              AUTOV/gap10.0/pad24.0,22.0,24.0,22.0/CENTER,CENTER CLIP | 7颜色系统/header/right/菜单/菜单
+      y    20.0 x  1068.0    140.0x64.0     INSTANCE    菜单                              AUTOH/gapNone/padNone,None,None,None/, | 7颜色系统/header/right/菜单
+        y    20.0 x  1068.0    140.0x64.0     FRAME       菜单                              AUTOH/gap10.0/pad24.0,22.0,24.0,22.0/CENTER,CENTER CLIP | 7颜色系统/header/right/菜单/菜单
+      y    20.0 x  1208.0    140.0x64.0     INSTANCE    菜单                              AUTOH/gapNone/padNone,None,None,None/, | 7颜色系统/header/right/菜单
+        y    20.0 x  1208.0    140.0x64.0     FRAME       菜单                              AUTOH/gap10.0/pad24.0,22.0,24.0,22.0/CENTER,CENTER CLIP | 7颜色系统/header/right/菜单/菜单
+      y    20.0 x  1348.0    140.0x64.0     INSTANCE    菜单                              AUTOH/gapNone/padNone,None,None,None/, | 7颜色系统/header/right/菜单
+        y    20.0 x  1348.0    140.0x64.0     FRAME       菜单                              AUTOH/gap10.0/pad24.0,22.0,24.0,22.0/CENTER,CENTER CLIP | 7颜色系统/header/right/菜单/菜单
+          y    22.0 x   980.0     36.0x60.0     FRAME       Frame 1                         str:#202020/1.0 AUTOH/gap10.0/padNone,17.0,None,17.0/CENTER,CENTER | 7颜色系统/header/right/菜单/菜单/Frame 1
+      y    27.0 x  1115.0    448.0x9.0      RECTANGLE   Rectangle                       fill:#4AC06F r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+    y    33.0 x   360.0    464.0x38.0     FRAME       left                            AUTOH/gap56.0/padNone,None,None,None/,CENTER | 7颜色系统/header/left
+      y    33.0 x   599.0    225.0x38.0     FRAME       文本输入框                           fill:#F0F0F3 r:48.0 op:0.8 AUTOH/gap12.0/pad12.0,8.0,12.0,8.0/,CENTER | 7颜色系统/header/left/文本输入框
+            y    36.0 x   360.0     25.6x32.0     RECTANGLE   Rectangle                       fill:IMG | 7颜色系统/header/left/logo/logo/Clip path group/Rectangle
+      y    36.0 x   360.0    183.0x32.0     GROUP       logo                            | 7颜色系统/header/left/logo
+        y    36.0 x   360.0     38.0x32.0     FRAME       logo                            CLIP | 7颜色系统/header/left/logo/logo
+          y    36.5 x   360.5     24.5x31.0     GROUP       Clip path group                 | 7颜色系统/header/left/logo/logo/Clip path group
+            y    36.5 x   360.5     24.5x31.0     GROUP       clippath                        | 7颜色系统/header/left/logo/logo/Clip path group/clippath
+              y    36.5 x   360.5     24.5x31.0     VECTOR      Vector                          fill:#000000 | 7颜色系统/header/left/logo/logo/Clip path group/clippath/Vector
+    y    36.0 x  1528.0     92.0x32.0     GROUP       名字                              r:0/0/0/0 | 7颜色系统/header/名字
+      y    36.1 x  1528.0     31.9x31.9     GROUP       Pic                             r:0/0/0/0 | 7颜色系统/header/名字/Pic
+        y    36.1 x  1528.0     31.9x31.9     ELLIPSE     Ellipse                         fill:#BDEEEE | 7颜色系统/header/名字/Pic/Ellipse
+        y    36.1 x  1528.0     31.9x31.9     RECTANGLE   Avatar                          fill:IMG r:34.38203430175781 | 7颜色系统/header/名字/Pic/Avatar
+      y    36.0 x  1568.0     30.0x10.0     TEXT        管理員                             fill:#8D8D8D TXT<管理員> [Source Han Sans CN|700|10.0|lh16.0|ls0.0|LEFT|UPPER] | 7颜色系统/header/名字/管理員
+        y    41.0 x   639.0    153.0x22.0     TEXT        请输入                             fill:#8D8D8D TXT<在C-NEO  Design中搜索> [Source Han Sans CN|700|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/header/left/文本输入框/请输入
+            y    39.0 x   980.0     36.0x26.0     TEXT        首页                              fill:#202020 TXT<設計> [Source Han Sans CN|700|18.0|lh26.0|ls0.0|CENTER] | 7颜色系统/header/right/菜单/菜单/Frame 1/首页
+          y    39.0 x  1120.0     36.0x26.0     TEXT        首页                              fill:#646464 TXT<模式> [Source Han Sans CN|700|18.0|lh26.0|ls0.0|CENTER] | 7颜色系统/header/right/菜单/菜单/首页
+          y    39.0 x  1260.0     36.0x26.0     TEXT        首页                              fill:#646464 TXT<組件> [Source Han Sans CN|700|18.0|lh26.0|ls0.0|CENTER] | 7颜色系统/header/right/菜单/菜单/首页
+          y    39.0 x  1400.0     36.0x26.0     TEXT        首页                              fill:#646464 TXT<資源> [Source Han Sans CN|700|18.0|lh26.0|ls0.0|CENTER] | 7颜色系统/header/right/菜单/菜单/首页
+      y    44.0 x   273.0    226.0x17.0     RECTANGLE   Rectangle                       fill:#17EE91 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+        y    43.0 x   406.0    137.0x18.0     GROUP       Group 2                         r:0/0/0/0 | 7颜色系统/header/left/logo/Group 2
+          y    43.0 x   406.0    137.0x18.0     TEXT        C-NEO Design                    fill:#202020 TXT<C-NEO  Design> [Source Han Sans CN|700|18.0|lh18.0|ls1.0|LEFT] | 7颜色系统/header/left/logo/Group 2/C-NEO Design
+        y    44.0 x   611.0     16.0x16.0     INSTANCE    通用/搜索                           | 7颜色系统/header/left/文本输入框/通用/搜索
+          y    45.0 x   612.0     14.0x14.0     VECTOR      形状                              fill:#8D8D8D | 7颜色系统/header/left/文本输入框/通用/搜索/形状
+      y    44.0 x  1305.0    482.0x17.0     RECTANGLE   Rectangle                       fill:#22B4B3 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+          y    48.2 x   376.5     20.9x6.8      VECTOR      Vector                          fill:LINEAR[#1AB8B5>#26E4A8>#16EE90]@(0.0,0.5),(1.0,0.5 | 7颜色系统/header/left/logo/logo/Vector
+      y    52.0 x  1604.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/header/名字/Icon / 4
+      y    54.0 x  1568.0     28.0x14.0     TEXT        閆威                              fill:#202020 TXT<閆威> [Source Han Sans CN|700|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/header/名字/閆威
+        y    56.5 x  1606.0     12.0x6.7      VECTOR      路径                              fill:#8D8D8D | 7颜色系统/header/名字/Icon / 4/路径
+    y    64.0 x  1180.0    600.0x500.0    INSTANCE    图标                              CLIP | 7颜色系统/banner组合/图标
+      y    64.0 x  1190.0    600.0x500.0    RECTANGLE   icon                            fill:IMG | 7颜色系统/banner组合/图标/icon
+      y    79.0 x  1115.0    672.0x10.0     RECTANGLE   Rectangle                       fill:#22C3F1 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+      y    84.0 x   702.0    448.0x12.0     RECTANGLE   Rectangle                       fill:#4AC06F r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+      y    92.0 x  1385.0    586.0x11.0     RECTANGLE   Rectangle                       fill:#9251F7 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/header/光晕/Rectangle
+  y   104.0 x    20.0    228.0x956.0    INSTANCE    菜单栏                             | 7颜色系统/菜单栏
+    y   104.0 x    20.0    228.0x956.0    RECTANGLE   Background                      fill:#FFFFFF@0.00 str:#FFFFFF/1.0 r:26.0 fx:DROP_SHADOW/#47615E@0.1/y10.0/b60.0 fx:GLASS/#000000@1/yNone/bNone | 7颜色系统/菜单栏/Background
+    y   104.0 x    20.0    228.0x956.0    FRAME       彩色                              r:26.0 op:0.6 CLIP | 7颜色系统/菜单栏/彩色
+        y   124.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/总览/Lights
+    y   124.0 x    20.0    228.0x916.0    RECTANGLE   Background                      fill:#FFFFFF r:26.0 | 7颜色系统/菜单栏/Background
+    y   124.0 x    36.0    196.0x918.0    INSTANCE    菜单/设计                           AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计
+      y   124.0 x    36.0    196.0x54.0     INSTANCE    总览                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/总览
+      y   138.0 x     8.0     66.0x106.0    RECTANGLE   Rectangle                       fill:#516CF7 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+        y   140.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<總覽> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/总览/文本
+        y   143.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        HIDDEN | 7颜色系统/菜单栏/菜单/设计/总览/Icon / 4
+          y   144.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/总览/Icon / 4/路径
+    y   164.0 x   360.0    195.0x56.0     TEXT        主标题                             fill:#202020 str:#333333/0.4000000059604645 TXT<颜色系统> [DingTalk JinBuTi|400|48.0|lh56.0|ls1.0|LEFT] | 7颜色系统/banner组合/主标题
+      y   178.0 x    36.0    196.0x54.0     INSTANCE    设计原则                            r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/设计原则
+        y   178.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/设计原则/Lights
+      y   186.0 x   192.0    104.0x106.0    RECTANGLE   Rectangle                       fill:#22C3F1 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+        y   194.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<設計原則> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/设计原则/文本
+        y   197.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        HIDDEN | 7颜色系统/菜单栏/菜单/设计/设计原则/Icon / 4
+          y   198.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/设计原则/Icon / 4/路径
+        y   232.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/Lights
+      y   232.0 x    36.0    196.0x54.0     INSTANCE    C-NEO UX设计准则                    r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则
+    y   244.0 x   360.0    680.0x192.0    TEXT        副标题                             fill:#202020 TXT<顏色是用戶感知界面內容及產品特性的直觀方式和媒介，合理且和諧的顏色搭配能夠提高界面的可用性，為我們的界面帶來統一且可識別的一致性，提升用戶體驗和感知。
+
+C-NEO Design 系統采用安全感和專業性並存的青綠做為主色，並采用有梯度的字體顏色，讓整體界面更加有質感。> [Source Han Sans CN|400|19.0|lh32.0|ls0.0|LEFT] | 7颜色系统/banner组合/副标题
+              y   247.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1/List/03/Lights
+        y   248.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<C-NEO UX設計准則> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/文本
+        y   251.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/Icon / 4
+          y   252.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/Icon / 4/路径
+        y   286.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/Lights
+      y   286.0 x    36.0    196.0x176.0    FRAME       C-NEO UX设计准则                    HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则
+        y   286.0 x    36.0    196.0x44.0     INSTANCE    菜单1                             | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1
+      y   286.0 x    36.0    196.0x54.0     INSTANCE    产品体验一致性规范                       r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范
+          y   286.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1/Vector
+          y   290.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1/List
+            y   290.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1/List/03
+              y   291.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2/List/03/Lights
+      y   293.0 x   159.0     78.0x87.0     RECTANGLE   Rectangle                       fill:#4AC06F r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+              y   298.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<產品氣質> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单1/List/03/文本
+          y   300.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2/Vector
+        y   302.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<產品體驗一致性規范> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/文本
+        y   305.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/Icon / 4
+          y   306.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/Icon / 4/路径
+        y   330.0 x    36.0    196.0x44.0     INSTANCE    菜单2                             | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2
+              y   335.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3/List/03/Lights
+          y   334.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2/List
+            y   334.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2/List/03
+        y   340.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/框架/Lights
+      y   340.0 x    36.0    196.0x54.0     INSTANCE    框架                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/框架
+          y   344.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3/Vector
+              y   342.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<全局設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单2/List/03/文本
+        y   356.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<框架> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/框架/文本
+        y   359.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/框架/Icon / 4
+          y   360.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/框架/Icon / 4/路径
+        y   374.0 x    36.0    196.0x44.0     INSTANCE    菜单3                             | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3
+          y   378.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3/List
+            y   378.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3/List/03
+              y   379.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4/List/03/Lights
+              y   386.0 x    91.0     95.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<C-NEO 設計准則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单3/List/03/文本
+          y   388.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4/Vector
+      y   394.0 x    36.0    196.0x54.0     INSTANCE    板式                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/板式
+        y   394.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/板式/Lights
+        y   410.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<板式> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/板式/文本
+        y   413.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/板式/Icon / 4
+        y   418.0 x    36.0    196.0x44.0     INSTANCE    菜单4                             | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4
+          y   414.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/板式/Icon / 4/路径
+          y   422.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4/List
+            y   422.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4/List/03
+              y   430.0 x    91.0     95.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<C-NEO 設計指南> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/C-NEO UX设计准则/菜单4/List/03/文本
+        y   448.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/间距/Lights
+      y   448.0 x    36.0    196.0x54.0     INSTANCE    间距                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/间距
+      y   460.0 x   192.0     84.0x183.0    RECTANGLE   Rectangle                       fill:#516CF7 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+        y   464.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<間距> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/间距/文本
+        y   467.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/间距/Icon / 4
+          y   468.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/间距/Icon / 4/路径
+              y   477.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1/List/03/Lights
+      y   502.0 x    36.0    196.0x54.0     INSTANCE    颜色系统                            fill:#D4F4F4 str:#D4F4F4/0.4746094048023224 r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER CLIP | 7颜色系统/菜单栏/菜单/设计/颜色系统
+        y   502.2 x    36.0    195.0x54.0     RECTANGLE   Lights                          fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/颜色系统/Lights
+              y   517.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List/03/Lights
+      y   516.0 x    36.0    196.0x220.0    FRAME       产品体验一致性规范                       HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范
+        y   516.0 x    36.0    196.0x44.0     INSTANCE    菜单1                             | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1
+          y   516.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1/Vector
+              y   521.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List/03/Lights
+        y   518.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#1B8C8B TXT<顏色系統> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/颜色系统/文本
+          y   520.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1/List
+            y   520.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1/List/03
+        y   521.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/颜色系统/Icon / 4
+          y   525.5 x   202.0     12.0x6.7      VECTOR      路径                              fill:#8D8D8D | 7颜色系统/菜单栏/菜单/设计/颜色系统/Icon / 4/路径
+          y   530.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/Vector
+              y   528.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<通用視覺> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单1/List/03/文本
+      y   556.0 x    36.0    196.0x88.0     FRAME       颜色系统                            AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/颜色系统
+        y   556.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单
+          y   556.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/Vector
+              y   561.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List/03/Lights
+        y   560.0 x    36.0    196.0x44.0     INSTANCE    菜单2                             | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2
+          y   560.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List
+            y   560.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List/03
+              y   565.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List/03/Lights
+          y   564.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List
+            y   564.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List/03
+          y   570.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/Vector
+              y   568.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List/03/文本
+              y   572.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<導航> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List/03/文本
+          y   574.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/Vector
+        y   600.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单
+        y   604.0 x    36.0    196.0x44.0     INSTANCE    菜单2                             | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2
+          y   604.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List
+            y   604.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List/03
+              y   609.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3/List/03/Lights
+          y   608.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List
+            y   608.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List/03
+              y   612.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<色板> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/颜色系统/菜单/List/03/文本
+          y   618.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3/Vector
+              y   616.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<數據錄入> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单2/List/03/文本
+        y   644.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/字体/Lights
+      y   644.0 x    36.0    196.0x54.0     INSTANCE    字体                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/字体
+        y   648.0 x    36.0    196.0x44.0     INSTANCE    菜单3                             | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3
+              y   653.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4/List/03/Lights
+          y   652.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3/List
+            y   652.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3/List/03
+        y   660.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<字體> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/字体/文本
+              y   660.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<數據展示> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单3/List/03/文本
+          y   662.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4/Vector
+        y   663.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/字体/Icon / 4
+          y   664.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/字体/Icon / 4/路径
+  y   664.0 x   360.0   1200.0x592.0    FRAME       设计原则                            AUTOV/gap60.0/padNone,None,None,None/, | 7颜色系统/设计原则
+    y   664.0 x   360.0   1200.0x531.0    FRAME       Frame 2                         AUTOV/gap20.0/padNone,None,None,None/, | 7颜色系统/设计原则/Frame 2
+      y   664.0 x   360.0     96.0x31.0     TEXT        設計原則                            fill:#202020 TXT<設計原則> [Source Han Sans CN|500|24.0|lh31.0|ls0.0|LEFT] | 7颜色系统/设计原则/Frame 2/設計原則
+        y   692.0 x    36.0    196.0x44.0     INSTANCE    菜单4                             | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4
+        y   698.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/图标/Lights
+      y   698.0 x    36.0    196.0x54.0     INSTANCE    图标                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/图标
+          y   696.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4/List
+            y   696.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4/List/03
+              y   704.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<反饋> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/产品体验一致性规范/菜单4/List/03/文本
+        y   714.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<圖標> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图标/文本
+        y   717.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/图标/Icon / 4
+      y   715.0 x   360.0   1200.0x480.0    GROUP       Group 13                        | 7颜色系统/设计原则/Frame 2/Group 13
+        y   715.0 x   360.0   1200.0x480.0    RECTANGLE   image 2                         fill:IMG | 7颜色系统/设计原则/Frame 2/Group 13/image 2
+          y   718.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/图标/Icon / 4/路径
+              y   751.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03/Lights
+        y   752.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/插画/Lights
+      y   752.0 x    36.0    196.0x54.0     INSTANCE    插画                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/插画
+        y   768.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<插畫> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/插画/文本
+        y   771.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/插画/Icon / 4
+          y   772.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/插画/Icon / 4/路径
+      y   790.0 x    36.0    196.0x132.0    FRAME       框架                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/框架
+        y   790.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/框架/菜单
+          y   790.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/框架/菜单/Vector
+          y   794.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List
+            y   794.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03
+              y   795.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03/Lights
+              y   802.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<柵格> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03/文本
+          y   804.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/框架/菜单/Vector
+        y   806.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/图表可视化/Lights
+      y   806.0 x    36.0    196.0x54.0     INSTANCE    图表可视化                           r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/图表可视化
+      y   813.0 x   159.0    117.0x100.0    RECTANGLE   Rectangle                       fill:#22C3F1 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+        y   822.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<圖表可視化> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/文本
+        y   825.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/图表可视化/Icon / 4
+          y   826.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/图表可视化/Icon / 4/路径
+        y   834.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/框架/菜单
+              y   839.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03/Lights
+          y   838.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List
+            y   838.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03
+          y   848.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/框架/菜单/Vector
+              y   846.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<布局> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03/文本
+        y   860.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/动效/Lights
+      y   860.0 x    36.0    196.0x54.0     INSTANCE    动效                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/动效
+        y   876.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<動效> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/动效/文本
+      y   875.0 x    87.0     78.0x113.0    RECTANGLE   Rectangle                       fill:#4AC06F r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+        y   878.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/框架/菜单
+          y   882.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List
+            y   882.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03
+        y   879.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/动效/Icon / 4
+          y   880.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/动效/Icon / 4/路径
+              y   890.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<層級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/框架/菜单/List/03/文本
+        y   914.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/Lights
+      y   914.0 x    36.0    196.0x54.0     INSTANCE    模型通用规范                          r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/模型通用规范
+        y   930.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<模型通用規范> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/文本
+        y   933.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/模型通用规范/Icon / 4
+              y   937.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03/Lights
+          y   934.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/Icon / 4/路径
+      y   945.0 x   206.0    102.0x113.0    RECTANGLE   Rectangle                       fill:#9251F7 r:100.0 op:0.1 fx:LAYER_BLUR/#000000@1/yNone/b64.0 | 7颜色系统/菜单栏/彩色/Rectangle
+  y   947.0 x  1792.0     64.0x64.0     INSTANCE    top                             fill:#FFFFFF@0.60 r:26.0 fx:DROP_SHADOW/#404A48@0.1/y30.0/b30.0 fx:GLASS/#000000@1/yNone/bNone | 7颜色系统/top
+    y   957.0 x  1808.0     32.0x32.0     INSTANCE    方向/上_线条                         | 7颜色系统/top/方向/上_线条
+      y   966.0 x  1812.0     24.0x13.3     VECTOR      路径                              fill:#646464 | 7颜色系统/top/方向/上_线条/路径
+        y   968.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/Lights
+      y   968.0 x    36.0    196.0x54.0     INSTANCE    UE平台模型规范                        r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范
+      y   976.0 x    36.0    196.0x132.0    FRAME       板式                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/板式
+        y   976.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/板式/菜单
+          y   976.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/板式/菜单/Vector
+    y   976.0 x  1812.0     25.0x20.0     TEXT        TOP                             fill:#646464 TXT<TOP> [Alimama ShuHeiTi|700|12.0|lh20.0|ls0.0|LEFT] | 7颜色系统/top/TOP
+              y   981.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03/Lights
+          y   980.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List
+            y   980.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03
+        y   984.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<UE平台模型規范> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/文本
+              y   988.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<通欄布局樣式> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03/文本
+        y   987.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/Icon / 4
+          y   988.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/Icon / 4/路径
+          y   990.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/板式/菜单/Vector
+        y  1020.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/板式/菜单
+              y  1025.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03/Lights
+        y  1022.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/Lights
+      y  1022.0 x    36.0    196.0x54.0     INSTANCE    WEB-3D模型规范                      r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范
+          y  1024.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List
+            y  1024.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03
+          y  1034.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/板式/菜单/Vector
+              y  1032.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<多列布局樣式> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03/文本
+        y  1038.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<WEB-3D模型規范> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/文本
+        y  1041.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/Icon / 4
+          y  1042.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/Icon / 4/路径
+        y  1064.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/板式/菜单
+          y  1068.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List
+            y  1068.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03
+        y  1076.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/加载/Lights
+      y  1076.0 x    36.0    196.0x54.0     INSTANCE    加载                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/加载
+              y  1076.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<卡片布局樣式> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/板式/菜单/List/03/文本
+        y  1092.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<加載> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/加载/文本
+        y  1095.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/加载/Icon / 4
+          y  1096.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/加载/Icon / 4/路径
+              y  1123.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03/Lights
+        y  1130.0 x   -14.4    278.1x53.2     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#CC8B8B>#A33B3B]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b37.96875 | 7颜色系统/菜单栏/菜单/设计/文案/Lights
+      y  1130.0 x    36.0    196.0x54.0     INSTANCE    文案                              r:12.0 AUTOH/gapNone/pad16.0,16.0,16.0,16.0/,CENTER | 7颜色系统/菜单栏/菜单/设计/文案
+        y  1146.0 x    52.0    148.0x22.0     TEXT        文本                              fill:#646464 TXT<文案> [Source Han Sans CN|500|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/文本
+        y  1149.0 x   200.0     16.0x16.0     INSTANCE    Icon / 4                        | 7颜色系统/菜单栏/菜单/设计/文案/Icon / 4
+          y  1150.8 x   204.7      6.7x12.0     VECTOR      路径                              fill:#8D8D8D rot-1.57 | 7颜色系统/菜单栏/菜单/设计/文案/Icon / 4/路径
+      y  1162.0 x    36.0    196.0x132.0    FRAME       间距                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/间距
+        y  1162.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/间距/菜单
+          y  1162.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/间距/菜单/Vector
+              y  1167.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03/Lights
+          y  1166.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List
+            y  1166.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03
+          y  1176.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/间距/菜单/Vector
+              y  1174.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<間距規則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03/文本
+        y  1206.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/间距/菜单
+          y  1210.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List
+            y  1210.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03
+              y  1211.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03/Lights
+              y  1218.0 x    91.0     65.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<間距尺度表> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03/文本
+          y  1220.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/间距/菜单/Vector
+        y  1250.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/间距/菜单
+          y  1254.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List
+            y  1254.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03
+    y  1255.0 x   360.0   1200.0x1.0      VECTOR      Rectangle 858                   fill:#E8E8E8 | 7颜色系统/设计原则/Rectangle 858
+              y  1262.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<間距類型> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/间距/菜单/List/03/文本
+  y  1316.0 x   360.0   1200.0x5353.5   FRAME       色板                              AUTOV/gap60.0/padNone,None,None,None/, | 7颜色系统/色板
+    y  1316.0 x   360.0   1200.0x5292.5   FRAME       Frame 2                         AUTOV/gap20.0/padNone,None,None,None/, | 7颜色系统/色板/Frame 2
+      y  1316.0 x   360.0   1200.0x31.0     TEXT        色板                              fill:#202020 TXT<色板> [Source Han Sans CN|500|24.0|lh31.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/色板
+      y  1367.0 x   360.0   1200.0x30.0     TEXT        1. 基礎色版                         fill:#202020 TXT<1. 基礎色版> [Source Han Sans CN|500|20.0|lh30.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/1. 基礎色版
+      y  1417.0 x   360.0   1200.0x48.0     TEXT        基礎色板包含了我們在搭建界面中最常用到的顏色。 如黑色的灰階  fill:#202020 TXT<基礎色板包含了我們在搭建界面中最常用到的顏色。 如黑色的灰階用於界面中不同場景和組件的字體用色，能用顏色區分內容層級和重要級別。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/基礎色板包含了我們在搭建界面中最常用到的
+              y  1451.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/Lights
+      y  1485.0 x   360.0   1200.0x1108.0   FRAME       Frame 8                         AUTOV/gap16.0/padNone,None,None,None/, | 7颜色系统/色板/Frame 2/Frame 8
+        y  1485.0 x   360.0   1200.0x342.0    GROUP       Group 17                        | 7颜色系统/色板/Frame 2/Frame 8/Group 17
+          y  1485.0 x   360.0   1200.0x338.0    RECTANGLE   image 2                         fill:IMG | 7颜色系统/色板/Frame 2/Frame 8/Group 17/image 2
+          y  1485.0 x   360.0    939.0x342.0    RECTANGLE   Rectangle 874                   fill:#22B4B3 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Rectangle 874
+          y  1485.0 x  1299.0    261.0x342.0    FRAME       Frame 26                        AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26
+            y  1485.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 875                   fill:#3E9B4F | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 875
+      y  1490.0 x    36.0    196.0x220.0    FRAME       字体                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/字体
+        y  1490.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/字体/菜单
+          y  1490.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/Vector
+          y  1493.0 x  1482.0     57.0x22.0     TEXT        #3E9B4F                         fill:#FFFFFF TXT<#3E9B4F> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#3E9B4F
+              y  1495.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/Lights
+          y  1494.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List
+            y  1494.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03
+          y  1504.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/Vector
+              y  1502.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/文本
+            y  1523.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 876                   fill:#EF5F00 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 876
+          y  1531.0 x  1482.0     55.0x22.0     TEXT        #EF5F00                         fill:#FFFFFF TXT<#EF5F00> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#EF5F00
+        y  1534.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/字体/菜单
+          y  1538.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List
+            y  1538.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03
+          y  1537.0 x   392.0    273.0x30.0     TEXT        C-NEO Design V1.0               fill:#FFFFFF TXT<C-NEO  Design V1.0> [Source Han Sans CN|700|30.0|lh30.0|ls0.0|CENTER] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/C-NEO Design V1.0
+              y  1539.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/Lights
+              y  1546.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<字體設置> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/文本
+          y  1548.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/Vector
+            y  1561.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 877                   fill:#DC3E42 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 877
+          y  1569.0 x  1482.0     58.0x22.0     TEXT        #DC3E42                         fill:#FFFFFF TXT<#DC3E42> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#DC3E42
+        y  1578.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/字体/菜单
+          y  1580.0 x   396.0    156.0x30.0     TEXT        Primary Color                   fill:#FFFFFF TXT<Primary Color> [Source Han Sans CN|400|24.0|lh30.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Primary Color
+              y  1583.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/Lights
+          y  1582.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List
+            y  1582.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03
+          y  1592.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/Vector
+              y  1590.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計用字> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/文本
+            y  1599.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 878                   fill:#17EE91 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 878
+          y  1607.0 x  1482.0     56.0x22.0     TEXT        #17EE91                         fill:#FFFFFF TXT<#17EE91> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#17EE91
+        y  1622.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/字体/菜单
+          y  1626.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List
+            y  1626.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03
+              y  1627.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/Lights
+              y  1634.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<回退邏輯> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/文本
+          y  1636.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/字体/菜单/Vector
+            y  1637.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 879                   fill:#7DE0CB | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 879
+          y  1645.0 x  1482.0     60.0x22.0     TEXT        #7DE0CB                         fill:#FFFFFF TXT<#7DE0CB> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#7DE0CB
+        y  1666.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/字体/菜单
+          y  1670.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List
+            y  1670.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03
+            y  1675.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 880                   fill:#FFDC00 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 880
+              y  1678.0 x    91.0     39.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<無障礙> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/字体/菜单/List/03/文本
+          y  1683.0 x  1482.0     58.0x22.0     TEXT        #FFDC00                         fill:#FFFFFF TXT<#FFDC00> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#FFDC00
+            y  1713.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 881                   fill:#FFBA18 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 881
+          y  1721.0 x  1482.0     57.0x22.0     TEXT        #FFBA18                         fill:#FFFFFF TXT<#FFBA18> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#FFBA18
+              y  1725.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/Lights
+          y  1739.0 x   392.0    109.0x20.0     TEXT        C-NEO 青11                       fill:#FFFFFF TXT<C-NEO 青11> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/C-NEO 青11
+            y  1751.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 882                   fill:#B0E64C | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 882
+          y  1759.0 x  1482.0     58.0x22.0     TEXT        #B0E64C                         fill:#FFFFFF TXT<#B0E64C> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#B0E64C
+      y  1764.0 x    36.0    196.0x220.0    FRAME       图标                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图标
+        y  1764.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图标/菜单
+          y  1764.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/Vector
+              y  1769.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/Lights
+          y  1768.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List
+            y  1768.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03
+          y  1769.0 x   392.0     98.0x22.0     TEXT        HSB 180 81 71                   fill:#FFFFFF TXT<HSB 180  81  71> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/HSB 180 81 71
+          y  1769.0 x   522.0     87.0x22.0     TEXT        HEX #22B4B3                     fill:#FFFFFF TXT<HEX #22B4B3> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/HEX #22B4B3
+          y  1778.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/Vector
+              y  1776.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/文本
+            y  1789.0 x  1299.0    261.0x38.0     RECTANGLE   Rectangle 883                   fill:#74DAF8 | 7颜色系统/色板/Frame 2/Frame 8/Group 17/Frame 26/Rectangle 883
+          y  1797.0 x  1482.0     57.0x22.0     TEXT        #74DAF8                         fill:#FFFFFF TXT<#74DAF8> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 17/#74DAF8
+        y  1808.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图标/菜单
+              y  1813.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/Lights
+          y  1812.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List
+            y  1812.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03
+              y  1820.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<繪制規則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/文本
+          y  1822.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/Vector
+        y  1843.0 x   360.0   1200.0x24.0     TEXT        中文版頁面                           fill:#8D8D8D TXT<中文版頁面> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|CENTER] | 7颜色系统/色板/Frame 2/Frame 8/中文版頁面
+        y  1852.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图标/菜单
+              y  1857.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/Lights
+          y  1856.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List
+            y  1856.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03
+          y  1866.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/Vector
+              y  1864.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<尺寸> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/文本
+        y  1883.0 x   360.0   1200.0x710.0    GROUP       Group 18                        r:0/0/0/0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18
+          y  1883.0 x   360.0   1200.0x710.0    RECTANGLE   image 9                         fill:IMG | 7颜色系统/色板/Frame 2/Frame 8/Group 18/image 9
+        y  1896.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图标/菜单
+              y  1901.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/Lights
+          y  1900.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List
+            y  1900.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03
+              y  1908.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<圖標用色> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/文本
+          y  1910.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图标/菜单/Vector
+        y  1940.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图标/菜单
+          y  1944.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List
+            y  1944.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03
+              y  1952.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<圖標展示> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图标/菜单/List/03/文本
+              y  1999.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/Lights
+          y  2013.0 x  1165.0    332.0x189.0    GROUP       Group 19                        r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 19
+            y  2013.0 x  1165.0    332.0x189.0    RECTANGLE   Rectangle 885                   fill:#22B4B3 r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 19/Rectangle 885
+      y  2038.0 x    36.0    196.0x176.0    FRAME       插画                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/插画
+        y  2038.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/插画/菜单
+          y  2038.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/Vector
+          y  2042.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List
+            y  2042.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03
+              y  2043.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/Lights
+            y  2043.0 x  1190.0     66.0x24.0     TEXT        #22B4B3                         fill:#FFFFFF TXT<#22B4B3> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 19/#22B4B3
+              y  2050.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/文本
+          y  2052.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/Vector
+            y  2072.0 x  1190.0     82.0x20.0     TEXT        C-NEO青                          fill:#FFFFFF TXT<C-NEO青> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 19/C-NEO青
+        y  2082.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/插画/菜单
+              y  2087.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/Lights
+          y  2086.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List
+            y  2086.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03
+          y  2096.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/Vector
+              y  2094.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<色彩規范> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/文本
+        y  2126.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/插画/菜单
+          y  2130.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List
+            y  2130.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03
+              y  2131.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/Lights
+              y  2138.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<插畫設計> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/文本
+          y  2140.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/插画/菜单/Vector
+            y  2157.0 x  1190.0     30.0x22.0     TEXT        青11                             fill:#FFFFFF TXT<青11> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 19/青11
+        y  2170.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/插画/菜单
+          y  2174.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List
+            y  2174.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03
+              y  2182.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<使用場景> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/插画/菜单/List/03/文本
+              y  2229.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+      y  2268.0 x    36.0    196.0x352.0    FRAME       图表可视化                           HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化
+        y  2268.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+          y  2268.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+          y  2267.0 x  1096.0    283.0x110.0    GROUP       Group 20                        r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 20
+            y  2267.0 x  1096.0    283.0x110.0    RECTANGLE   Rectangle 885                   fill:#17EE91 r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 20/Rectangle 885
+              y  2273.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2272.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2272.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+          y  2270.0 x   423.0    283.0x110.0    GROUP       Group 21                        r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 21
+            y  2270.0 x   423.0    283.0x110.0    RECTANGLE   Rectangle 885                   fill:#646464 r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 21/Rectangle 885
+          y  2282.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+              y  2280.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+            y  2291.0 x  1120.0     64.0x24.0     TEXT        #17EE91                         fill:#FFFFFF TXT<#17EE91> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 20/#17EE91
+            y  2291.0 x  1322.0     33.0x22.0     TEXT        綠 10                            fill:#FFFFFF TXT<綠 10> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 20/綠 10
+            y  2294.0 x   447.0     63.0x24.0     TEXT        #646464                         fill:#FFFFFF TXT<#646464> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 21/#646464
+            y  2294.0 x   638.0     44.0x22.0     TEXT        灰色11                            fill:#FFFFFF TXT<灰色11> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 21/灰色11
+        y  2312.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+              y  2317.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2316.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2316.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+              y  2324.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<色彩原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+          y  2326.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+            y  2329.0 x  1120.0     82.0x20.0     TEXT        C-NEO綠                          fill:#FFFFFF TXT<C-NEO綠> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 20/C-NEO綠
+            y  2332.0 x   447.0     80.0x20.0     TEXT        二級文本                            fill:#FFFFFF TXT<二級文本> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 21/二級文本
+        y  2356.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+              y  2361.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2360.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2360.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+          y  2370.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+              y  2368.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<布局樣式> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+        y  2400.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+              y  2405.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2404.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2404.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+              y  2412.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<圖表總覽> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+          y  2414.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+          y  2424.0 x   609.0    288.0x110.0    GROUP       Group 22                        r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 22
+            y  2424.0 x   609.0    288.0x110.0    RECTANGLE   Rectangle 885                   fill:#202020 r:14.0 | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 22/Rectangle 885
+        y  2444.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+              y  2449.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2448.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2448.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+            y  2448.0 x   633.0     63.0x24.0     TEXT        #202020                         fill:#FFFFFF TXT<#202020> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 22/#202020
+            y  2448.0 x   829.0     44.0x22.0     TEXT        灰色12                            fill:#FFFFFF TXT<灰色12> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 22/灰色12
+          y  2458.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+              y  2456.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<構成> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+        y  2488.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+            y  2486.0 x   633.0     80.0x20.0     TEXT        一級文本                            fill:#FFFFFF TXT<一級文本> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 8/Group 18/Group 22/一級文本
+              y  2493.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2492.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2492.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+              y  2500.0 x    91.0     58.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<比較/趨勢> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+          y  2502.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+        y  2532.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+              y  2537.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/Lights
+          y  2536.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2536.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+          y  2546.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/Vector
+              y  2544.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<聯系> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+        y  2576.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单
+          y  2580.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List
+            y  2580.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03
+              y  2588.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<分布> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/图表可视化/菜单/List/03/文本
+      y  2613.0 x   360.0   1200.0x30.0     TEXT        2. 分類色版                         fill:#202020 TXT<2. 分類色版> [Source Han Sans CN|500|20.0|lh30.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/2. 分類色版
+              y  2635.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03/Lights
+      y  2663.0 x   360.0   1200.0x24.0     TEXT        分類色板以這些顏色分類，顏色本身不代表其他含義。提供 20   fill:#202020 TXT<分類色板以這些顏色分類，顏色本身不代表其他含義。提供 20 種顏色，依次使用。超過 10 種，再依次循環使用。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/分類色板以這些顏色分類，顏色本身不代表其
+      y  2674.0 x    36.0    196.0x132.0    FRAME       动效                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/动效
+        y  2674.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/动效/菜单
+          y  2674.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/动效/菜单/Vector
+              y  2679.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03/Lights
+          y  2678.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List
+            y  2678.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03
+          y  2688.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/动效/菜单/Vector
+              y  2686.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03/文本
+      y  2707.0 x   360.0   1200.0x24.0     TEXT        普通色彩展示順序                        fill:#202020 TXT<普通色彩展示順序> [Source Han Sans CN|500|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/普通色彩展示順序
+        y  2718.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/动效/菜单
+          y  2722.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List
+            y  2722.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03
+              y  2723.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03/Lights
+              y  2730.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<組件動效規則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03/文本
+          y  2732.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/动效/菜单/Vector
+      y  2751.0 x   360.0   1200.0x24.0     TEXT        超過 20 條顏色重復使用。                  fill:#202020 TXT<超過 20 條顏色重復使用。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/超過 20 條顏色重復使用。
+        y  2762.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/动效/菜单
+          y  2766.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List
+            y  2766.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03
+              y  2774.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<加載動效類型> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/动效/菜单/List/03/文本
+      y  2795.0 x   360.0   1200.0x60.0     FRAME       Frame 20                        AUTOV/gap16.0/padNone,None,None,40.0/, | 7颜色系统/色板/Frame 2/Frame 20
+        y  2795.0 x   360.0   1200.0x60.0     FRAME       Frame 1                         AUTOH/gapNone/padNone,None,None,None/,CENTER | 7颜色系统/色板/Frame 2/Frame 20/Frame 1
+          y  2795.0 x   360.0     60.0x60.0     RECTANGLE   Rectangle 32                    fill:#00B98D | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 32
+          y  2795.0 x   420.0     60.0x60.0     RECTANGLE   Rectangle 28                    fill:#00C2CE | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 28
+          y  2795.0 x   480.0     60.0x60.0     RECTANGLE   Rectangle 29                    fill:#23A3FF | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 29
+          y  2795.0 x   540.0     60.0x60.0     RECTANGLE   Rectangle 31                    fill:#5579FB | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 31
+          y  2795.0 x   600.0     60.0x60.0     RECTANGLE   Rectangle 30                    fill:#9B64F6 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 30
+          y  2795.0 x   660.0     60.0x60.0     RECTANGLE   Rectangle 35                    fill:#D666F2 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 35
+          y  2795.0 x   720.0     60.0x60.0     RECTANGLE   Rectangle 34                    fill:#F26BA4 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 34
+          y  2795.0 x   780.0     60.0x60.0     RECTANGLE   Rectangle 27                    fill:#F25059 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 27
+          y  2795.0 x   840.0     60.0x60.0     RECTANGLE   Rectangle 26                    fill:#FA6C1C | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 26
+          y  2795.0 x   900.0     60.0x60.0     RECTANGLE   Rectangle 33                    fill:#ABADAF | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 33
+          y  2795.0 x   960.0     60.0x60.0     RECTANGLE   Rectangle 36                    fill:#3E9B4F | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 36
+          y  2795.0 x  1020.0     60.0x60.0     RECTANGLE   Rectangle 37                    fill:#EF5F00 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 37
+          y  2795.0 x  1080.0     60.0x60.0     RECTANGLE   Rectangle 38                    fill:#DC3E42 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 38
+          y  2795.0 x  1140.0     60.0x60.0     RECTANGLE   Rectangle 39                    fill:#17EE91 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 39
+          y  2795.0 x  1200.0     60.0x60.0     RECTANGLE   Rectangle 40                    fill:#7DE0CB | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 40
+          y  2795.0 x  1260.0     60.0x60.0     RECTANGLE   Rectangle 41                    fill:#FFDC00 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 41
+          y  2795.0 x  1320.0     60.0x60.0     RECTANGLE   Rectangle 42                    fill:#FFBA18 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 42
+          y  2795.0 x  1380.0     60.0x60.0     RECTANGLE   Rectangle 43                    fill:#B0E64C | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 43
+          y  2795.0 x  1440.0     60.0x60.0     RECTANGLE   Rectangle 44                    fill:#74DAF8 | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 44
+          y  2795.0 x  1500.0     60.0x60.0     RECTANGLE   Rectangle 45                    fill:#ABADAF | 7颜色系统/色板/Frame 2/Frame 20/Frame 1/Rectangle 45
+              y  2821.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/Lights
+      y  2860.0 x    36.0    196.0x264.0    FRAME       模型通用规范                          HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/模型通用规范
+        y  2860.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单
+          y  2860.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/Vector
+              y  2865.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/Lights
+          y  2864.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List
+            y  2864.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03
+          y  2874.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/Vector
+              y  2872.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/文本
+      y  2875.0 x   360.0   1200.0x24.0     TEXT        重點強調色展示順序                       fill:#202020 TXT<重點強調色展示順序> [Source Han Sans CN|500|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/重點強調色展示順序
+        y  2904.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单
+              y  2909.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/Lights
+          y  2908.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List
+            y  2908.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03
+              y  2916.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<基本要求> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/文本
+          y  2918.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/Vector
+      y  2919.0 x   360.0   1200.0x24.0     TEXT        適用於需突出某一項數據的情況，超過 7 條數據灰色部分重復。  fill:#202020 TXT<適用於需突出某一項數據的情況，超過 7 條數據灰色部分重復。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/適用於需突出某一項數據的情況，超過 7 
+        y  2948.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单
+              y  2953.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/Lights
+          y  2952.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List
+            y  2952.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03
+          y  2962.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/Vector
+              y  2960.0 x    91.0     65.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<幾何體規范> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/文本
+      y  2963.0 x   360.0   1200.0x60.0     FRAME       Frame 22                        AUTOV/gap16.0/padNone,None,None,40.0/, | 7颜色系统/色板/Frame 2/Frame 22
+        y  2963.0 x   360.0   1200.0x60.0     FRAME       Frame 1                         AUTOH/gapNone/padNone,None,None,None/,CENTER | 7颜色系统/色板/Frame 2/Frame 22/Frame 1
+          y  2963.0 x   360.0     60.0x60.0     RECTANGLE   Rectangle 32                    fill:#22B4B3 | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 32
+          y  2963.0 x   420.0     60.0x60.0     RECTANGLE   Rectangle 28                    fill:#F0F0F3 | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 28
+          y  2963.0 x   480.0     60.0x60.0     RECTANGLE   Rectangle 29                    fill:#E0E1E6 | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 29
+          y  2963.0 x   540.0     60.0x60.0     RECTANGLE   Rectangle 31                    fill:#CDCED6 | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 31
+          y  2963.0 x   600.0     60.0x60.0     RECTANGLE   Rectangle 30                    fill:#B9BBC6 | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 30
+          y  2963.0 x   660.0     60.0x60.0     RECTANGLE   Rectangle 35                    fill:#8B8D98 | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 35
+          y  2963.0 x   720.0     60.0x60.0     RECTANGLE   Rectangle 34                    fill:#80838D | 7颜色系统/色板/Frame 2/Frame 22/Frame 1/Rectangle 34
+        y  2992.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单
+              y  2997.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/Lights
+          y  2996.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List
+            y  2996.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03
+              y  3004.0 x    91.0     91.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<材質與貼圖規范> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/文本
+          y  3006.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/Vector
+        y  3036.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单
+              y  3041.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/Lights
+          y  3040.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List
+            y  3040.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03
+      y  3043.0 x   360.0   1200.0x24.0     TEXT        同色系展示                           fill:#202020 TXT<同色系展示> [Source Han Sans CN|500|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/同色系展示
+          y  3050.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/Vector
+              y  3048.0 x    91.0     91.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<命名與層級規范> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/文本
+        y  3080.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单
+          y  3084.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List
+            y  3084.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03
+      y  3087.0 x   360.0   1200.0x24.0     TEXT        適用於數據小於 7 條，希望色調保持統一的情況。        fill:#202020 TXT<適用於數據小於 7 條，希望色調保持統一的情況。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/適用於數據小於 7 條，希望色調保持統一
+              y  3092.0 x    91.0     78.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<性能優化指標> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/模型通用规范/菜单/List/03/文本
+      y  3131.0 x   360.0   1200.0x60.0     FRAME       Frame 23                        AUTOV/gap16.0/padNone,None,None,40.0/, | 7颜色系统/色板/Frame 2/Frame 23
+        y  3131.0 x   360.0   1200.0x60.0     FRAME       Frame 1                         AUTOH/gapNone/padNone,None,None,None/,CENTER | 7颜色系统/色板/Frame 2/Frame 23/Frame 1
+          y  3131.0 x   360.0     60.0x60.0     RECTANGLE   Rectangle 32                    fill:#22B4B3 | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 32
+          y  3131.0 x   420.0     60.0x60.0     RECTANGLE   Rectangle 28                    fill:#3BCDCC | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 28
+          y  3131.0 x   480.0     60.0x60.0     RECTANGLE   Rectangle 29                    fill:#51D3D1 | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 29
+          y  3131.0 x   540.0     60.0x60.0     RECTANGLE   Rectangle 31                    fill:#67D8D7 | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 31
+          y  3131.0 x   600.0     60.0x60.0     RECTANGLE   Rectangle 30                    fill:#7DDEDD | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 30
+          y  3131.0 x   660.0     60.0x60.0     RECTANGLE   Rectangle 35                    fill:#92E3E2 | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 35
+          y  3131.0 x   720.0     60.0x60.0     RECTANGLE   Rectangle 34                    fill:#A8E9E8 | 7颜色系统/色板/Frame 2/Frame 23/Frame 1/Rectangle 34
+              y  3139.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+      y  3178.0 x    36.0    196.0x352.0    FRAME       UE平台模型规范                        HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范
+        y  3178.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+          y  3178.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+              y  3183.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+          y  3182.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3182.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+          y  3192.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+              y  3190.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+      y  3211.0 x   360.0     80.0x24.0     TEXT        功能色展示                           fill:#202020 TXT<功能色展示> [Source Han Sans CN|500|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/功能色展示
+        y  3222.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+          y  3226.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3226.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+              y  3227.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+              y  3234.0 x    91.0     70.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<UE模型規范> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+          y  3236.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+      y  3255.0 x   360.0   1200.0x24.0     TEXT        根據具體狀態選用色彩。                     fill:#202020 TXT<根據具體狀態選用色彩。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/根據具體狀態選用色彩。
+        y  3266.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+              y  3271.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+          y  3270.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3270.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+          y  3280.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+              y  3278.0 x    91.0    148.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<UE平台模型分級交付標准> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+      y  3299.0 x   360.0   1200.0x60.0     FRAME       Frame 24                        AUTOV/gap16.0/padNone,None,None,40.0/, | 7颜色系统/色板/Frame 2/Frame 24
+        y  3299.0 x   360.0   1200.0x60.0     FRAME       Frame 1                         AUTOH/gapNone/padNone,None,None,None/,CENTER | 7颜色系统/色板/Frame 2/Frame 24/Frame 1
+          y  3299.0 x   360.0     60.0x60.0     RECTANGLE   Rectangle 32                    fill:#00B98D | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 32
+          y  3299.0 x   420.0     60.0x60.0     RECTANGLE   Rectangle 28                    fill:#00C2CE | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 28
+          y  3299.0 x   480.0     60.0x60.0     RECTANGLE   Rectangle 29                    fill:#23A3FF | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 29
+          y  3299.0 x   540.0     60.0x60.0     RECTANGLE   Rectangle 31                    fill:#5579FB | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 31
+          y  3299.0 x   600.0     60.0x60.0     RECTANGLE   Rectangle 30                    fill:#9B64F6 | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 30
+          y  3299.0 x   660.0     60.0x60.0     RECTANGLE   Rectangle 35                    fill:#D666F2 | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 35
+          y  3299.0 x   720.0     60.0x60.0     RECTANGLE   Rectangle 34                    fill:#F26BA4 | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 34
+          y  3299.0 x   780.0     60.0x60.0     RECTANGLE   Rectangle 36                    fill:#F25059 | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 36
+          y  3299.0 x   840.0     60.0x60.0     RECTANGLE   Rectangle 37                    fill:#FA6C1C | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 37
+          y  3299.0 x   900.0     60.0x60.0     RECTANGLE   Rectangle 38                    fill:#ABADAF | 7颜色系统/色板/Frame 2/Frame 24/Frame 1/Rectangle 38
+        y  3310.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+          y  3314.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3314.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+              y  3315.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+              y  3322.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L1體塊級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+          y  3324.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+        y  3354.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+              y  3359.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+          y  3358.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3358.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+          y  3368.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+              y  3366.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L2外觀級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+      y  3379.0 x   360.0   1200.0x30.0     TEXT        3. 全部色板                         fill:#202020 TXT<3. 全部色板> [Source Han Sans CN|500|20.0|lh30.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/3. 全部色板
+        y  3398.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+          y  3402.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3402.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+              y  3403.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+              y  3410.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L3標准級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+          y  3412.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+      y  3429.0 x   360.0   1200.0x48.0     TEXT        基礎色板共計 422 個顏色，包含 多個主色以及衍生色。 基  fill:#202020 TXT<基礎色板共計 422 個顏色，包含 多個主色以及衍生色。 基本可以滿足中後台設計中對於顏色的需求，如果以下的色板還不能滿足一些特定的使用場景，可以結合透明度的推薦值，輸出顏色。> [Source Han Sans CN|400|16.0|lh24.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/基礎色板共計 422 個顏色，包含 多個
+        y  3442.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+              y  3447.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/Lights
+          y  3446.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3446.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+          y  3456.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/Vector
+              y  3454.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L4特寫級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+        y  3486.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单
+          y  3490.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List
+            y  3490.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03
+              y  3498.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L5仿真級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/UE平台模型规范/菜单/List/03/文本
+      y  3497.0 x   360.0   1200.0x3111.5   FRAME       Frame 21                        AUTOV/gap16.0/padNone,None,None,40.0/, | 7颜色系统/色板/Frame 2/Frame 21
+        y  3497.0 x   360.0   1197.0x196.0    GROUP       Group 23                        | 7颜色系统/色板/Frame 2/Frame 21/Group 23
+          y  3497.0 x   360.0   1197.0x63.0     FRAME       light青色                         AUTOH/gapNone/padNone,None,None,None/,CENTER CLIP | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色
+            y  3497.0 x   360.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#E9F9F9 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   423.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#D4F4F4 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   486.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#BDEEEE | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   549.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#A8E9E8 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   612.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#92E3E2 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   675.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#7DDEDD | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   738.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#67D8D7 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   801.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#51D3D1 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   864.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#3BCDCC | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   927.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#26C8C6 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x   990.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#22B4B3 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1053.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#1EA09E | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1116.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#1B8C8B | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1179.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#177877 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1242.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#136463 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1305.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#0F504F | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1368.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#0B3C3C | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1431.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#082828 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+            y  3497.0 x  1494.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#041414 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/light青色/矩形复制 5备份
+              y  3545.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3560.0 x   360.0   1197.0x133.0    RECTANGLE   Rectangle 874                   fill:#22B4B3 | 7颜色系统/色板/Frame 2/Frame 21/Group 23/Rectangle 874
+      y  3584.0 x    36.0    196.0x352.0    FRAME       WEB-3D模型规范                      HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范
+        y  3584.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+          y  3584.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+              y  3589.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3588.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3588.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+              y  3596.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<設計原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+          y  3598.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+          y  3601.0 x   392.0    109.0x20.0     TEXT        C-NEO 青11                       fill:#FFFFFF TXT<C-NEO 青11> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 21/Group 23/C-NEO 青11
+        y  3628.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+              y  3633.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3632.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3632.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+          y  3631.0 x   392.0     98.0x22.0     TEXT        HSB 180 81 71                   fill:#FFFFFF TXT<HSB 180  81  71> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 21/Group 23/HSB 180 81 71
+          y  3631.0 x   522.0     87.0x22.0     TEXT        HEX #22B4B3                     fill:#FFFFFF TXT<HEX #22B4B3> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 21/Group 23/HEX #22B4B3
+          y  3642.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+              y  3640.0 x    91.0    128.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<WEB-3D模型執行規范> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+        y  3672.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+              y  3677.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3676.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3676.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+              y  3684.0 x    91.0    139.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<WEB-3D模型分級交付...> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+          y  3686.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+        y  3709.0 x   360.0   1197.0x195.5    GROUP       Group 24                        | 7颜色系统/色板/Frame 2/Frame 21/Group 24
+          y  3709.0 x   360.0   1197.0x63.0     FRAME       light绿色                         AUTOH/gapNone/padNone,None,None,None/,CENTER CLIP | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色
+            y  3709.0 x   360.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#E7FDF4 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   423.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#D1FCE9 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   486.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#B9FADE | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   549.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#A2F8D3 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   612.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#8BF6C8 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   675.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#74F5BD | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   738.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#5CF3B2 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   801.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#45F1A7 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   864.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#2EF09C | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.5 x   927.0     63.0x62.0     RECTANGLE   矩形复制 5备份                        fill:#17EE91 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x   990.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#15D783 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1053.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#12BE74 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1116.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#10A766 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1179.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#0E8F57 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1242.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#0C7749 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1305.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#095F3A | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1368.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#07482C | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1431.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#05301D | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+            y  3709.0 x  1494.0     63.0x63.0     RECTANGLE   矩形复制 5备份                        fill:#02180F | 7颜色系统/色板/Frame 2/Frame 21/Group 24/light绿色/矩形复制 5备份
+        y  3716.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+              y  3721.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3720.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3720.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+          y  3730.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+              y  3728.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L1體塊級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+        y  3760.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+              y  3765.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3764.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3764.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+              y  3772.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L2外觀級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+          y  3771.5 x   360.0   1197.0x133.0    RECTANGLE   Rectangle 874                   fill:#17EE91 | 7颜色系统/色板/Frame 2/Frame 21/Group 24/Rectangle 874
+          y  3774.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+        y  3804.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+              y  3809.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3808.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3808.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+          y  3813.5 x   392.0    109.0x20.0     TEXT        C-NEO 綠10                       fill:#FFFFFF TXT<C-NEO 綠10> [Source Han Sans CN|500|20.0|lh20.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 21/Group 24/C-NEO 綠10
+          y  3818.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+              y  3816.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L3標准級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+          y  3843.5 x   392.0     98.0x22.0     TEXT        HSB 154 90 93                   fill:#FFFFFF TXT<HSB 154  90  93> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 21/Group 24/HSB 154 90 93
+          y  3843.5 x   522.0     85.0x22.0     TEXT        HEX #17EE91                     fill:#FFFFFF TXT<HEX #17EE91> [Source Han Sans CN|400|14.0|lh22.0|ls0.0|LEFT] | 7颜色系统/色板/Frame 2/Frame 21/Group 24/HEX #17EE91
+        y  3848.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+              y  3853.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/Lights
+          y  3852.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3852.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+              y  3860.0 x    91.0     54.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L4特寫級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+          y  3862.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/Vector
+        y  3892.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单
+          y  3896.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List
+            y  3896.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03
+              y  3904.0 x    91.0     80.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<L5級超寫實級> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/WEB-3D模型规范/菜单/List/03/文本
+        y  3920.5 x   360.0   1200.0x1316.0   RECTANGLE   image 2                         fill:IMG | 7颜色系统/色板/Frame 2/Frame 21/image 2
+                y  3951.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03/Lights
+      y  3990.0 x    36.0    196.0x132.0    GROUP       加载                              HIDDEN | 7颜色系统/菜单栏/菜单/设计/加载
+        y  3990.0 x    36.0    196.0x132.0    FRAME       Frame 1681                      AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681
+          y  3990.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单
+            y  3990.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/Vector
+            y  3994.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List
+              y  3994.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03
+                y  3995.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03/Lights
+                y  4002.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<通用加載> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03/文本
+            y  4004.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/Vector
+          y  4034.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单
+                y  4039.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03/Lights
+            y  4038.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List
+              y  4038.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03
+            y  4048.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/Vector
+                y  4046.0 x    91.0     65.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<骨架屏加載> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03/文本
+          y  4078.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单
+            y  4082.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List
+              y  4082.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03
+                y  4090.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<加載策略> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/加载/Frame 1681/菜单/List/03/文本
+              y  4137.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+      y  4176.0 x    36.0    196.0x352.0    FRAME       文案                              HIDDEN AUTOV/gapNone/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案
+        y  4176.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+          y  4176.0 x    62.9     15.4x20.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+              y  4181.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4180.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/CENTER, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4180.0 x    79.0    150.0x36.0     FRAME       03                              str:#EBF5F4/0.4746094048023224 r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+              y  4188.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<通用原則> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+          y  4190.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+        y  4220.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+              y  4225.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4224.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4224.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+          y  4234.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+              y  4232.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<專業准確> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+        y  4264.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+              y  4269.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4268.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4268.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+              y  4276.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<簡潔易懂> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+          y  4278.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+        y  4308.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+              y  4313.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4312.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4312.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+          y  4322.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+              y  4320.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<積極友好> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+        y  4352.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+              y  4357.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4356.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4356.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+              y  4364.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<一致熟悉> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+          y  4366.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+        y  4396.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+              y  4401.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4400.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4400.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+          y  4410.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+              y  4408.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<標點符號> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+        y  4440.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+              y  4445.0 x   -23.0    293.0x56.0     RECTANGLE   Lights                          HIDDEN fill:RADIAL[#8BCCC1>#3BA397]@(0.5,0.5),(0.5,1.0),(0.0,0 op:0.48 fx:LAYER_BLUR/#000000@1/yNone/b40.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/Lights
+          y  4444.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4444.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+              y  4452.0 x    91.0     26.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<詞表> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+          y  4454.0 x    62.9     15.4x50.8     VECTOR      Vector                          str:#E0E1E6/1.0 | 7颜色系统/菜单栏/菜单/设计/文案/菜单/Vector
+        y  4484.0 x    36.0    196.0x44.0     INSTANCE    菜单                              | 7颜色系统/菜单栏/菜单/设计/文案/菜单
+          y  4488.0 x    79.0    150.0x36.0     FRAME       List                            AUTOV/gap8.0/padNone,None,None,None/, | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List
+            y  4488.0 x    79.0    150.0x36.0     FRAME       03                              r:11.390625953674316 AUTOH/gap8.0/pad12.0,8.0,12.0,8.0/, CLIP | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03
+              y  4496.0 x    91.0     52.0x20.0     TEXT        文本                              fill:#8D8D8D TXT<數據格式> [Source Han Sans CN|500|13.0|lh20.0|ls0.0|LEFT] | 7颜色系统/菜单栏/菜单/设计/文案/菜单/List/03/文本
+        y  5252.5 x   360.0   1200.0x1316.0   RECTANGLE   image 3                         fill:IMG | 7颜色系统/色板/Frame 2/Frame 21/image 3
+    y  6668.5 x   360.0   1200.0x1.0      VECTOR      Rectangle 858                   fill:#E8E8E8 | 7颜色系统/色板/Rectangle 858
+  y  6729.5 x   360.0   1200.0x30.0     FRAME       Frame 1669                      | 7颜色系统/Frame 1669
+    y  6729.5 x   360.0     72.0x30.0     FRAME       左                               AUTOH/gap8.0/padNone,None,None,None/,CENTER | 7颜色系统/Frame 1669/左
+      y  6729.5 x   392.0     40.0x30.0     TEXT        間距                              fill:#202020 TXT<間距> [Source Han Sans CN|500|20.0|lh30.0|ls0.0|RIGHT] | 7颜色系统/Frame 1669/左/間距
+    y  6729.5 x  1488.0     72.0x30.0     FRAME       右                               AUTOH/gap8.0/padNone,None,None,None/MAX,CENTER | 7颜色系统/Frame 1669/右
+      y  6729.5 x  1488.0     40.0x30.0     TEXT        字體                              fill:#202020 TXT<字體> [Source Han Sans CN|500|20.0|lh30.0|ls0.0|RIGHT] | 7颜色系统/Frame 1669/右/字體
+      y  6732.5 x   360.0     24.0x24.0     INSTANCE    方向/箭头左_线条                       | 7颜色系统/Frame 1669/左/方向/箭头左_线条
+      y  6732.5 x  1536.0     24.0x24.0     INSTANCE    方向/箭头右_线条                       | 7颜色系统/Frame 1669/右/方向/箭头右_线条
+        y  6738.5 x   363.0     18.0x12.0     VECTOR      路径                              fill:#202020 | 7颜色系统/Frame 1669/左/方向/箭头左_线条/路径
+        y  6738.5 x  1539.0     18.0x12.0     VECTOR      路径                              fill:#202020 | 7颜色系统/Frame 1669/右/方向/箭头右_线条/路径

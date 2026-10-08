@@ -1,0 +1,7 @@
+ROOT 设计原则 (1023:383) 1200.0x592.0 @(13288.0,664.0)  fills=[]
+     opacity=None radius=None strokes=[]
+  FRAME      Frame 2                                (  13288.0,    664.0)   1200.0x531.0    AUTO:VERTICAL gap20.0 pad(None,None,None,None)
+    TEXT       設計原則                                   (  13288.0,    664.0)     96.0x31.0     fill=#202020 <<設計原則>> [Source Han Sans CN 500 24.0/31.0 ls0.0 LEFT]
+    GROUP      Group 13                               (  13288.0,    715.0)   1200.0x480.0   
+      RECTANGLE  image 2                                (  13288.0,    715.0)   1200.0x480.0    fill=IMAGE
+  VECTOR     Rectangle 858                          (  13288.0,   1255.0)   1200.0x1.0      fill=#E8E8E8

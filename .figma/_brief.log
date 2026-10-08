@@ -1,0 +1,190 @@
+
+### 遮罩 (2257:21211) @(12928.0,0.0) 1920.0x100.0  [match 3 idx 1]
+  INSTANCE  遮罩                               ( 12928.0,     0.0)  1920.0x100.0  
+    RECTANGLE 遮罩                               ( 12928.0,     0.0)  1920.0x100.0   fill=linear([#FFFFFF@0.6 0% #FFFFFF@0.0 100%]) {backdropblur(0.0)}
+
+### top (1656:4637) @(14720.0,947.0) 64.0x64.0  [match 1 idx 1]
+  INSTANCE  top                              ( 14720.0,   947.0)    64.0x64.0    fill=#FFFFFF/0.60 r=26.0 {shadow #404A48@0.1 x0.0 y30.0 b30.0 s-30.0 MULTIPLY | GLASS}
+    INSTANCE  方向/上_线条                          ( 14736.0,   957.0)    32.0x32.0   
+    ... (1 children)
+    TEXT      TOP                              ( 14740.0,   976.0)    25.0x20.0    fill=#646464 “TOP” [Alimama ShuHeiTi 700 12.0/20.0 ls0.0 LEFT]
+
+### Frame 1669 (1314:1001) @(13288.0,6729.5) 1200.0x30.0  [match 1 idx 0]
+  FRAME     Frame 1669                       ( 13288.0,  6729.5)  1200.0x30.0   
+    FRAME     右                                ( 14416.0,  6729.5)    72.0x30.0    AUTO:HORIZONTAL gap8.0 pad(LNoneRNoneTNoneBNone) align(MAX/CENTER)
+      TEXT      字體                               ( 14416.0,  6729.5)    40.0x30.0    fill=#202020 “字體” [Source Han Sans CN 500 20.0/30.0 ls0.0 RIGHT]
+      INSTANCE  方向/箭头右_线条                        ( 14464.0,  6732.5)    24.0x24.0   
+      ... (1 children)
+    FRAME     左                                ( 13288.0,  6729.5)    72.0x30.0    AUTO:HORIZONTAL gap8.0 pad(LNoneRNoneTNoneBNone) align(None/CENTER)
+      INSTANCE  方向/箭头左_线条                        ( 13288.0,  6732.5)    24.0x24.0   
+      ... (1 children)
+      TEXT      間距                               ( 13320.0,  6729.5)    40.0x30.0    fill=#202020 “間距” [Source Han Sans CN 500 20.0/30.0 ls0.0 RIGHT]
+
+### Frame 22 (1052:431) @(13288.0,2963.0) 1200.0x60.0  [match 1 idx 0]
+  FRAME     Frame 22                         ( 13288.0,  2963.0)  1200.0x60.0    AUTO:VERTICAL gap16.0 pad(LNoneRNoneTNoneB40.0) align(None/None)
+    FRAME     Frame 1                          ( 13288.0,  2963.0)  1200.0x60.0    AUTO:HORIZONTAL gapNone pad(LNoneRNoneTNoneBNone) align(None/CENTER)
+      RECTANGLE Rectangle 32                     ( 13288.0,  2963.0)    60.0x60.0    fill=#22B4B3
+      RECTANGLE Rectangle 28                     ( 13348.0,  2963.0)    60.0x60.0    fill=#F0F0F3
+      RECTANGLE Rectangle 29                     ( 13408.0,  2963.0)    60.0x60.0    fill=#E0E1E6
+      RECTANGLE Rectangle 31                     ( 13468.0,  2963.0)    60.0x60.0    fill=#CDCED6
+      RECTANGLE Rectangle 30                     ( 13528.0,  2963.0)    60.0x60.0    fill=#B9BBC6
+      RECTANGLE Rectangle 35                     ( 13588.0,  2963.0)    60.0x60.0    fill=#8B8D98
+      RECTANGLE Rectangle 34                     ( 13648.0,  2963.0)    60.0x60.0    fill=#80838D
+
+### Frame 23 (1052:517) @(13288.0,3131.0) 1200.0x60.0  [match 1 idx 0]
+  FRAME     Frame 23                         ( 13288.0,  3131.0)  1200.0x60.0    AUTO:VERTICAL gap16.0 pad(LNoneRNoneTNoneB40.0) align(None/None)
+    FRAME     Frame 1                          ( 13288.0,  3131.0)  1200.0x60.0    AUTO:HORIZONTAL gapNone pad(LNoneRNoneTNoneBNone) align(None/CENTER)
+      RECTANGLE Rectangle 32                     ( 13288.0,  3131.0)    60.0x60.0    fill=#22B4B3
+      RECTANGLE Rectangle 28                     ( 13348.0,  3131.0)    60.0x60.0    fill=#3BCDCC
+      RECTANGLE Rectangle 29                     ( 13408.0,  3131.0)    60.0x60.0    fill=#51D3D1
+      RECTANGLE Rectangle 31                     ( 13468.0,  3131.0)    60.0x60.0    fill=#67D8D7
+      RECTANGLE Rectangle 30                     ( 13528.0,  3131.0)    60.0x60.0    fill=#7DDEDD
+      RECTANGLE Rectangle 35                     ( 13588.0,  3131.0)    60.0x60.0    fill=#92E3E2
+      RECTANGLE Rectangle 34                     ( 13648.0,  3131.0)    60.0x60.0    fill=#A8E9E8
+
+### Frame 24 (1052:533) @(13288.0,3299.0) 1200.0x60.0  [match 1 idx 0]
+  FRAME     Frame 24                         ( 13288.0,  3299.0)  1200.0x60.0    AUTO:VERTICAL gap16.0 pad(LNoneRNoneTNoneB40.0) align(None/None)
+    FRAME     Frame 1                          ( 13288.0,  3299.0)  1200.0x60.0    AUTO:HORIZONTAL gapNone pad(LNoneRNoneTNoneBNone) align(None/CENTER)
+      RECTANGLE Rectangle 32                     ( 13288.0,  3299.0)    60.0x60.0    fill=#00B98D
+      RECTANGLE Rectangle 28                     ( 13348.0,  3299.0)    60.0x60.0    fill=#00C2CE
+      RECTANGLE Rectangle 29                     ( 13408.0,  3299.0)    60.0x60.0    fill=#23A3FF
+      RECTANGLE Rectangle 31                     ( 13468.0,  3299.0)    60.0x60.0    fill=#5579FB
+      RECTANGLE Rectangle 30                     ( 13528.0,  3299.0)    60.0x60.0    fill=#9B64F6
+      RECTANGLE Rectangle 35                     ( 13588.0,  3299.0)    60.0x60.0    fill=#D666F2
+      RECTANGLE Rectangle 34                     ( 13648.0,  3299.0)    60.0x60.0    fill=#F26BA4
+      RECTANGLE Rectangle 36                     ( 13708.0,  3299.0)    60.0x60.0    fill=#F25059
+      RECTANGLE Rectangle 37                     ( 13768.0,  3299.0)    60.0x60.0    fill=#FA6C1C
+      RECTANGLE Rectangle 38                     ( 13828.0,  3299.0)    60.0x60.0    fill=#ABADAF
+
+### Group 23 (1070:329) @(13288.0,3497.0) 1197.0x196.0  [match 1 idx 0]
+  GROUP     Group 23                         ( 13288.0,  3497.0)  1197.0x196.0  
+    FRAME     light青色                          ( 13288.0,  3497.0)  1197.0x63.0    AUTO:HORIZONTAL gapNone pad(LNoneRNoneTNoneBNone) align(None/CENTER) clip
+      RECTANGLE 矩形复制 5备份                         ( 13288.0,  3497.0)    63.0x63.0    fill=#E9F9F9
+      RECTANGLE 矩形复制 5备份                         ( 13351.0,  3497.0)    63.0x63.0    fill=#D4F4F4
+      RECTANGLE 矩形复制 5备份                         ( 13414.0,  3497.0)    63.0x63.0    fill=#BDEEEE
+      RECTANGLE 矩形复制 5备份                         ( 13477.0,  3497.0)    63.0x63.0    fill=#A8E9E8
+      RECTANGLE 矩形复制 5备份                         ( 13540.0,  3497.0)    63.0x63.0    fill=#92E3E2
+      RECTANGLE 矩形复制 5备份                         ( 13603.0,  3497.0)    63.0x63.0    fill=#7DDEDD
+      RECTANGLE 矩形复制 5备份                         ( 13666.0,  3497.0)    63.0x63.0    fill=#67D8D7
+      RECTANGLE 矩形复制 5备份                         ( 13729.0,  3497.0)    63.0x63.0    fill=#51D3D1
+      RECTANGLE 矩形复制 5备份                         ( 13792.0,  3497.0)    63.0x63.0    fill=#3BCDCC
+      RECTANGLE 矩形复制 5备份                         ( 13855.0,  3497.0)    63.0x63.0    fill=#26C8C6 stroke=#979797/0.0/CENTER
+      RECTANGLE 矩形复制 5备份                         ( 13918.0,  3497.0)    63.0x63.0    fill=#22B4B3
+      RECTANGLE 矩形复制 5备份                         ( 13981.0,  3497.0)    63.0x63.0    fill=#1EA09E
+      RECTANGLE 矩形复制 5备份                         ( 14044.0,  3497.0)    63.0x63.0    fill=#1B8C8B
+      RECTANGLE 矩形复制 5备份                         ( 14107.0,  3497.0)    63.0x63.0    fill=#177877
+      RECTANGLE 矩形复制 5备份                         ( 14170.0,  3497.0)    63.0x63.0    fill=#136463
+      RECTANGLE 矩形复制 5备份                         ( 14233.0,  3497.0)    63.0x63.0    fill=#0F504F
+      RECTANGLE 矩形复制 5备份                         ( 14296.0,  3497.0)    63.0x63.0    fill=#0B3C3C
+      RECTANGLE 矩形复制 5备份                         ( 14359.0,  3497.0)    63.0x63.0    fill=#082828
+      RECTANGLE 矩形复制 5备份                         ( 14422.0,  3497.0)    63.0x63.0    fill=#041414
+    RECTANGLE Rectangle 874                    ( 13288.0,  3560.0)  1197.0x133.0   fill=#22B4B3
+    TEXT      C-NEO 青11                        ( 13320.0,  3601.0)   109.0x20.0    fill=#FFFFFF “C-NEO 青11” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      HSB 180 81 71                    ( 13320.0,  3631.0)    98.0x22.0    fill=#FFFFFF “HSB 180  81  71” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      HEX #22B4B3                      ( 13450.0,  3631.0)    87.0x22.0    fill=#FFFFFF “HEX #22B4B3” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Group 24 (1070:401) @(13288.0,3709.0) 1197.0x195.5  [match 1 idx 0]
+  GROUP     Group 24                         ( 13288.0,  3709.0)  1197.0x195.5  
+    FRAME     light绿色                          ( 13288.0,  3709.0)  1197.0x63.0    AUTO:HORIZONTAL gapNone pad(LNoneRNoneTNoneBNone) align(None/CENTER) clip
+      RECTANGLE 矩形复制 5备份                         ( 13288.0,  3709.0)    63.0x63.0    fill=#E7FDF4
+      RECTANGLE 矩形复制 5备份                         ( 13351.0,  3709.0)    63.0x63.0    fill=#D1FCE9
+      RECTANGLE 矩形复制 5备份                         ( 13414.0,  3709.0)    63.0x63.0    fill=#B9FADE
+      RECTANGLE 矩形复制 5备份                         ( 13477.0,  3709.0)    63.0x63.0    fill=#A2F8D3
+      RECTANGLE 矩形复制 5备份                         ( 13540.0,  3709.0)    63.0x63.0    fill=#8BF6C8
+      RECTANGLE 矩形复制 5备份                         ( 13603.0,  3709.0)    63.0x63.0    fill=#74F5BD
+      RECTANGLE 矩形复制 5备份                         ( 13666.0,  3709.0)    63.0x63.0    fill=#5CF3B2
+      RECTANGLE 矩形复制 5备份                         ( 13729.0,  3709.0)    63.0x63.0    fill=#45F1A7
+      RECTANGLE 矩形复制 5备份                         ( 13792.0,  3709.0)    63.0x63.0    fill=#2EF09C
+      RECTANGLE 矩形复制 5备份                         ( 13855.0,  3709.5)    63.0x62.0    fill=#17EE91 stroke=#979797/0.0/CENTER
+      RECTANGLE 矩形复制 5备份                         ( 13918.0,  3709.0)    63.0x63.0    fill=#15D783
+      RECTANGLE 矩形复制 5备份                         ( 13981.0,  3709.0)    63.0x63.0    fill=#12BE74
+      RECTANGLE 矩形复制 5备份                         ( 14044.0,  3709.0)    63.0x63.0    fill=#10A766
+      RECTANGLE 矩形复制 5备份                         ( 14107.0,  3709.0)    63.0x63.0    fill=#0E8F57
+      RECTANGLE 矩形复制 5备份                         ( 14170.0,  3709.0)    63.0x63.0    fill=#0C7749
+      RECTANGLE 矩形复制 5备份                         ( 14233.0,  3709.0)    63.0x63.0    fill=#095F3A
+      RECTANGLE 矩形复制 5备份                         ( 14296.0,  3709.0)    63.0x63.0    fill=#07482C
+      RECTANGLE 矩形复制 5备份                         ( 14359.0,  3709.0)    63.0x63.0    fill=#05301D
+      RECTANGLE 矩形复制 5备份                         ( 14422.0,  3709.0)    63.0x63.0    fill=#02180F
+    RECTANGLE Rectangle 874                    ( 13288.0,  3771.5)  1197.0x133.0   fill=#17EE91
+    TEXT      C-NEO 綠10                        ( 13320.0,  3813.5)   109.0x20.0    fill=#FFFFFF “C-NEO 綠10” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      HSB 154 90 93                    ( 13320.0,  3843.5)    98.0x22.0    fill=#FFFFFF “HSB 154  90  93” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      HEX #17EE91                      ( 13450.0,  3843.5)    85.0x22.0    fill=#FFFFFF “HEX #17EE91” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Frame 26 (1031:555) @(14227.0,1485.0) 261.0x342.0  [match 1 idx 0]
+  FRAME     Frame 26                         ( 14227.0,  1485.0)   261.0x342.0   AUTO:VERTICAL gapNone pad(LNoneRNoneTNoneBNone) align(None/None)
+    RECTANGLE Rectangle 875                    ( 14227.0,  1485.0)   261.0x38.0    fill=#3E9B4F
+    RECTANGLE Rectangle 876                    ( 14227.0,  1523.0)   261.0x38.0    fill=#EF5F00
+    RECTANGLE Rectangle 877                    ( 14227.0,  1561.0)   261.0x38.0    fill=#DC3E42
+    RECTANGLE Rectangle 878                    ( 14227.0,  1599.0)   261.0x38.0    fill=#17EE91
+    RECTANGLE Rectangle 879                    ( 14227.0,  1637.0)   261.0x38.0    fill=#7DE0CB
+    RECTANGLE Rectangle 880                    ( 14227.0,  1675.0)   261.0x38.0    fill=#FFDC00
+    RECTANGLE Rectangle 881                    ( 14227.0,  1713.0)   261.0x38.0    fill=#FFBA18
+    RECTANGLE Rectangle 882                    ( 14227.0,  1751.0)   261.0x38.0    fill=#B0E64C
+    RECTANGLE Rectangle 883                    ( 14227.0,  1789.0)   261.0x38.0    fill=#74DAF8
+
+### Group 19 (1046:430) @(14093.0,2013.0) 332.0x189.0  [match 1 idx 0]
+  GROUP     Group 19                         ( 14093.0,  2013.0)   332.0x189.0   r=14.0
+    RECTANGLE Rectangle 885                    ( 14093.0,  2013.0)   332.0x189.0   fill=#22B4B3 r=14.0
+    TEXT      C-NEO青                           ( 14118.0,  2072.0)    82.0x20.0    fill=#FFFFFF “C-NEO青” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      #22B4B3                          ( 14118.0,  2043.0)    66.0x24.0    fill=#FFFFFF “#22B4B3” [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+    TEXT      青11                              ( 14118.0,  2157.0)    30.0x22.0    fill=#FFFFFF “青11” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Group 20 (1046:431) @(14024.0,2267.0) 283.0x110.0  [match 1 idx 0]
+  GROUP     Group 20                         ( 14024.0,  2267.0)   283.0x110.0   r=14.0
+    RECTANGLE Rectangle 885                    ( 14024.0,  2267.0)   283.0x110.0   fill=#17EE91 r=14.0
+    TEXT      C-NEO綠                           ( 14048.0,  2329.0)    82.0x20.0    fill=#FFFFFF “C-NEO綠” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      #17EE91                          ( 14048.0,  2291.0)    64.0x24.0    fill=#FFFFFF “#17EE91” [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+    TEXT      綠 10                             ( 14250.0,  2291.0)    33.0x22.0    fill=#FFFFFF “綠 10” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Group 21 (1049:447) @(13351.0,2270.0) 283.0x110.0  [match 1 idx 0]
+  GROUP     Group 21                         ( 13351.0,  2270.0)   283.0x110.0   r=14.0
+    RECTANGLE Rectangle 885                    ( 13351.0,  2270.0)   283.0x110.0   fill=#646464 r=14.0
+    TEXT      二級文本                             ( 13375.0,  2332.0)    80.0x20.0    fill=#FFFFFF “二級文本” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      #646464                          ( 13375.0,  2294.0)    63.0x24.0    fill=#FFFFFF “#646464” [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+    TEXT      灰色11                             ( 13566.0,  2294.0)    44.0x22.0    fill=#FFFFFF “灰色11” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Group 22 (1050:386) @(13537.0,2424.0) 288.0x110.0  [match 1 idx 0]
+  GROUP     Group 22                         ( 13537.0,  2424.0)   288.0x110.0   r=14.0
+    RECTANGLE Rectangle 885                    ( 13537.0,  2424.0)   288.0x110.0   fill=#202020 r=14.0
+    TEXT      一級文本                             ( 13561.0,  2486.0)    80.0x20.0    fill=#FFFFFF “一級文本” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      #202020                          ( 13561.0,  2448.0)    63.0x24.0    fill=#FFFFFF “#202020” [Source Han Sans CN 400 16.0/24.0 ls0.0 LEFT]
+    TEXT      灰色12                             ( 13757.0,  2448.0)    44.0x22.0    fill=#FFFFFF “灰色12” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Group 17 (1023:525) @(13288.0,1485.0) 1200.0x342.0  [match 1 idx 0]
+  GROUP     Group 17                         ( 13288.0,  1485.0)  1200.0x342.0  
+    RECTANGLE image 2                          ( 13288.0,  1485.0)  1200.0x338.0   fill=IMG:fe254707
+    RECTANGLE Rectangle 874                    ( 13288.0,  1485.0)   939.0x342.0   fill=#22B4B3
+    FRAME     Frame 26                         ( 14227.0,  1485.0)   261.0x342.0   AUTO:VERTICAL gapNone pad(LNoneRNoneTNoneBNone) align(None/None)
+    ... (9 children)
+    TEXT      C-NEO Design V1.0                ( 13320.0,  1537.0)   273.0x30.0    fill=#FFFFFF “C-NEO  Design V1.0” [Source Han Sans CN 700 30.0/30.0 ls0.0 CENTER]
+    TEXT      Primary Color                    ( 13324.0,  1580.0)   156.0x30.0    fill=#FFFFFF “Primary Color” [Source Han Sans CN 400 24.0/30.0 ls0.0 LEFT]
+    TEXT      C-NEO 青11                        ( 13320.0,  1739.0)   109.0x20.0    fill=#FFFFFF “C-NEO 青11” [Source Han Sans CN 500 20.0/20.0 ls0.0 LEFT]
+    TEXT      HSB 180 81 71                    ( 13320.0,  1769.0)    98.0x22.0    fill=#FFFFFF “HSB 180  81  71” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      HEX #22B4B3                      ( 13450.0,  1769.0)    87.0x22.0    fill=#FFFFFF “HEX #22B4B3” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #3E9B4F                          ( 14410.0,  1493.0)    57.0x22.0    fill=#FFFFFF “#3E9B4F” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #EF5F00                          ( 14410.0,  1531.0)    55.0x22.0    fill=#FFFFFF “#EF5F00” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #DC3E42                          ( 14410.0,  1569.0)    58.0x22.0    fill=#FFFFFF “#DC3E42” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #17EE91                          ( 14410.0,  1607.0)    56.0x22.0    fill=#FFFFFF “#17EE91” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #7DE0CB                          ( 14410.0,  1645.0)    60.0x22.0    fill=#FFFFFF “#7DE0CB” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #FFDC00                          ( 14410.0,  1683.0)    58.0x22.0    fill=#FFFFFF “#FFDC00” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #FFBA18                          ( 14410.0,  1721.0)    57.0x22.0    fill=#FFFFFF “#FFBA18” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #B0E64C                          ( 14410.0,  1759.0)    58.0x22.0    fill=#FFFFFF “#B0E64C” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+    TEXT      #74DAF8                          ( 14410.0,  1797.0)    57.0x22.0    fill=#FFFFFF “#74DAF8” [Source Han Sans CN 400 14.0/22.0 ls0.0 LEFT]
+
+### Group 13 (1023:387) @(13288.0,715.0) 1200.0x480.0  [match 1 idx 0]
+  GROUP     Group 13                         ( 13288.0,   715.0)  1200.0x480.0  
+    RECTANGLE image 2                          ( 13288.0,   715.0)  1200.0x480.0   fill=IMG:b38822ae
+
+### logo (I1023:382;124:7) @(13288.0,36.0) 38.0x32.0  [match 2 idx 1]
+  FRAME     logo                             ( 13288.0,    36.0)    38.0x32.0    clip
+    VECTOR    Vector                           ( 13304.5,    48.2)    20.9x6.8     fill=linear([#1AB8B5 0% #26E4A8 51% #16EE90 100%])
+    GROUP     Clip path group                  ( 13288.5,    36.5)    24.5x31.0   
+      GROUP     clippath                         ( 13288.5,    36.5)    24.5x31.0   
+      ... (1 children)
+      RECTANGLE Rectangle                        ( 13288.0,    36.0)    25.6x32.0    fill=IMG:e9ae1a3a
+
+### 文本输入框 (I1023:382;145:359) @(13527.0,33.0) 225.0x38.0  [match 1 idx 0]
+  FRAME     文本输入框                            ( 13527.0,    33.0)   225.0x38.0    fill=#F0F0F3 r=48.0 op=0.8 AUTO:HORIZONTAL gap12.0 pad(L12.0R12.0T8.0B8.0) align(None/CENTER)
+    INSTANCE  通用/搜索                            ( 13539.0,    44.0)    16.0x16.0   
+    ... (1 children)
+    TEXT      请输入                              ( 13567.0,    41.0)   153.0x22.0    fill=#8D8D8D “在C-NEO  Design中搜索” [Source Han Sans CN 700 14.0/22.0 ls0.0 LEFT]

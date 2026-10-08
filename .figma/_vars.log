@@ -1,0 +1,26 @@
+HTTP 403 on /files/QoYmyWTteqHcPVSeld0tXE/variables/local: {"status":403,"error":true,"message":"Invalid scope(s): current_user:read, file_comments:read, file_content:read, file_metadata:read, file_versions:read, library_assets:read, library_content:read, team_library_content:read, file_dev_resources:read, folders:read, webhooks:read, file_dev_resources:write, webhooks:write, file_comments:write. This endpoint requires the file_variables:read scope"}
+Traceback (most recent call last):
+  File "C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06\tools\figma_extract.py", line 188, in <module>
+    {"pages": cmd_pages, "vars": cmd_vars, "styles": cmd_styles}.get(a[0], lambda: None)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06\tools\figma_extract.py", line 123, in cmd_vars
+    d = api_get(f"/files/{KEY}/variables/local")
+  File "C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06\tools\figma_extract.py", line 45, in api_get
+    with urllib.request.urlopen(req, timeout=300) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden

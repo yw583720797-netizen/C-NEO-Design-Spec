@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>颜色系统 · C-NEO Design</title>
+<meta name="description" content="C-NEO Design 設計規範 · 顏色系統（7颜色系统）1:1 HTML 還原">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<!-- 妙搭應用存儲的素材映射（由 tools/miaoda_upload.js 生成）。
+     放 head 裡是為了讓 MutationObserver 註冊得足夠早，能在解析階段就換掉 <img src>，
+     不等瀏覽器去請求本地路徑。本地（file:// / localhost）不替換，繼續走本地 PNG。 -->
+<script src="assets/js/img-map.js"></script>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- 頂部遮罩（遮罩 2257:21211 · 1920×100）
+       白色漸層 0.6→0 + 漸進式背景模糊 32px→0；貼頂固定，
+       並且壓在 header 之下、內容之上，作為「頂部菜單 ↔ 內容」之間的過渡遮罩。 -->
+  <div class="veil" aria-hidden="true">
+    <div class="veil__inner">
+      <span class="veil__blur"><i></i><i></i><i></i></span>
+      <span class="veil__tint"></span>
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner" id="banner">
+    <div class="banner__media" aria-hidden="true">
+      <img class="banner__bg" id="bannerBg" src="assets/img/banner-bg.png" alt="">
+      <!-- 動效層：各頁自己的「即夢」漂浮圖層，由 app.js 依頁面資料放入 -->
+      <img class="banner__motion-img" id="bannerMotionImg" alt="" style="display:none">
+      <!-- 動效層之上的豎向漸隱覆蓋（稿中「視頻幀」內的 Rectangle 897） -->
+      <div class="banner__overlay" id="bannerOverlay" aria-hidden="true"></div>
+      <!-- 稿中 banner 的「視頻」層：由 tools/gen_banner_video.py 用稿中素材合成的無縫循環影片，
+           來源由 app.js 依頁面資料設定（src 由 JS 寫入，故這裡不放 <source> 子標籤）。 -->
+      <video class="banner__motion" id="bannerMotion" muted loop playsinline autoplay
+             preload="auto" poster="assets/img/banner-motion-poster.jpg"></video>
+    </div>
+    <div class="banner__veil" aria-hidden="true"></div>
+    <img class="banner__icon" src="assets/img/banner-icon.png" alt="">
+    <h1 class="banner__title">颜色系统</h1>
+    <p class="banner__sub">顏色是用戶感知界面內容及產品特性的直觀方式和媒介，合理且和諧的顏色搭配能夠提高界面的可用性，為我們的界面帶來統一且可識別的一致性，提升用戶體驗和感知。
+
+C-NEO Design 系統采用安全感和專業性並存的青綠做為主色，並采用有梯度的字體顏色，讓整體界面更加有質感。</p>
+  </div>
+
+  <div class="layout">
+
+    <!-- 左側導航 -->
+    <aside class="rail">
+      <nav class="nav" id="nav" aria-label="設計規範導航"></nav>
+    </aside>
+
+    <div class="col">
+      <!-- 固定頂欄 -->
+      <div class="hdr-slot">
+        <header class="hdr" id="hdr"></header>
+      </div>
+
+      <!-- 內容 -->
+      <main class="content" id="content"></main>
+    </div>
+
+  </div>
+
+  <!-- 回到頂部 -->
+  <button class="to-top" id="toTop" type="button" aria-label="回到頂部">
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M8 13.4V2.6M3.4 7.2 8 2.6l4.6 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>TOP</b>
+  </button>
+
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/pages/_nav.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
