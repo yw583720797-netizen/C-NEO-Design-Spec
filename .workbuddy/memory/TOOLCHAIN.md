@@ -218,10 +218,18 @@ $PY tools/corner_ab.py <tag> --vals "round,superellipse(3),squircle"
 $PY tools/corner_view.py <tag> [--n 4] [--zoom 5]
 #  用 |round − squircle| 的差異圖找「看得見的角」再放大四聯 ——
 #  直接挑圓角節點會挑到白卡疊白底、對比度不足看不出來。
+
+$PY tools/sync_shots.py [tag…]
+#  **跑任何診斷工具前先跑這個。** 把最新的 `q_<tag>.<run>.png`（qa_all 的產物，
+#  帶唯一 run_id）同步成診斷工具讀的 `p_<tag>.png`。排序按 **mtime 而不是
+#  run_id 字符串** —— run_id 是 HHMMSS，跨天會重複（`164435` 名義上比 `163422`
+#  大，日期卻更早），按字符串排會選到舊圖。踩過的坑：`hotspot.py` 拿 17 天前的
+#  `p_1377-1762.png` 去比，把「已經改過的外殼渲染」報成錯位。
 ```
 
 判讀要點：
 - **口徑**：本組工具與手算用**亮度差**；`qa_all.py` / `diff_page.py` 用**最大通道差**。
   同頁差 ~25%，不可混引。
 - **改動是否有效**要看同批次影子站點對照，別比不同批次的 `qa_all` 絕對值。
-- 每頁 `qa_all` 後 `.figma/shots/p_<tag>.png` 不會自動更新，本組工具讀的是 `p_`。
+- 每頁 `qa_all` 後 `.figma/shots/p_<tag>.png` **不會自動更新** —— 跑診斷前先
+  `tools/sync_shots.py`，否則讀到的可能是十幾天前的截圖。

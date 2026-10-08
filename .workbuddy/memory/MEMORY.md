@@ -1,6 +1,6 @@
 # C-NEO 設計規範 · 1:1 HTML 復刻 — 項目長期約定
 
-> 工具 → `TOOLCHAIN.md`；硬約定（60 條）→ `CONVENTIONS.md`；線上發布 → `MIAODA.md`。
+> 工具 → `TOOLCHAIN.md`；硬約定（68 條）→ `CONVENTIONS.md`；線上發布 → `MIAODA.md`。
 > **動這個專案前先讀那三個檔。** 本檔只留索引＋最高頻的坑。
 
 ## 項目本體
@@ -31,3 +31,10 @@
     含隱藏備用件會讓數字虛高一個數量級 —— blendMode 就是這樣被誤報成「最大未實現面」的。
 14. **兩套 MAE 口徑不可混用**：`qa_all.py` = **最大通道差**；`hotspot/line_probe` = **亮度差**。
     同一頁同一狀態下差約 25%（1.81 vs 1.44），跨工具引用前先看它用哪一套。
+15. **畫板裏 auto-layout 的容器要按「可見子節點流式」排**（`layoutMode` 非空時，
+    隱藏子項**不佔位**）：REST 導出的座標是「所有槽位都佔位」的靜態值，直接絕對定位
+    會讓隱藏槽位之後的一切整體偏移（`_apply_autolayout()`）。另：Figma 的 `rotation`
+    是**弧度**、翻轉藏在 `relativeTransform` 裏，SVG 的 viewBox 要用**本地 `size`**
+    （用變換後的 AABB 會把 path 裁掉）。
+16. **跑任何診斷工具前先 `tools/sync_shots.py`**：`qa_all` 寫唯一名 `q_<tag>.<run>.png`，
+    診斷工具讀固定名 `p_<tag>.png`，脫節就會拿十幾天前的圖下結論。

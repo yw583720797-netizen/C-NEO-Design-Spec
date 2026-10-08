@@ -105,12 +105,70 @@ def _apply_style_fixes(root):
     return root
 
 
+def _shift_subtree(n, dx, dy):
+    """整棵子樹平移（absoluteBoundingBox 是絕對座標，後代要跟著走）。"""
+    bb = n.get("absoluteBoundingBox")
+    if bb:
+        bb["x"] = bb.get("x", 0) + dx
+        bb["y"] = bb.get("y", 0) + dy
+    for k in n.get("children") or []:
+        _shift_subtree(k, dx, dy)
+
+
+def _apply_autolayout(root):
+    """Figma auto-layout（layoutMode 非空）：子節點沿主軸依次排隊，
+    **隱藏的子節點不佔位**。而 REST API 導出的 absoluteBoundingBox 是
+    「所有槽位都佔位」的靜態座標 —— 直接拿去絕對定位，隱藏槽位之後的一切
+    都會整體偏移。1377-1762 的側欄菜單就是這樣：`List` 是 VERTICAL 且含
+    5 個隱藏槽位，11 個菜單項因此錯位 44px、展開的子項被扔到列表底部。
+
+    這裡在內存裡按流式規則把子樹平移到位（原 JSON 不動），
+    只在座標確實對不上時才平移。副軸（對齊 / 拉伸）暫不處理。
+    """
+    moved = [0]
+
+    def walk(n):
+        lm = n.get("layoutMode")
+        kids = n.get("children") or []
+        if lm in ("VERTICAL", "HORIZONTAL") and len(kids) > 1:
+            vis = [k for k in kids
+                   if k.get("visible", True) and k.get("absoluteBoundingBox")]
+            nb = n.get("absoluteBoundingBox")
+            if len(vis) > 1 and nb:
+                axis = "y" if lm == "VERTICAL" else "x"
+                size = "height" if lm == "VERTICAL" else "width"
+                pad = n.get("paddingTop" if lm == "VERTICAL" else "paddingLeft") or 0
+                gap = n.get("itemSpacing") or 0
+                cur = nb.get(axis, 0) + pad
+                for i, k in enumerate(vis):
+                    kb = k["absoluteBoundingBox"]
+                    if i:
+                        cur += gap
+                    d = cur - kb.get(axis, 0)
+                    if abs(d) > 0.01:
+                        if axis == "y":
+                            _shift_subtree(k, 0.0, d)
+                        else:
+                            _shift_subtree(k, d, 0.0)
+                        moved[0] += 1
+                    cur += kb.get(size, 0) or 0
+        for k in kids:
+            walk(k)
+
+    walk(root)
+    return moved[0]
+
+
 def load(tag):
     for base, pre in ((FRAMES, ""), (RAW, "tree_")):
         p = os.path.join(base, pre + tag + ".json")
         if os.path.exists(p):
             d = json.load(open(p, encoding="utf-8"))
-            return _apply_style_fixes(list(d["nodes"].values())[0]["document"])
+            doc = _apply_style_fixes(list(d["nodes"].values())[0]["document"])
+            n = _apply_autolayout(doc)
+            if n:
+                sys.stderr.write("[autolayout] %s: 重排 %d 個子樹\n" % (tag, n))
+            return doc
     raise SystemExit("not found " + tag)
 
 
@@ -490,6 +548,30 @@ def pos_css(node, bx):
 
 
 # ---------------------------------------------------------------- SVG（矢量）
+def _rt_matrix(node, bx):
+    """Figma 的 relativeTransform → CSS transform（已含位移修正）。
+
+    rt = [[a, b, tx], [c, d, ty]]，語義是 x' = a·x + b·y + tx、y' = c·x + d·y + ty；
+    而 CSS 的 matrix(A,B,C,D,E,F) 是 x' = A·x + C·y + E —— **參數順序是轉置的**。
+    元素按 AABB 左上角定位、以本地尺寸作寬高、origin 設在左上，
+    所以 E/F 取「rt 的平移 − AABB 左上」。單位矩陣返回 None。
+
+    先前只讀 `rotation` 且當成「度」用（Figma 給的是**弧度**，-1.571 實為 -90°），
+    翻轉（rt 裏的 -1）更是完全讀不到 —— 菜單 chevron 因此畫反。
+    """
+    rt = node.get("relativeTransform")
+    if not rt or len(rt) < 2 or not bx:
+        return None
+    r0 = list(rt[0]) + [0, 0, 0]
+    r1 = list(rt[1]) + [0, 0, 0]
+    a, b, tx = r0[0], r0[1], r0[2]
+    c, d, ty = r1[0], r1[1], r1[2]
+    if abs(a - 1) < 1e-6 and abs(b) < 1e-6 and abs(c) < 1e-6 and abs(d - 1) < 1e-6:
+        return None
+    return "transform:matrix(%s,%s,%s,%s,%s,%s);transform-origin:0 0;" % (
+        n2(a), n2(c), n2(b), n2(d), n2(tx - bx[0]), n2(ty - bx[1]))
+
+
 def svg_for(node, bx):
     x, y, w, h = bx
     fills = [f for f in (node.get("fills") or []) if isinstance(f, dict) and f.get("visible", True)]
@@ -551,8 +633,19 @@ def svg_for(node, bx):
     if not body:
         return None
     d = ("<defs>%s</defs>" % "".join(defs)) if defs else ""
+    style = pos_css(node, bx)
+    tr = _rt_matrix(node, bx)
+    if tr:
+        sz = node.get("size") or {}
+        if sz.get("x"):
+            w, h = sz["x"], sz.get("y", h)
+            # 盒子的寬高也要換成本地尺寸 —— pos_css 給的是 AABB（旋轉後已互換），
+            # 拿它當盒子會把 SVG 非等比拉伸
+            style = ("position:absolute;left:%spx;top:%spx;width:%spx;height:%spx;"
+                     % (n2(bx[0]), n2(bx[1]), n2(w), n2(h)))
+        style += tr
     return ('<svg class="v" style="%s" viewBox="0 0 %s %s" width="%s" height="%s" fill="none">%s%s</svg>'
-            % (pos_css(node, bx), n2(w), n2(h), n2(w), n2(h), d, body))
+            % (style, n2(w), n2(h), n2(w), n2(h), d, body))
 
 
 # ---------------------------------------------------------------- 文本

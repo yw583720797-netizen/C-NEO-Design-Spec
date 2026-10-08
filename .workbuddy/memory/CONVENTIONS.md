@@ -346,6 +346,30 @@
     標準做法：`cp -r site _qa/site_xxx` ＋ `git show HEAD:<file>` 寫回舊版，
     兩邊各截一張、同一個腳本算區域 MAE（`_qa/sub_before.png` / `sub_after.png`）。
 
+66. **`compile_pages.py` 必須按 Figma auto-layout 的語義排布**：`layoutMode` 非空的
+    容器，子節點沿主軸依次排隊、**隱藏的子節點不佔位**。而 REST API 導出的
+    `absoluteBoundingBox` 是「所有槽位都佔位」的靜態座標 —— 直接絕對定位，隱藏槽位
+    之後的一切都會整體偏移。`1377-1762` 的側欄就是這樣錯的：`List` 是 VERTICAL、
+    含 5 個隱藏槽位（設備列表/空調管理…），11 個菜單項因此整體錯位 44px，
+    展開的子項被扔到列表底部（設計稿裏它緊跟父項）。修法見 `_apply_autolayout()`：
+    內存裏按流式規則平移子樹，只改「確實對不上」的（delta>0.01）。
+    **驗收方式**：全站重編後逐頁比產物字節 —— 本輪 34 頁裏 32 頁**零字節變化**，
+    只有真受影響的頁變動，這比看截圖更能證明「改動不外溢」。
+
+67. **Figma 的 `rotation` 是弧度，別當度用**；`relativeTransform` 裏的**翻轉**
+    （`[0,-1]` 這種）根本不在 `rotation` 字段裏。菜單 chevron 的 `>` 之所以畫成 `\`，
+    是兩件事疊加：① 只讀 `rotation` 且當度用（-1.571rad ≈ -90° 被寫成 -1.571deg）；
+    ② **`viewBox` 用了變換後的 AABB**（6.667×12），而 path 的實際範圍是 12×6.667
+    → 被裁掉大半。正解（`_rt_matrix()`）：盒子寬高與 viewBox 用**本地 `size`**，
+    再套 CSS `matrix(a,c,b,d,tx−AABBx,ty−AABBy)` + `transform-origin:0 0`。
+    （**容器級**旋轉仍未處理，全站剩 8 處，屬更深的定位架構問題 —— 那要把
+    「絕對 bb 相減」換成累積變換才能根治。）
+
+68. **診斷工具讀的 `p_<tag>.png` 會悄悄變陳舊**：`qa_all.py` 每次寫的是唯一名
+    `q_<tag>.<run>.png`，而 `hotspot/line_probe/err_attr` 讀固定名 `p_`。
+    跑診斷前先跑 `tools/sync_shots.py`（按 **mtime** 取最新，不能按 run_id 字符串 ——
+    那是 HHMMSS，跨天會重複）。兩者一脫節就會拿十幾天前的截圖下結論。
+
 ## 站點外殼要點
 - `.stage` 用 `overflow: clip`（不是 hidden，否則 sticky 全失效）；寬度不足 1920 時用
   `zoom: var(--fit)` 整體等比縮小，不出橫向滾動條。
