@@ -160,3 +160,25 @@
 - 入庫 **260 檔 / 11.3 MB**（專案本體 1.3 GB）。`_backup/` 的快照職責已交給 git。
 - 妙搭那份是**另一個**倉庫（`_miaoda/repo`，分支 `sprint/default`），兩者互不相干；
   發布流程見 `MIAODA.md`。
+
+## 殘差歸因 / 細節量測（2026-10-08 新增，全部只讀 `site/`）
+回答「和設計稿的出入還能優化嗎、差在哪」用這一組，別再只看一個總 MAE。
+
+```bash
+PY=C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe
+$PY tools/shell_attr.py --all --json _qa/shell_attr.json   # 外殼(頂欄/側欄) vs 內容 分帳
+$PY tools/err_attr.py --noshell <tag…>                     # 內容區誤差按 文字/圖標/圖片/純色 歸因
+$PY tools/text_metrics.py <tag>                            # 逐 TEXT 節點：Δcx Δcy Δw Δh 墨量比（按字號字重分組）
+$PY tools/text_residual.py <tag> --R 4 --sheet out.png     # 亞像素位移搜索 + 三聯圖
+$PY tools/corner_probe.py <tag> --rmin 10 --sheet out.png  # 圓角輪廓偏差（次像素）
+$PY tools/scale_fair.py <tag…>                             # 原始/σ1/σ2/1× 四檔尺度，辨真假差異
+$PY tools/audit_unread_props.py                            # 編譯鏈沒讀的屬性各影響多少節點
+$PY tools/detail_evidence.py                               # 出「設計稿/修復前/修復後」證據圖
+```
+
+判讀要點：
+- **看「誤差密度」（Σ|diff| / 掩膜像素數），不是面積占比** —— 密度才能跨區域比大小。
+  本站現狀：純色區 0.05~0.5、圖片區 5~15、**文字區 3~23**。
+- `shell_attr` 在 1:1 頁（S=2）上，**外殼誤差密度是內容區的 2~10 倍**（頂欄 ~4.6 vs 內容 0.45）。
+- `text_metrics` 讀 `.figma/shots/p_<tag>.png`；`qa_all.py` 只寫 `q_*`，**跑完要手動複製**。
+- 字重是否還原：看**墨量比**（目標 1.00±0.03）。墨跡外接框寬度對不上才是字距/字號問題。

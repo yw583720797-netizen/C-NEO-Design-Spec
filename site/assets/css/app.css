@@ -170,6 +170,14 @@ img { display: block; max-width: 100%; }
   letter-spacing: 1px;
   white-space: nowrap;
   color: var(--c-ink-1);
+  /* 稿中這個 48px 標題**自帶文字描邊**：strokeWeight 0.4 / strokeAlign OUTSIDE /
+     #333333（34 頁裡 32 頁的 H1 都是這一款）。少了它標題比稿面細約 15%，
+     大號字下非常扎眼。
+     CSS 的 -webkit-text-stroke 是**居中**描邊，所以寬度取 2×0.4=0.8px，
+     再用 paint-order 讓填充蓋住內半邊、只露外半邊 —— 等價於 Figma 的 OUTSIDE。
+     標定：_qa/weightprobe5.html，墨量比 1.007。 */
+  -webkit-text-stroke: 0.8px #333333;
+  paint-order: stroke fill;
 }
 .banner__sub {
   position: absolute;
@@ -376,12 +384,20 @@ img { display: block; max-width: 100%; }
   flex: 1 1 auto;
   width: 100%;
   border: 0;
+  padding: 0;              /* Chrome 给 input[type=search] 的 UA 默认 padding:1px 2px
+                              會把文字推右 2px（實測占位符比稿面右偏 3.66px 中的 2.16）。 */
   background: none;
   outline: none;
   font: 400 14px/22px var(--ff);
   color: var(--c-ink-1);
 }
-.hdr__search input::placeholder { color: var(--c-ink-3); font-weight: 400; }
+/* 稿面裡「文本輸入框」那一層帶 opacity 0.8（#8D8D8D 疊在 #F2F2F4 上渲成 #A4A4A4），
+   少了它占位符比稿面重 38%。 */
+.hdr__search input::placeholder {
+  color: var(--c-ink-3);
+  font-weight: 400;
+  opacity: 0.8;
+}
 
 .hdr__right { position: absolute; left: 668px; top: 0; display: flex; height: 64px; }
 .hdr__tab {

@@ -254,6 +254,50 @@
     也可能嵌一份自己的 `菜单` ／ `菜单栏`，那屬於頁面內容、**不該跳過**。
     排查時別看到名字就以為是外殼。
 
+54. **TEXT 節點可以自帶文字描邊（`strokes` + `strokeAlign`）—— 別漏。**
+    本站 32 頁的 48px 頁面標題**全部**是 `strokeWeight=0.4 / OUTSIDE / #333333`。
+    CSS 的 `-webkit-text-stroke` 是**居中**描邊，換算：OUTSIDE → 寬度 **×2** ＋
+    `paint-order:stroke fill`（填充壓住內半邊、只露外半邊）；CENTER → ×1；
+    INSIDE → ×2 ＋ `paint-order:fill stroke`。
+    標定：外描邊 0.4px 用 `0.8px #333 + paint-order:stroke fill` 還原，
+    墨量比 **1.007（DingTalk JinBuTi）／1.017（思源 Medium）**
+    （`_qa/weightprobe5.html`）。少了它大標題比稿面**細 15%**，肉眼立刻看得出來。
+    **注意 H1 是外殼 `.banner__title` 渲的，不走編譯器** —— 編譯器補了 `text_stroke_css()`
+    也治不到它，得同時改 `app.css`。
+
+55. **Figma 的 `blendMode` 全程沒被讀**（`compile_pages.py` 0 處引用）。
+    渲染節點上：`effect.blendMode` **OVERLAY 2658 / MULTIPLY 98**、
+    `fill.blendMode` **LUMINOSITY 616**，涉及 33 頁。
+    後果：這些投影按 normal 疊 → **偏重**；這些填充按 normal 畫 → 疊色不對。
+    這是目前最大的一塊未實現面（用戶早先抱怨的「投影太大了」很可能是它）。
+
+56. **`cornerSmoothing` 沒被讀** —— Figma 用 iOS 式超橢圓（squircle），
+    CSS `border-radius` 是正圓。本站 **3425 個節點 / 33 頁** 是 `cornerSmoothing=1.0`
+    （r=11.4 側欄膠囊、r=12 一級項、r=26 卡片、r=30 頂欄）。
+    量法 `tools/corner_probe.py`（逐行次像素找形狀左邊界）→ 平均輪廓偏差 **1.39 CSS px**，
+    8× 放大肉眼可辨。**Chrome 154 已支持 `corner-shape: squircle`**，是乾淨的修法；
+    別用 `clip-path`（會把 `box-shadow` 一起裁掉）。
+
+57. **同字體同字號下，Chrome 的大號字比 Figma 渲得細**：
+    48px 時 400/500 都缺 **~15%** 墨量；14~24px 只差 0~2%。
+    所以**不能用固定 `em` 描邊一刀切補償**（會把小字撐粗）。
+    要用就按字號分檔，且必須用同一台 Chrome、同解析度做標定（`weightprobe*.html`）。
+    判定「字重是否還原」一律看**墨量比**（Σ(bg−L)），不要看墨跡外接框（寬度是對的）。
+
+58. **`input[type=search]` 有 UA 默認 `padding:1px 2px`**，不清零會把文字推右 2px。
+    稿裡「文本輸入框」那層還帶 **`opacity:0.8`**，占位符要寫 `::placeholder{opacity:.8}`
+    才能得到稿面的 `#A4A4A4`（直接寫 `#8D8D8D` 會重 38%）。
+
+59. **兩類「假差異」先排除再談優化**：
+    · 設計稿基準圖被 Figma 裁到 **16384px 上限**後降採樣（S<1 的高頁），
+      與 Chrome 按 S 直接柵格化不是同一算法 → MAE 5~8.6 大半是量測方式造成的；
+    · `qa_all.py` 只寫 `.figma/shots/q_<tag>.<ts>.png`，**不刷新 `p_<tag>.png`**，
+      而 `err_attr` / `text_metrics` / `shell_attr` 讀 `p_` —— 批量 QA 後要手動複製，
+      否則量到的是上一輪的圖。
+    · 影子站點截圖與批量 QA **不能並發**（共用 `_qa/chrome_profile`，Chrome exit=21）；
+      建影子站點用 `copytree('site', …)` ＋ `git show HEAD:site/assets/css/app.css` 寫回舊樣式，
+      比用舊產物目錄可靠。
+
 ## 站點外殼要點
 - `.stage` 用 `overflow: clip`（不是 hidden，否則 sticky 全失效）；寬度不足 1920 時用
   `zoom: var(--fit)` 整體等比縮小，不出橫向滾動條。

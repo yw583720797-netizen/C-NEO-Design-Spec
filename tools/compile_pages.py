@@ -688,11 +688,51 @@ def text_paras(node):
     return out
 
 
+def text_stroke_css(node):
+    """TEXT 節點自帶的文字描邊（Figma 的 `strokes` + `strokeAlign`）。
+
+    本站 32 個 48px 大標題（每頁的 H1）都是
+    `strokeWeight=0.4 / strokeAlign=OUTSIDE / #333333` —— 這層描邊讓標題看起來
+    比我們的產物**重約 15%**，是「乍看一樣、細節不足」裡最扎眼的一條。
+
+    CSS 的 `-webkit-text-stroke` 是**居中**描邊，要換算：
+      · OUTSIDE → 寬度 ×2，再 `paint-order:stroke fill`（填充蓋住內半邊，只露外半邊）
+      · CENTER  → 寬度 ×1
+      · INSIDE  → 寬度 ×2，再 `paint-order:fill stroke`（描邊蓋在填充上，只往內侵）
+    標定見 `_qa/weightprobe5.html`：外描邊 0.4px 用 `0.8px #333 + paint-order:stroke fill`
+    還原，墨量比 **1.007（DingTalk JinBuTi）/ 1.017（思源 Medium）**。
+    """
+    strokes = [s for s in (node.get("strokes") or [])
+               if isinstance(s, dict) and s.get("visible", True)]
+    if not strokes:
+        return ""
+    s = strokes[0]
+    if s.get("type") != "SOLID":
+        return ""
+    w = node.get("strokeWeight")
+    if not w:
+        iw = node.get("individualStrokeWeights")
+        w = max(iw.values()) if iw else 0
+    w = float(w or 0)
+    if w <= 0:
+        return ""
+    align = node.get("strokeAlign") or "OUTSIDE"
+    if align == "CENTER":
+        width, order = w, ""
+    elif align == "INSIDE":
+        width, order = w * 2.0, ";paint-order:fill stroke"
+    else:
+        width, order = w * 2.0, ";paint-order:stroke fill"
+    return "-webkit-text-stroke:%spx %s%s;" % (
+        n2(width), col(s.get("color"), s.get("opacity", 1)), order)
+
+
 def text_node(node, bx):
     x, y, w, h = bx
     st0 = base_style(node)          # 基樣式必須帶上節點頂層 fills（見 base_style）
     css = pos_css(node, bx)
     css += text_css(st0, node)
+    css += text_stroke_css(node)
     colr = text_fill(st0)
     if colr:
         css += "color:%s;" % colr
