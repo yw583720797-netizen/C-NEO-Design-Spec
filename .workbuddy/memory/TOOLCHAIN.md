@@ -189,10 +189,12 @@ $PY tools/detail_evidence.py                               # 出「設計稿/修
 
 ```bash
 PY=C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe
-$PY tools/hotspot.py <tag…|--all> --top 8 [--sheet] [--json out.json]
+$PY tools/hotspot.py <tag…|--all> --top 8 [--sheet [out.png]] [--json out.json]
 #  滑窗絕對差積分 → top-N 熱點 → 回畫板 JSON 查該座標上的節點名/尺寸。
-#  --sheet 出「設計稿 | 實拍」並排圖（_qa/hotspot_<tag>.png），一眼看到問題。
+#  --sheet 出「設計稿 | 實拍」並排圖；單頁時可指定輸出路徑，多頁走 _qa/hotspot_<tag>.png。
+#  注意 (cx,cy) 是**窗口中心**不是節點原點；節點的 x/y 看行尾的 nw×nh 和 JSON。
 #  站內現狀：熱點幾乎全是 TEXT，密度 75~97（全頁 MAE 才 1.6~8.6）。
+#  **密度 >100 通常是「整塊錯位」而不是字重差異** —— 先去裁圖並排看一眼。
 
 $PY tools/line_probe.py <tag> [--name 副标题] [--image out.png]
 #  逐行比對一個 TEXT 節點：行數、每行的 y 帶 + 墨跡 x0..x1 + Δ。

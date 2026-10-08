@@ -162,20 +162,29 @@ def hotspots(tag, top=8, win=WIN, step=STEP, sheet=None, cw=380, ch=110):
 
 def main():
     a = sys.argv[1:]
+    # 帶值的選項：值本身不是位置參數，必須一起從 tags 裡剔掉。
+    # （先前只剔了 --top 的值，`--sheet _qa/x.png` 會把路徑當成頁面 tag，
+    #   於是 _meta.json 查不到 → KeyError 崩在最後一步，前頭的結果白印。）
+    VAL = ("--json", "--top", "--sheet")
+    vals = set(a[a.index(k) + 1] for k in VAL if k in a and a.index(k) + 1 < len(a))
     out = a[a.index("--json") + 1] if "--json" in a else None
     top = int(a[a.index("--top") + 1]) if "--top" in a else 8
-    tags = [t for t in a if not t.startswith("--") and t != out]
+    sheet_arg = a[a.index("--sheet") + 1] if "--sheet" in a else None
+    tags = [t for t in a if not t.startswith("--") and t not in vals]
     if "--all" in a or not tags:
         tags = sorted(f[:-4] for f in os.listdir(SHOTS)
                       if f.startswith("p_") and f.endswith(".png"))
-    # 把 --top 的值從 tags 裡剔除
-    if "--top" in a:
-        tags = [t for t in tags if t != a[a.index("--top") + 1]]
 
     res = []
     do_sheet = "--sheet" in a
     for t in tags:
-        sh = os.path.join(ROOT, "_qa", "hotspot_%s.png" % t) if do_sheet else None
+        if not do_sheet:
+            sh = None
+        elif sheet_arg:
+            sh = sheet_arg if len(tags) == 1 else os.path.join(
+                ROOT, "_qa", "hotspot_%s.png" % t)
+        else:
+            sh = os.path.join(ROOT, "_qa", "hotspot_%s.png" % t)
         r = hotspots(t, top=top, sheet=sh)
         if r:
             res.append(r)

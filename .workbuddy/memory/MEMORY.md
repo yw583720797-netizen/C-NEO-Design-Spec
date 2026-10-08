@@ -9,8 +9,8 @@
 - 畫板 JSON `.figma/raw/frames/<tag>.json`；設計稿基準 `.figma/refs/pages/<tag>.png`
   （倍率看 `_meta.json` 的 `S`，各頁不同，比對必須按 S 截圖）。
 - 頁面數據 `site/assets/pages/<tag>.js`；`_index.json` / `_nav.js` 由工具生成，勿手改。
-- **有 git**：只收「人手寫的＋改不動的小檔」→ 260 檔 / 11.3 MB（`.gitignore` 排除
-  `.figma/{raw,refs,shots,crops,diff}`、`site/assets/fig/`、`_qa/`、`_miaoda/{repo,src,upload}`）。
+- **有 git**：只收「人手寫的＋改不動的小檔」→ `.gitignore` 排除
+  `.figma/{raw,refs,shots,crops,diff}`、`site/assets/fig/`、`_qa/`、`_miaoda/{repo,src,upload}`。
 - 線上版：妙搭 `app_17fmyhepege`（見 `MIAODA.md`）。
 
 ## 最高頻的坑（其餘看 CONVENTIONS.md）
@@ -26,15 +26,16 @@
 9. **Figma 列表在 `lineTypes` / `lineIndentations`**，不在 `characters` 裡。
 10. **編譯產物要可重現**：別用 Python `hash()`（按進程加鹽），用 `crc32`。
 11. **畫板裡「視口錨定」的浮動元件是規格示意**，由外殼承擔、編譯跳過（`top` 回到頂部）。
-12. **`relativeTransform` 全程沒被讀** → 翻轉/旋轉節點會畫反（內容裡 21 個，已量化暫不動）。
+12. **`relativeTransform` 是翻轉/旋轉的唯一來源**（`rotation` 只是弧度、翻轉不在裡面）；
+    SVG 的 `viewBox` 要用**本地 `size`**，用變換後的 AABB 會把 path 裁掉（`_rt_matrix()`）。
 13. **統計影響面必須按「可見鏈」過濾**（節點可見 ∧ paint 可見 ∧ 祖先可見）：
     含隱藏備用件會讓數字虛高一個數量級 —— blendMode 就是這樣被誤報成「最大未實現面」的。
 14. **兩套 MAE 口徑不可混用**：`qa_all.py` = **最大通道差**；`hotspot/line_probe` = **亮度差**。
     同一頁同一狀態下差約 25%（1.81 vs 1.44），跨工具引用前先看它用哪一套。
-15. **畫板裏 auto-layout 的容器要按「可見子節點流式」排**（`layoutMode` 非空時，
-    隱藏子項**不佔位**）：REST 導出的座標是「所有槽位都佔位」的靜態值，直接絕對定位
-    會讓隱藏槽位之後的一切整體偏移（`_apply_autolayout()`）。另：Figma 的 `rotation`
-    是**弧度**、翻轉藏在 `relativeTransform` 裏，SVG 的 viewBox 要用**本地 `size`**
-    （用變換後的 AABB 會把 path 裁掉）。
+15. **畫板裏 auto-layout 容器要按「可見子節點流式」排**，而「參與流」有**兩個**排除條件：
+    `visible:false`（隱藏不佔位）**和** `layoutPositioning:"ABSOLUTE"`（絕對定位子節點
+    **不排隊**、保留自己的 x/y）。REST 導出的座標是靜態值，兩者判錯都會整體偏移
+    （`_apply_autolayout()` / `_in_flow()`：`1377-1762` 側欄錯 44px、頂欄被推下去 234px、
+    搜索按鈕被排到畫布外 x=3738）。全站 4168 個 auto-layout 容器裏 **3126 個含 ABSOLUTE 子項**。
 16. **跑任何診斷工具前先 `tools/sync_shots.py`**：`qa_all` 寫唯一名 `q_<tag>.<run>.png`，
-    診斷工具讀固定名 `p_<tag>.png`，脫節就會拿十幾天前的圖下結論。
+    診斷工具讀固定名 `p_<tag>.png`，脫節就會拿十幾天前的圖下結論（排序要按 mtime，不是 run_id）。

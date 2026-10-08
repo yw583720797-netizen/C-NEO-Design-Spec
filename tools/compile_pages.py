@@ -115,12 +115,30 @@ def _shift_subtree(n, dx, dy):
         _shift_subtree(k, dx, dy)
 
 
+def _in_flow(k):
+    """這個子節點是否參與父容器的 auto-layout 排隊。
+
+    兩個排除條件缺一不可：
+    - `visible:false` —— 隱藏子節點從流中移除、**不佔位**，但 REST 導出的
+      absoluteBoundingBox 是「所有槽位都佔位」的靜態座標；
+    - `layoutPositioning:"ABSOLUTE"` —— Figma 的「絕對定位」子節點。它雖然
+      在 auto-layout 容器裡，卻**不參與排隊**、保留自己的 x/y。
+      （1377-1762 的 `header` 實例就是這樣：`layoutMode=VERTICAL`、
+      `itemSpacing=10`，但 5 個子節點裡 4 個是 ABSOLUTE（背景 / 頁籤 /
+      功能 / 名字），只有 `Frame 1061` 在流裡。把 ABSOLUTE 的當成流的成員
+      去排隊，整條頂欄就會被垂直堆疊下去、錯開 74px 起。）
+    """
+    return (k.get("visible", True) and k.get("absoluteBoundingBox")
+            and k.get("layoutPositioning") != "ABSOLUTE")
+
+
 def _apply_autolayout(root):
-    """Figma auto-layout（layoutMode 非空）：子節點沿主軸依次排隊，
-    **隱藏的子節點不佔位**。而 REST API 導出的 absoluteBoundingBox 是
-    「所有槽位都佔位」的靜態座標 —— 直接拿去絕對定位，隱藏槽位之後的一切
-    都會整體偏移。1377-1762 的側欄菜單就是這樣：`List` 是 VERTICAL 且含
-    5 個隱藏槽位，11 個菜單項因此錯位 44px、展開的子項被扔到列表底部。
+    """Figma auto-layout（layoutMode 非空）：**參與流**的子節點沿主軸依次排隊。
+    哪些子節點算「參與流」由 `_in_flow()` 判定（隱藏的不佔位、ABSOLUTE 的不排隊）。
+
+    REST API 導出的 absoluteBoundingBox 是靜態座標，直接拿去絕對定位，
+    隱藏槽位之後的一切都會整體偏移。1377-1762 的側欄菜單就是這樣：`List` 是
+    VERTICAL 且含 5 個隱藏槽位，11 個菜單項因此錯位 44px、展開的子項被扔到列表底部。
 
     這裡在內存裡按流式規則把子樹平移到位（原 JSON 不動），
     只在座標確實對不上時才平移。副軸（對齊 / 拉伸）暫不處理。
@@ -131,8 +149,7 @@ def _apply_autolayout(root):
         lm = n.get("layoutMode")
         kids = n.get("children") or []
         if lm in ("VERTICAL", "HORIZONTAL") and len(kids) > 1:
-            vis = [k for k in kids
-                   if k.get("visible", True) and k.get("absoluteBoundingBox")]
+            vis = [k for k in kids if _in_flow(k)]
             nb = n.get("absoluteBoundingBox")
             if len(vis) > 1 and nb:
                 axis = "y" if lm == "VERTICAL" else "x"
