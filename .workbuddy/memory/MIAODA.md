@@ -12,14 +12,14 @@
 | **線上地址** | `https://cohlzhtweb.feishu.cn/page/VVejmLslDdBo3va6CS9cidWzned` |
 | meta_token | `VVejmLslDdBo3va6CS9cidWzned`（`+get --app-id <token>` 可反查 app_id） |
 | 類型 | `html`（創意模式；**開發態與發布態同一條鏈接**） |
-| 倉庫分支 | `sprint/default`（`main` 是服務端托管的發布快照，禁直推） |
+| 倉庫分支 | `sprint/default`（發布從這條出，禁直推的是 `main`）。**`origin/main` 不是發布快照** —— 它是平台的 bootstrap 提交 `48a61c5 "init"`（作者 `force-devops-git@force.com`），整個分支只有 1 個檔 `README.md`。2026-10-09 實測 `git diff origin/main HEAD` 會說「44 files changed, 3216 insertions(+)」，那是假象，別拿它當「發布內容不對」的證據。 |
 | 本地倉庫 | `_miaoda/repo/`（clone 自 miaoda-git.feishu.cn） |
 | 源碼中間層 | `_miaoda/src/`（＝ `site/` 去掉素材） |
 | 上傳集 | `_miaoda/upload/`（PNG/JPG→WebP q82） |
 | 映射 | `site/assets/js/img-map.js`（自動生成，勿手改） |
 | 首次發布 | 2026-10-08，commit `0eac4f4`，536 個檔 / 26.9MB 存儲 |
-| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`） |
-| 最近發布 | 2026-10-09 15:01 `488e4cd`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD，線上驗收 494/494 命中、src 22/22、`@font-face` 8/8 |
+| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`）→ `488e4cd` **重建發布**（release `7694561606982503626`，2026-10-09 15:31，為排查線上報錯而重發，內容相同） |
+| 最近發布 | 2026-10-09 15:31 `488e4cd`，release `7694561606982503626`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD（這次是使用者報「線上頁面報錯」後的重建發布，內容與 `7694559050600074439` 完全相同） |
 
 ## 為什麼素材不進倉庫
 
@@ -99,6 +99,38 @@ stdout 空）→ 腳本第一步就報「✗ 找不到任何提交，先在本�
   **不是** `data.release.*`。
 - 憑證失效（401/403）：`lark-cli apps +git-credential-init --app-id <id> --as user`
   刷新後重試原命令，**不要**換路徑、不要把 token 拼進 remote URL。
+
+## 線上頁面報錯怎麼判（2026-10-09 定版）
+
+使用者回報線上頁面只吐一段 JSON、空白無內容時，**先分清是哪一種**：
+
+```bash
+T=VVejmLslDdBo3va6CS9cidWzned
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "https://cohlzhtweb.feishu.cn/page/$T"
+# 有效 token  → 302 到 accounts.feishu.cn 登錄頁，redirect_uri 指回本頁（正常）
+curl -s "https://cohlzhtweb.feishu.cn/page/BOGUSTOKEN123"
+# 無效 token  → HTTP 200 + {"lang_id":1033,"status_code":"k_ec_000015",
+#                          "error_msg":"Invalid Request: app meta not found"}
+```
+
+**`k_ec_000015`（中文渲染成「無效請求: 未找到應用雲數據」）＝ 這次請求裡沒有能解析出來
+的應用**，不是頁面代碼或編譯產物的問題。判定鏈：
+
+1. 該碼只在 **token 解析不出來** 時出現（錯一個字、少一個字、憑空造一個，全都一樣）。
+   所以看到它，先懷疑**鏈接被截斷/改寫**（內嵌 webview、聊天軟件的換行、企業零信任/代理），
+   而不是懷疑代碼。用上面的 `curl` 拿真 token 跑一遍，**302 就說明服務端認得**。
+2. **例外**：`lang_id` 兩種都回 1033，但**文案語言跟客戶端走** —— 瀏覽器（已登錄、zh）回中文，
+   `curl`（無 locale）回英文。**同碼不同語言不是兩個問題**，別被誤導。
+3. 服務端六項核驗（全綠才算「不是我們的問題」）：
+   `+get`（is_published=true）、`+release-list`（finished ＋ `commit_id`＝本地 HEAD）、
+   `+file-quota-get`（檔數沒掉）、`+export --meta-token <token>`（雲端數據在，能導出）、
+   `+member-list`（協作者含本人）、`+log-list`（無 ERROR）。
+4. 剩下的可能只能靠使用者配合：**登錄的賬號/租戶**（是否 cohl 租戶下的本人）、
+   妙搭後台的**可用範圍**（`+access-scope-get` 對創意模式應用直接回 40002，改不了也查不到）。
+5. 重建發布（`+release-create`）成本極低（14~30 秒），作為排除手段值得跑一次，但**它不會修
+   這個碼** —— 別把「重發過」當成已經修好。
+
+診斷成品：`deliverables/miaoda_page_error_diagnosis.png`。
 
 ## 已知邊界（別踩）
 

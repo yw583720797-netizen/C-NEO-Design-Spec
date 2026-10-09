@@ -1,6 +1,6 @@
 # 交付产物归档 · deliverables/
 
-这里放**历次调查中 `present_files` 交付过的证据图**（28 张 / 7.50 MB）。
+这里放**历次调查中 `present_files` 交付过的证据图**（29 张图，目录合计 7.9 MB）。
 目录会被 git 追踪 —— 以前它们住在 `_qa/`（被 gitignore），2026-10-09 一次清理误删了 30 个，
 只能靠 `~/.workbuddy/blobs/` 的副本按「同字节数唯一命中」捞回 28 个，所以搬到这里根治。
 
@@ -34,6 +34,7 @@
 | 账号 | `acct_page.png` | 179 KB | 10-09 10:40 | #/account 独立页（--page-h 1180px） |
 | 路由 | `route_error_bad.png` | 78 KB | 10-08 14:50 | 路由异常态记录 |
 | 颜色 | `color_fix_evidence.png` | 222 KB | 09-22 09:47 | 颜色系统修复证据 |
+| 发布 | `miaoda_page_error_diagnosis.png` | 295 KB | 10-09 15:31 | 妙搭线上页报错 `k_ec_000015` 诊断对照：token 能否解析决定返回 302 还是该错误；服务端六项核验 |
 
 ## 这里不放什么
 
