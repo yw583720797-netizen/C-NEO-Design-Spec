@@ -18,7 +18,8 @@
 | 上傳集 | `_miaoda/upload/`（PNG/JPG→WebP q82） |
 | 映射 | `site/assets/js/img-map.js`（自動生成，勿手改） |
 | 首次發布 | 2026-10-08，commit `0eac4f4`，536 個檔 / 26.9MB 存儲 |
-| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`） |
+| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`） |
+| 最近發布 | 2026-10-09 `6dda324`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD |
 
 ## 為什麼素材不進倉庫
 
