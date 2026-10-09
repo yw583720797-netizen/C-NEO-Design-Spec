@@ -310,6 +310,14 @@ $PY tools/sync_shots.py [tag…]
   同頁、逐 Chrome 旗標比墨量比中位數。實測 `--font-render-hinting=none`、
   `--disable-lcd-text`、`--disable-font-subpixel-positioning` **三者都逐位元組零效果**。
 
+- **`tools/nav_tree_probe.py <tag…> [--group 字体] [--shot x.png] [--all]`**
+  量**側欄樹線有沒有接上**：報「樹線那一列的暗像素占空比 + 連通段數 + 每段 y 範圍」。
+  稿 1 段/99%，舊站 5 段/48%，修後 1 段/99%。定位自動：按
+  `菜單欄/菜單/<tab>/<組名>` 從 `frames/<tag>.json` 取該組樹線 Vector 的 bbox。
+  **兩個坑**：圖層名是**簡體**（`菜单栏`/`菜单`/`字体`）；一棵菜單欄底下掛著
+  設計+模式兩個 tab 的**全部**組（未展開組也有 bbox）→ 必須按組切，不能全併。
+  站點圖讀 `p_<tag>.png`（先跑 `sync_shots.py`），或用 `--shot` 指定。
+
 - **`tools/_probe/probe_linebox.mjs <siteUrl> <W> <H> <scale> [port]`**
   逐 `.t` 印出「元素盒」與「首行行盒（`Range.getClientRects`）」的 CSS px 與**小數**設備 px，
   用來分辨「行盒放錯」還是「基線柵格化差」。實測 16/24 的行盒頂在設備 px 上是**小數**

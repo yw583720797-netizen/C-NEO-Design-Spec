@@ -206,8 +206,10 @@ img { display: block; max-width: 100%; }
   width: var(--nav-w);
   height: min(var(--nav-h), calc(100vh - 124px));
   border-radius: var(--r-nav);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: var(--sh-nav);
+  /* 這圈白色描邊在稿裡是「卡面邊緣」，不是盒模型的一部分：用 border 會佔掉 1px，
+     把 .nav__scroll 的內容整體推右/推下 1px（實測卡片左緣 15084→15085、
+     上緣 556→557，連子項豎線、文字一起偏）。故改用不吃佈局的 inset 描邊。 */
+  box-shadow: var(--sh-nav), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.42);
   -webkit-backdrop-filter: blur(34px) saturate(150%);
   backdrop-filter: blur(34px) saturate(150%);
@@ -285,18 +287,29 @@ img { display: block; max-width: 100%; }
   color: var(--c-ink-3);
   transition: color 0.16s ease;
 }
+/* 樹線：稿中每個子項各有一段路徑（Vector，stroke #E0E1E6 / 1px / ROUND cap），
+   頂點（相對本項，取 1080-282 的字體組）：
+     首項 (0,0)→(0,11.97)→(9,21)→(12,21)
+     其餘 (0,0)→(0,41.83)→(11.57,50.76)→(15.43,50.76)  且 relT=(26.93, -30)
+   即：**每段的豎線都向上延伸 30px**，去接住上一段的豎線，所以整列看起來是一條
+   連續豎線；只有最底部那一段拐彎連到文字。
+   舊版把每段一律畫成 top:0 / height:22 的「└」——段與段之間空掉 22px，
+   整條線被切成 5 截（實測豎線列暗像素占空比 41%，設計稿 83%）。 */
 .nav-sub__item::before {
   content: "";
   position: absolute;
-  left: 26.9px;
-  top: 0;
+  left: 26.4px;
+  top: -30px;
   width: 15.4px;
-  height: 22px;
+  height: 50.8px;
   border-left: 1px solid #E0E1E6;
   border-bottom: 1px solid #E0E1E6;
-  border-bottom-left-radius: 6px;
+  /* 稿中是 45° 斜切段（水平跨 9 / 垂直跨 9.03），不是小圓角：
+     radius 6 會讓拐點貼在 y=14.8、圓弧只跨 6px，明顯比稿緊；9 才對得上。 */
+  border-bottom-left-radius: 9px;
 }
-.nav-sub__item:last-child::before { height: 22px; }
+/* 首項上方沒有可接的線段，故豎線就從自己的頂端起算（稿中 relT 的 y 偏移為 0）。 */
+.nav-sub__item:first-child::before { top: 0; height: 20.8px; }
 /* 選中態 / 懸停態 = 稿中「級別=二级」組件的 Active / hover 變體：
    List 裡那枚 149×36、圓角 11.39 的 #D4F4F4 膠囊（左起 43、上起 4），
    Active 文字 #1B8C8B、hover 文字 #646464，並帶一層柔光（稿中 Lights）。
