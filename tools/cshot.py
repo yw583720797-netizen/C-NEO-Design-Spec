@@ -51,6 +51,9 @@ CHROME_CANDIDATES = [
 # 影子站點：設 CNEO_SITE=... 就改裝那一份站點進 iframe，真實 site/ 一個位元組都不會動。
 SITE = os.environ.get("CNEO_SITE") or "site/index.html"
 
+# 本次進程的短標識：wrapper 檔名用它做區分，保證不會撞到上一輪留下的同一檔名。
+RUN_ID = time.strftime("%H%M%S")
+
 TMPL = """<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>cshot %(tag)s</title>
 <style>
@@ -106,7 +109,11 @@ def frame_url(tag, w, h, route=None):
     if not os.path.exists(site_abs):
         raise RuntimeError("CNEO_SITE 指向的站點不存在: " + site_abs)
     os.makedirs(FRAMES, exist_ok=True)
-    fp = os.path.join(FRAMES, "%s.html" % tag)
+    # wrapper 用**唯一檔名**，絕不覆寫舊檔。原因：若某個殘留的 Chrome 進程還開著
+    # 上一輪的 `<tag>.html`，這裡的 `open(fp,"w")` 會直接 `PermissionError`，
+    # 而 qa_all 是「跑到一半掛掉 → 整輪結果全丟」（唯一檔名的截圖產物早就是這個約定）。
+    # 檔名只影響 wrapper 自己，iframe 的 src 相對路徑不受影響（同目錄）。
+    fp = os.path.join(FRAMES, "%s.%d-%s.html" % (tag, os.getpid(), RUN_ID))
     rel = os.path.relpath(site_abs, FRAMES).replace("\\", "/")
     if route:
         rel += "#/" + route

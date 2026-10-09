@@ -324,3 +324,19 @@ $PY tools/sync_shots.py [tag…]
   （2366.717），且 `lineTop − elemTop` 恰等於半行距 → 盒模型無誤。
   **注意它要導航頂層 `site/index.html#/<route>`**：wrapper 的 `.t` 在 iframe 裡，
   在 wrapper 上跑會一個都撈不到。
+
+- **`tools/_probe/shot_top.mjs <siteFileUrl> <outPng> [w] [h] [port]`**
+  設好 `Emulation.setDeviceMetricsOverride` → 導航 `#/color` → 截「視口頂部帶」。
+  用途：**默認態像素回歸**（改動前後頂欄是否被碰過）。預設 1920×220、4.5s 等待。
+  **坑**：高度只有 220 時，左欄 rail 的滾動落點不穩 → 會有兩種渲染狀態
+  （差異固定落在 rail，約 7.6k px）。**必須交叉配對判讀**（見 CONVENTIONS 84），
+  只比一對會把抖動誤記成退化。只看頂欄帶（y0~100）時六種配對都是 0。
+  Chrome 由外部啟動（沙箱裡 Node 的 `spawn` 會 EBUSY），腳本只連 CDP。
+
+- **`tools/_probe/shot_acct.mjs <siteFileUrl> <outDir> [port]`**
+  帳號界面的**交互截圖 + 狀態斷言**：面板開合與 `aria-expanded`、面板 rect、
+  切換帳號後頂欄名字/角色、**開著面板換路由是否自動收起**、
+  `#/account` 的路由/標題/`#content` 類名/`banner` 顯示/頁高、
+  以及**真的 `Page.reload` 之後 `localStorage['cneo.account']` 與頂欄是否還記得**。
+  同時存 `acct_closed_bar.png` / `acct_open_panel.png` / `acct_open_switched.png` / `acct_page.png`。
+  同樣由外部啟動 Chrome，收尾用 CDP `Browser.close`（不要 `kill`）。

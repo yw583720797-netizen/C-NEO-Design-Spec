@@ -1,11 +1,12 @@
 # C-NEO 設計規範 · 1:1 HTML 復刻 — 項目長期約定
 
-> 工具 → `TOOLCHAIN.md`；硬約定（80 條）→ `CONVENTIONS.md`；線上發布 → `MIAODA.md`。
+> 工具 → `TOOLCHAIN.md`；硬約定（87 條）→ `CONVENTIONS.md`；線上發布 → `MIAODA.md`。
 > **動這個專案前先讀那三個檔。**
 
 ## 項目本體
 - Figma key `QoYmyWTteqHcPVSeld0tXE`（token 在 `.figma/token.txt`，**不入庫**）。
-- 站點 = `site/index.html`（單頁 + hash 路由 `#/<route>`），34 畫板 / 34 路由。
+- 站點 = `site/index.html`（單頁 + hash 路由 `#/<route>`），34 畫板 / 34 路由
+  **＋ 1 個非畫板路由 `#/account`**（帳號界面，由 `app.js` 自己渲染，見第 20 條）。
 - 畫板 JSON `.figma/raw/frames/<tag>.json`；設計稿基準 `.figma/refs/pages/<tag>.png`
   （倍率看 `_meta.json` 的 `S`，各頁不同，比對必須按 S 截圖）。
 - 頁面數據 `site/assets/pages/<tag>.js`；`_index.json` / `_nav.js` 由工具生成，勿手改。
@@ -56,3 +57,10 @@
     （佔佈局，把導航內容整體推 1px），要用 inset box-shadow。
     量「線有沒有接上」用 `tools/nav_tree_probe.py`（占空比 + 段數，稿 1 段/99%）。
     基準（本輪後）：均值 **1.84**、`>32` **1.27%**、`>64` **0.71%**。
+20. **帳號界面（新增，非畫板）**：稿裡頂欄那塊「管理員/閆威」本來是靜態的，現在做成了
+    **下拉面板 + `#/account` 獨立頁**（前端模擬 4 個帳號，選中 id 存 `localStorage['cneo.account']`）。
+    **默認態必須零像素變化** → 觸發器不加 padding/margin；驗收靠 `tools/_probe/shot_top.mjs`
+    **交叉配對**（見 CONVENTIONS 84：rail 有時序抖動，單比一對會誤判退化）。
+    切換帳號會 `outerHTML` 換掉 `#hdrUser` → 事件一律走委託；面板掛 `.hdr-slot`
+    （`.hdr` 的 `overflow:hidden` 會裁掉它），並在 `render()` 開頭 `closeAcct()`。
+    交互回歸用 `tools/_probe/shot_acct.mjs`（含真的 `Page.reload` 驗持久化）。

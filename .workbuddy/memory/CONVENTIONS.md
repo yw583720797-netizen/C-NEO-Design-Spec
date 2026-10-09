@@ -535,3 +535,38 @@
     驗收口徑：連線區（design x 15105~15132）MAE 4.660 → 3.370（−27.7%），
     全站 34 頁 **30 頁改善 / 0 頁退化**，平均 1.8583 → 1.8403；差異全落在
     rail 內（內容區 x≥262 差異像素 **0**）。
+
+84. **跨版本比對必須「交叉配對」，否則會把抖動記成退化。**
+    站點有一個**與代碼無關的時序抖動**：左欄 rail 的內容會上下差幾像素
+    （截圖視口矮的時候尤其明顯，`shot_top.mjs` 用 220 高時必然出現），
+    表現為 rail 區域約 1.5k~7.6k 個像素不一致。
+    驗「某次改動是否影響默認態」的正確做法是**四張圖交叉比**：
+    舊×2 次、新×2 次，若 `舊A vs 新B = 0` 且 `舊B vs 新A = 0`，
+    則差異來自時序、與改動無關。（本輪就是靠這個把 7570px 的假退化洗清。）
+    同理，QA 逐頁比對時個別頁面出現 1 灰階級別的差（如 `1080-282` 差 0.003
+    ＝1391 個像素、全在 rail）**不是退化**，先定位差異 bbox 再下結論。
+
+85. **`_qa/_frame/` 的 wrapper 檔名必須唯一。**
+    殘留的 Chrome 進程會鎖住上一輪的 `<tag>.html`，此時 `open(fp,"w")` 直接
+    `PermissionError`，而 `qa_all` 是「跑到一半掛掉 → 整輪結果全丟」。
+    現已改為 `<tag>.<pid>-<HHMMSS>.html`（見 `cshot.RUN_ID`）。
+    **本機沒有 `wmic`，且 PowerShell 工具在此沙箱拿不到任何輸出**（連 `Write-Output`
+    都空白）→ 無法按命令行精確挑出孤兒 Chrome；**不要去 `kill` 全部 chrome.exe**
+    （會誤殺用戶自己的瀏覽器），用唯一檔名繞開即可。
+
+86. **`#/account` 是非畫板路由**（不在 `_index.json`、不在 `_nav.js`），
+    由 `app.js` 的 `render()` 自己一個分支渲染。加這類「自己的界面」時：
+    ① `--page-h` 必須**顯式設**，否則沿用上一頁（從顏色系統過來就是 6860px）；
+    ② `#content` 用 `content content--account`，內容沿站內 1200 欄
+    （`.content` 的 `width: var(--col-w)`，`--col-w:1200px`；`--page-w` 恆 1920 不用管）；
+    ③ `spy.secs=[]`（沒有頁內小節可滾動）；
+    ④ 標題用站內語言：`--t-display` + `-webkit-text-stroke:.8px #333` + `paint-order:stroke fill`。
+
+87. **頂欄用戶區的默認態必須零像素變化**。稿中那塊是靜態的，補交互時：
+    觸發器**不加 padding/margin**（只加 `cursor` 與 hover/focus 態）——
+    任何佔佈局的改動都會推移內容。驗收靠「HEAD 影子站點 + `shot_top.mjs` 交叉配對」。
+    頭像策略：默認帳號沿用 `assets/img/avatar.png`，其餘演示帳號**不新增素材**，
+    用姓名首字 + `--c-halo-*` 漸變圓。
+    切換帳號時 `#hdrUser` 會被 `outerHTML` 換掉 → 事件**一律走委託**。
+    面板要掛 `.hdr-slot`（`.hdr` 自己 `overflow:hidden` 會把面板裁掉），
+    並在 `render()` 開頭統一 `closeAcct()`（面板是常駐節點，不隨 `#content` 重繪消失）。

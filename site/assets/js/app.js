@@ -56,7 +56,8 @@
     caret: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3.6 6.1 8 10.5l4.4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     up: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M8 13.4V2.6M3.4 7.2 8 2.6l4.6 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     arrowLeft: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.6 5.4 8 12l6.6 6.6M8.4 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    arrowRight: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.4 5.4 16 12l-6.6 6.6M15.6 12h-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    arrowRight: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.4 5.4 16 12l-6.6 6.6M15.6 12h-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    tick: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
   /* ============================ 頂欄 ============================ */
@@ -77,12 +78,181 @@
         return '<button class="hdr__tab' + (i === 0 ? ' is-active' : '') + '" role="tab" data-tab="' + t + '"><span>' + t + '</span></button>';
       }).join('') +
       '</nav>' +
-      '<div class="hdr__user">' +
-      '  <span class="pic"><img src="assets/img/avatar.png" alt=""></span>' +
-      '  <span class="who"><small>管理員</small><span>閆威</span></span>' +
-      '  <span class="caret">' + ICON.caret + '</span>' +
+      userChipHtml();
+  }
+
+  /* ============================ 帳號 ============================ */
+  /* 稿中頂欄右側那塊「名字」是靜態的（沒有展開態），這裡補上可用的帳號切換。
+     純前端演示：帳號表寫在下面，切換結果記在 localStorage。
+     頭像策略 —— 閆威直接沿用稿中那張 avatar.png（保證默認態與稿逐像素一致），
+     其餘演示帳號不新增圖片素材，用姓名首字 + 站內色階的漸變圓頭像。 */
+  var ACCT_KEY = 'cneo.account';
+  var ACCOUNTS = [
+    { id: 'yanwei', name: '閆威', role: '管理員', img: 'assets/img/avatar.png',
+      mail: 'wei.yan01@cohl.com', dept: '數字化中心 · 設計組' },
+    { id: 'linxy', name: '林小雨', role: '設計師', initial: '林', c1: '#22C3F1', c2: '#516CF7',
+      mail: 'lin.xy@cohl.com', dept: '數字化中心 · 設計組' },
+    { id: 'zhaoqm', name: '趙啟明', role: '前端開發', initial: '趙', c1: '#4AC06F', c2: '#22B4B3',
+      mail: 'zhao.qm@cohl.com', dept: '數字化中心 · 前端組' },
+    { id: 'sunm', name: '孫夢', role: '產品經理', initial: '孫', c1: '#9251F7', c2: '#516CF7',
+      mail: 'sun.m@cohl.com', dept: '數字化中心 · 產品組' }
+  ];
+
+  function acctById(id) {
+    for (var i = 0; i < ACCOUNTS.length; i++) { if (ACCOUNTS[i].id === id) return ACCOUNTS[i]; }
+    return ACCOUNTS[0];
+  }
+  function currentAccount() {
+    var id = ACCOUNTS[0].id;
+    /* file:// 或隱私模式下 localStorage 可能不可用，一律回退到默認帳號 */
+    try { id = localStorage.getItem(ACCT_KEY) || id; } catch (e) { /* 忽略 */ }
+    return acctById(id);
+  }
+  function rememberAccount(id) {
+    try { localStorage.setItem(ACCT_KEY, id); } catch (e) { /* 忽略 */ }
+  }
+  /* 圓頭像：有圖用圖，無圖用姓名首字 */
+  function avaHtml(a, size) {
+    var bg = a.img ? '' : ';background:linear-gradient(135deg,' + a.c1 + ',' + a.c2 + ')';
+    var inner = a.img ? '<img src="' + a.img + '" alt="">' : esc(a.initial);
+    return '<span class="ava" style="--ava:' + size + 'px;font-size:' + Math.round(size * 0.42) +
+      'px' + bg + '">' + inner + '</span>';
+  }
+  /* 頂欄用戶區。默認帳號（閆威）渲染出的結構與稿完全一致 —— 只多了 ARIA 屬性，
+     不影響像素；新增的 class 只會在切換到其他帳號時才出現。 */
+  function userChipHtml() {
+    var a = currentAccount();
+    var pic = a.img
+      ? '<span class="pic"><img src="' + a.img + '" alt=""></span>'
+      : '<span class="pic pic--letter" style="background:linear-gradient(135deg,' + a.c1 + ',' + a.c2 +
+        ')"><b>' + esc(a.initial) + '</b></span>';
+    return '<div class="hdr__user" id="hdrUser" role="button" tabindex="0" aria-haspopup="dialog"' +
+      ' aria-expanded="false" aria-label="帳號：' + esc(a.name) + '">' +
+      pic +
+      '<span class="who"><small>' + esc(a.role) + '</small><span>' + esc(a.name) + '</span></span>' +
+      '<span class="caret">' + ICON.caret + '</span>' +
       '</div>';
   }
+  /* 帳號行（面板與獨立頁共用） */
+  function acctRowHtml(a, cur, size) {
+    var isCur = a.id === cur.id;
+    return '<span class="acct__id"><b>' + esc(a.name) + '</b><small>' + esc(a.role) + '</small>' +
+      '<em>' + esc(a.mail) + '</em></span>' +
+      (isCur ? '<span class="acct__tick">' + ICON.tick + '</span>' : '');
+  }
+  function acctPanelHtml() {
+    var cur = currentAccount();
+    return '<div class="acct__cur">' + avaHtml(cur, 40) +
+        '<span class="acct__id"><b>' + esc(cur.name) + '</b>' +
+        '<small>' + esc(cur.role) + ' · ' + esc(cur.dept) + '</small>' +
+        '<em>' + esc(cur.mail) + '</em></span>' +
+      '</div>' +
+      '<div class="acct__sep"></div>' +
+      '<p class="acct__label">切換帳號</p>' +
+      ACCOUNTS.map(function (a) {
+        var isCur = a.id === cur.id;
+        return '<button class="acct__row' + (isCur ? ' is-cur' : '') + '" type="button"' +
+          ' role="menuitemradio" aria-checked="' + (isCur ? 'true' : 'false') + '"' +
+          ' data-acct="' + a.id + '">' + avaHtml(a, 32) + acctRowHtml(a, cur, 32) + '</button>';
+      }).join('') +
+      '<button class="acct__add" type="button" data-acct-add>+ 添加帳號</button>' +
+      '<div class="acct__sep"></div>' +
+      '<div class="acct__foot">' +
+      '<button type="button" data-acct-manage>帳號管理</button>' +
+      '<button type="button" data-acct-set>個人設置</button>' +
+      '<button type="button" data-acct-out>退出登錄</button>' +
+      '</div>';
+  }
+  function buildAccountPage() {
+    var cur = currentAccount();
+    return '<section class="acctpg">' +
+      '<header class="acctpg__hd"><h1>帳號</h1>' +
+      '<p>管理當前登錄的帳號，或切換到其他帳號。本頁為設計規範演示，帳號資料由前端模擬，' +
+      '切換結果只保存在本機瀏覽器。</p></header>' +
+
+      '<section class="acctpg__sec"><h2>當前帳號</h2>' +
+      '<div class="acctpg__card"><div class="acctpg__cur">' + avaHtml(cur, 64) +
+      '<span class="acctpg__meta"><b>' + esc(cur.name) + '</b>' +
+      '<span>' + esc(cur.role) + ' · ' + esc(cur.dept) + '</span>' +
+      '<small>' + esc(cur.mail) + '</small></span>' +
+      '<span class="acctpg__badge">已登錄</span></div></div></section>' +
+
+      '<section class="acctpg__sec"><h2>切換帳號</h2>' +
+      '<div class="acctpg__grid">' +
+      ACCOUNTS.map(function (a) {
+        var isCur = a.id === cur.id;
+        return '<button class="acctpg__item' + (isCur ? ' is-cur' : '') + '" type="button"' +
+          ' aria-pressed="' + (isCur ? 'true' : 'false') + '" data-acct="' + a.id + '">' +
+          avaHtml(a, 40) + acctRowHtml(a, cur, 40) + '</button>';
+      }).join('') +
+      '<button class="acctpg__add" type="button" data-acct-add>+ 添加帳號</button>' +
+      '</div></section>' +
+
+      '<section class="acctpg__sec"><h2>帳號操作</h2>' +
+      '<div class="acctpg__card"><div class="acctpg__acts">' +
+      '<button type="button" data-acct-set><b>個人設置</b><small>暱稱、頭像與偏好</small></button>' +
+      '<button type="button" data-acct-sec><b>安全與登錄</b><small>密碼、二次驗證與登錄設備</small></button>' +
+      '<button type="button" data-acct-out><b>退出登錄</b><small>結束當前設備的登錄狀態</small></button>' +
+      '</div></div></section>' +
+      '</section>';
+  }
+  /* 切換帳號：只換頂欄那一塊 + 若正在帳號頁則重繪該頁 */
+  function switchAccount(id, silent) {
+    var a = acctById(id);
+    if (a.id === currentAccount().id) return;
+    rememberAccount(a.id);
+    var u = $('#hdrUser');
+    if (u) u.outerHTML = userChipHtml();
+    if (currentRoute() === 'account') {
+      var y = window.pageYOffset;
+      render();
+      window.scrollTo(0, y);
+    }
+    if (!silent) toastMsg('已切換為 <b>' + esc(a.name) + '</b>（' + esc(a.role) + '）');
+  }
+
+  /* --- 下拉面板（掛在 .hdr-slot 下：.hdr 自己 overflow:hidden，面板放裡面會被裁） --- */
+  var acctEl = null;
+  function buildAcctPanel() {
+    acctEl = document.createElement('div');
+    acctEl.className = 'acct';
+    acctEl.id = 'acctPop';
+    acctEl.setAttribute('role', 'dialog');
+    acctEl.setAttribute('aria-label', '帳號切換');
+    acctEl.innerHTML = acctPanelHtml();
+    var slot = $('.hdr-slot');
+    if (slot) slot.appendChild(acctEl);
+  }
+  function acctOpen() { return !!(acctEl && acctEl.classList.contains('is-open')); }
+  function openAcct() {
+    if (!acctEl) return;
+    acctEl.innerHTML = acctPanelHtml();
+    acctEl.classList.add('is-open');
+    var u = $('#hdrUser');
+    if (u) u.setAttribute('aria-expanded', 'true');
+  }
+  function closeAcct() {
+    if (!acctEl) return;
+    acctEl.classList.remove('is-open');
+    var u = $('#hdrUser');
+    if (u) u.setAttribute('aria-expanded', 'false');
+  }
+  /* 面板與帳號頁共用的次級動作（皆為演示，不接真實帳號體系） */
+  function acctAction(el) {
+    if (el.hasAttribute('data-acct-add')) { toastMsg('（演示）添加帳號 · 本站未接真實帳號體系'); return; }
+    if (el.hasAttribute('data-acct-manage')) { closeAcct(); location.hash = '#/account'; return; }
+    if (el.hasAttribute('data-acct-set')) { closeAcct(); toastMsg('（演示）個人設置'); return; }
+    if (el.hasAttribute('data-acct-sec')) { closeAcct(); toastMsg('（演示）安全與登錄'); return; }
+    if (el.hasAttribute('data-acct-out')) { closeAcct(); toastMsg('（演示）退出登錄 · 本站為設計規範演示'); return; }
+  }
+  function onAcctClick(e) {
+    var row = e.target.closest('[data-acct]');
+    if (row) { switchAccount(row.dataset.acct); closeAcct(); return true; }
+    var btn = e.target.closest('[data-acct-add],[data-acct-manage],[data-acct-set],[data-acct-sec],[data-acct-out]');
+    if (btn) { acctAction(btn); return true; }
+    return false;
+  }
+  function toggleAcct() { if (acctOpen()) closeAcct(); else openAcct(); }
 
   /* ============================ 導航 ============================ */
   /* 導航結構由 tools/build_nav.py 依 Figma 畫板生成（assets/pages/_nav.js）：
@@ -736,6 +906,10 @@
   }
 
   function render() {
+    /* 換路由一律收起帳號面板：面板是掛在 .hdr-slot 上的常駐節點，
+       不會隨 #content 重繪消失；若用戶是點左側導航（直接改 hash）離開，
+       面板會孤零零留在新頁面上。由 render() 統一收起，不依賴各入口各自處理。 */
+    closeAcct();
     var route = currentRoute();
     if (badHash) { renderRouteError(badHash); return; }
     var tabKey = tabKeyOfRoute(route);
@@ -779,6 +953,18 @@
       $('#content').innerHTML = '<div class="page-loading">正在載入「' +
         ((navItemOf(route) || {}).title || route) + '」…</div>';
       renderCompiled(route);
+    } else if (route === 'account') {
+      /* 帳號頁：不在畫板清單裡，是自己的界面（無 banner，改用自己的頁頭）。
+         --page-h 是 .stage 的 min-height，不定義的話會沿用上一頁的值（例如從顏色
+         系統過來就是 6860px），底部會留一大片空。這裡給自己的高度，
+         內容若更高仍會自然撐開（min-height，不是 height）。 */
+      document.documentElement.style.setProperty('--page-h', '1180px');
+      $('#banner').style.display = 'none';
+      $('#content').className = 'content content--account';
+      $('#content').innerHTML = buildAccountPage();
+      spy.secs = [];
+      spy.active = -1;
+      spy.tag = route;
     } else {
       $('#banner').style.display = 'none';
       $('#content').className = 'content';
@@ -786,7 +972,9 @@
     }
 
     var item = navItemOf(route);
-    document.title = (item && item.title ? item.title : (route === 'color' ? D.copy.title : 'C-NEO Design')) +
+    document.title = (item && item.title ? item.title
+      : (route === 'account' ? '帳號'
+      : (route === 'color' ? D.copy.title : 'C-NEO Design'))) +
       ' · C-NEO Design';
     paintNav($('#navSearch').value || '');
     /* 沒有子項的頁面不會有人來認領待定位的小節，清掉免得留給下一頁 */
@@ -837,11 +1025,12 @@
     try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
     document.body.removeChild(ta);
   }
-  function showToast(text) {
-    toastEl.innerHTML = '已複製 <code>' + text + '</code>';
+  function showToast(text) { toastMsg('已複製 <code>' + text + '</code>', 1600); }
+  function toastMsg(html, ms) {
+    toastEl.innerHTML = html;
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 1600);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, ms || 1800);
   }
 
   /* ============================ 互動綁定 ============================ */
@@ -870,6 +1059,31 @@
         item.setAttribute('aria-expanded', 'true');
       }
       location.hash = '#/' + item.dataset.page;
+    });
+
+    /* 帳號：頂欄用戶區是觸發器，面板 / 帳號頁的動作共用同一套委託
+       （用委託而非直接綁定：切換帳號時 .hdr__user 會被 outerHTML 換掉） */
+    $('#hdr').addEventListener('click', function (e) {
+      if (e.target.closest('.hdr__user')) { toggleAcct(); return; }
+      onAcctClick(e);
+    });
+    $('#hdr').addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.hdr__user')) {
+        e.preventDefault();
+        toggleAcct();
+      }
+    });
+    if (acctEl) acctEl.addEventListener('click', function (e) { onAcctClick(e); });
+    document.addEventListener('click', function (e) {
+      if (!acctOpen()) return;
+      if (e.target.closest('.acct') || e.target.closest('.hdr__user')) return;
+      closeAcct();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !acctOpen()) return;
+      closeAcct();
+      var u = $('#hdrUser');
+      if (u) u.focus();
     });
 
     /* 導航搜尋（頂欄輸入框驅動） */
@@ -915,6 +1129,7 @@
       if (e.target.closest('[data-hex]')) tipEl.classList.remove('is-show');
     });
     content.addEventListener('click', function (e) {
+      if (onAcctClick(e)) return;   /* 帳號頁裡的切換 / 添加 / 操作項 */
       var el = e.target.closest('[data-hex]');
       if (!el) return;
       copy(el.dataset.hex.toUpperCase());
@@ -988,6 +1203,7 @@
 
     renderHeader();
     renderNav();
+    buildAcctPanel();
     origSub = $('.banner__sub').textContent;
     render();
     bind();
