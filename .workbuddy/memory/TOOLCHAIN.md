@@ -372,3 +372,10 @@ git gc --quiet                              # 收緊 .git
 其餘證據圖一律不留；要留檔就先把清單 `ls` 出來貼進當日日誌再刪。
 **`.figma/` 目標態**：`raw/` + `refs/pages/` + `shots/p_<tag>.png` + 手寫 json（見 88④）。
 **`site/` 只放交付物**：調試用 html 探針頁一律放 `tools/`（見 88⑤）。
+
+- **`tools/artifact_guard.py`** —— **清理前必跑**。讀 `~/.workbuddy/artifact-index/<conv>.json`，
+  篩出 `_meta.sourceTool == "PresentFiles"` 的交付白名單，列出仍在/已丟失，並**標出
+  「白名單 ∩ 被 gitignore」的高危交集**（這些檔刪了 git 救不回，只能指望 blob 庫）。
+  `--recover` 走「索引裡的 `size` → `~/.workbuddy/blobs/` 裡唯一同字節數 → magic 校驗」還原。
+  `--conversation <id>` 指定索引。原理見 CONVENTIONS 89。
+  2026-10-09：40 項誤刪還原回 28 項，`account_ui.png` 肉眼比對內容一致。

@@ -586,10 +586,13 @@
     **絕對不碰**：`.figma/{raw,refs/pages}`（編譯源 + 1:1 基準）、`site/assets/`（站點運行時素材）、
     `_backup/fonts-src/`（字體源，沒有它無法重新子集化）。
     ③ **`_qa/` 的最終目標態只有三樣**：`qa_report.json`、`qa_report.txt`（跨版本比對的唯一基準）
-    和 `blocks/`（`block_diag.py` 的輸出契約）。**歷次調試的證據圖一律不留** ——
+    和 `blocks/`（`block_diag.py` 的輸出契約）。**工具產出的中間證據圖一律不留** ——
     「before」狀態 git 裡都有（取出舊 commit 重渲染即得），證據圖只是懶人包，
     留著就會無聲膨脹到 GB 級（2026-10-09 實測 `_qa` 從 2.2 GB 降到 22 MB）。
     同工具需要「前一次結果」時，重跑一次即可。
+    **⚠️ 唯一的例外，而且踩過坑（見 89）：凡是 `present_files` 交付給用戶看過的檔，
+    一律不准刪** —— 它們是產物面板的內容，而 `_qa/` 被 gitignore，刪了 git 也救不回來。
+    刪 `_qa` 前先跑一遍 `tools/artifact_guard.py` 列出 PresentFiles 白名單。
     ④ **`.figma/` 的目標態**：只留 `raw/`（`frames/` 是編譯源）、`refs/pages/`（1:1 基準 +
     `_meta.json` 的 `S` 倍率）、`shots/p_<tag>.png`（34 張診斷基準）、少量手寫 json
     （`pager_routes` / `spy_anchors` / `style_fixes` / `file_meta`）與已被 git 追蹤的
@@ -604,3 +607,22 @@
     `sync_shots.py` 同步成固定的 `p_<tag>.png`，那 37 張**必須留**）、`*.png.old` 陳舊基準、
     `.figma/refs/pages_scale_old`（舊倍率基準，已被 `refs/pages` 取代）、
     `_qa/site_*` 影子站點（`make_shadow_site.py` 可重造）。
+
+89. **產物面板（「查看所有產物 (N)」）的底層，以及誤刪的唯一救法**：
+    ① 面板口徑 = 索引裏 `_meta.sourceTool == "PresentFiles"` 的條目。索引在
+    `~/.workbuddy/artifact-index/<conversationId>.json`（本會話 = `5d436f33-…`；
+    原始 1040 條含大量重複，PresentFiles 去重後 **52 個 name**，面板顯示 51）。
+    **它記的是 `uri`（絕對路徑）—— 檔案沒了卡片就是死的，索引不會自愈。**
+    ② `~/.workbuddy/blobs/<前2位>/<64 hex>`（823 檔 / 262 MB）是**交付產物的二進位副本庫**。
+    只收二進位，**不收 `.py` / `.txt` / `.md`**（文字類刪了就是刪了）。
+    命名**不是** sha256 / md5 的 content、path、uri（都試過，全不命中）→ 無法直接反查。
+    ③ **還原方法（2026-10-09 實測有效）**：取索引裏記的 `size`，在 blobs 裏找
+    **唯一同字節數**的檔 → 校驗 magic（PNG `\x89PNG\r\n\x1a\n`、WEBP `RIFF`）→ 回寫原路徑。
+    40 項誤刪還原回 **28 項**，並用 `account_ui.png` 肉眼比對，內容與當初交付**完全一致**。
+    同尺寸不唯一、或 magic/尺寸離譜的就別賭。
+    ④ **教訓：把交付產物放在 `_qa/` 這種 gitignore 目錄裏是危險設計** ——
+    刪了 git 沒有，只剩 blob 庫可能還有一份。刪這類目錄前先跑 `tools/artifact_guard.py`
+    印出白名單（它直接讀 artifact-index，並標出「白名單 ∩ 被 gitignore」這個高危交集），
+    白名單裏的**一個都不許刪**。
+    ⑤ 長遠解法（待拍板）：把交付產物從 `_qa/` 挪到**會被 git 追蹤**的 `deliverables/`，
+    這樣即使誤刪也能從版本歷史撈回來。
