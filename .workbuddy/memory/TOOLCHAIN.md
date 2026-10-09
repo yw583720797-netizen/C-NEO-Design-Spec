@@ -373,6 +373,20 @@ git gc --quiet                              # 收緊 .git
 **`.figma/` 目標態**：`raw/` + `refs/pages/` + `shots/p_<tag>.png` + 手寫 json（見 88④）。
 **`site/` 只放交付物**：調試用 html 探針頁一律放 `tools/`（見 88⑤）。
 
+### 交付產物住哪兒
+
+```
+deliverables/            # git 追蹤 —— 歷次調查裡 present_files 交付過的圖
+  README.md              # 按主題（導航/帳號/動效/定位/文字/…）列的索引表
+  _recovered_from_blobs.json
+  *.png                  # 28 張，命名 <主題>_<畫板或場景>_<用途>.png
+```
+
+新交付物**直接寫這裡**，不要再丟 `_qa/`（gitignore，刪了 git 救不回，見 CONVENTIONS 89）。
+工具讀寫固定路徑的產物例外，仍留 `_qa/`：`qa_report.json` / `qa_report.txt` / `blocks/`。
+搬移既有交付物後**必須同步改 `artifact-index/<conv>.json` 裡的 `uri`**，否則面板卡片全變死鏈
+（文字級替換 + 先備份；見 89⑤）。
+
 - **`tools/artifact_guard.py`** —— **清理前必跑**。讀 `~/.workbuddy/artifact-index/<conv>.json`，
   篩出 `_meta.sourceTool == "PresentFiles"` 的交付白名單，列出仍在/已丟失，並**標出
   「白名單 ∩ 被 gitignore」的高危交集**（這些檔刪了 git 救不回，只能指望 blob 庫）。

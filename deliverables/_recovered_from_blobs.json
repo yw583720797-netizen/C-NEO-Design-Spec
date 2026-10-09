@@ -1,0 +1,272 @@
+[
+ {
+  "name": "acct_page.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/_tmp/acct_page.png",
+  "size": 183553,
+  "wh": [
+   1920,
+   1200
+  ],
+  "sha256_12": "e9dc7b8ca003"
+ },
+ {
+  "name": "account_ui.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/account_ui.png",
+  "size": 444674,
+  "wh": [
+   1444,
+   1974
+  ],
+  "sha256_12": "2dd0a460cc75"
+ },
+ {
+  "name": "banner_motion_speed.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/banner_motion_speed.png",
+  "size": 465956,
+  "wh": [
+   2276,
+   368
+  ],
+  "sha256_12": "cca20bb644fa"
+ },
+ {
+  "name": "nav_tree_fix.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/nav_tree_fix.png",
+  "size": 159606,
+  "wh": [
+   3012,
+   1206
+  ],
+  "sha256_12": "87636eb9232e"
+ },
+ {
+  "name": "absfix_2-2_zoom.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/absfix_2-2_zoom.png",
+  "size": 55058,
+  "wh": [
+   860,
+   694
+  ],
+  "sha256_12": "e53e7df1c04b"
+ },
+ {
+  "name": "absfix_final_evidence.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/absfix_final_evidence.png",
+  "size": 220276,
+  "wh": [
+   1483,
+   1344
+  ],
+  "sha256_12": "cb808411726c"
+ },
+ {
+  "name": "hotspot_1080-282.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/hotspot_1080-282.png",
+  "size": 985830,
+  "wh": [
+   1556,
+   1102
+  ],
+  "sha256_12": "d69f6f606e1a"
+ },
+ {
+  "name": "corner_smoothing_sheet.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/corner_smoothing_sheet.png",
+  "size": 32306,
+  "wh": [
+   1086,
+   1644
+  ],
+  "sha256_12": "0f89d8f0a4ae"
+ },
+ {
+  "name": "detail_gaps_evidence.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/detail_gaps_evidence.png",
+  "size": 455471,
+  "wh": [
+   7564,
+   3532
+  ],
+  "sha256_12": "595d46e43e6c"
+ },
+ {
+  "name": "duptop_2-2_compare.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/duptop_2-2_compare.png",
+  "size": 58242,
+  "wh": [
+   396,
+   1206
+  ],
+  "sha256_12": "9da5fda2534c"
+ },
+ {
+  "name": "stylefix_2597_compare.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/stylefix_2597_compare.png",
+  "size": 492366,
+  "wh": [
+   1212,
+   766
+  ],
+  "sha256_12": "e049f2572b18"
+ },
+ {
+  "name": "frame_icon_sat_sim.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/frame_icon_sat_sim.png",
+  "size": 101433,
+  "wh": [
+   830,
+   278
+  ],
+  "sha256_12": "6c772ee24d80"
+ },
+ {
+  "name": "ba_1358-1091_list.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/ba_1358-1091_list.png",
+  "size": 381073,
+  "wh": [
+   1193,
+   1859
+  ],
+  "sha256_12": "66bea8922134"
+ },
+ {
+  "name": "ba_2-2_list.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/ba_2-2_list.png",
+  "size": 229152,
+  "wh": [
+   1400,
+   1844
+  ],
+  "sha256_12": "c7e3c078623d"
+ },
+ {
+  "name": "route_error_bad.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/route_error_bad.png",
+  "size": 80392,
+  "wh": [
+   1440,
+   900
+  ],
+  "sha256_12": "4b477d321d68"
+ },
+ {
+  "name": "font_subset_before_after.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/font_subset_before_after.png",
+  "size": 18147,
+  "wh": [
+   900,
+   300
+  ],
+  "sha256_12": "4cd1086e47bb"
+ },
+ {
+  "name": "nav_active_ab.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/nav_active_ab.png",
+  "size": 119613,
+  "wh": [
+   1392,
+   418
+  ],
+  "sha256_12": "8ef27468120f"
+ },
+ {
+  "name": "nav_glow_compare.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/nav_glow_compare.png",
+  "size": 426103,
+  "wh": [
+   1100,
+   1900
+  ],
+  "sha256_12": "59c33d8403da"
+ },
+ {
+  "name": "spy_evidence.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/spy_evidence.png",
+  "size": 236374,
+  "wh": [
+   2000,
+   1400
+  ],
+  "sha256_12": "1e7424532881"
+ },
+ {
+  "name": "pager_hover.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/pager_hover.png",
+  "size": 129976,
+  "wh": [
+   1940,
+   800
+  ],
+  "sha256_12": "ebf0a26d160f"
+ },
+ {
+  "name": "pager_evidence.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/pager_evidence.png",
+  "size": 34085,
+  "wh": [
+   1356,
+   498
+  ],
+  "sha256_12": "4b04de387f3e"
+ },
+ {
+  "name": "color_fix_evidence.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/color_fix_evidence.png",
+  "size": 227827,
+  "wh": [
+   1240,
+   1364
+  ],
+  "sha256_12": "e4b39235cc34"
+ },
+ {
+  "name": "hover_before_after.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/hover_before_after.png",
+  "size": 363872,
+  "wh": [
+   1260,
+   1176
+  ],
+  "sha256_12": "dfa96803f29c"
+ },
+ {
+  "name": "motion_cards_design.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/motion_cards_design.png",
+  "size": 34692,
+  "wh": [
+   1190,
+   400
+  ],
+  "sha256_12": "61a81f17a8f3"
+ },
+ {
+  "name": "motion_live_cards.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/_qa/motion_live_cards.png",
+  "size": 31552,
+  "wh": [
+   1260,
+   430
+  ],
+  "sha256_12": "3d2c43bbe041"
+ },
+ {
+  "name": "width_1440.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/.figma/shots/width_1440.png",
+  "size": 461128,
+  "wh": [
+   1440,
+   760
+  ],
+  "sha256_12": "c7c0c5e76040"
+ },
+ {
+  "name": "scrolled2.png",
+  "path": "C:/Users/Administrator/WorkBuddy/2026-09-20-14-38-06/.figma/shots/scrolled2.png",
+  "size": 290907,
+  "wh": [
+   1920,
+   1200
+  ],
+  "sha256_12": "add3825e231f"
+ }
+]

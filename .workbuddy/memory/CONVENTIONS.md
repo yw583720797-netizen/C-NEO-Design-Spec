@@ -591,8 +591,9 @@
     留著就會無聲膨脹到 GB 級（2026-10-09 實測 `_qa` 從 2.2 GB 降到 22 MB）。
     同工具需要「前一次結果」時，重跑一次即可。
     **⚠️ 唯一的例外，而且踩過坑（見 89）：凡是 `present_files` 交付給用戶看過的檔，
-    一律不准刪** —— 它們是產物面板的內容，而 `_qa/` 被 gitignore，刪了 git 也救不回來。
-    刪 `_qa` 前先跑一遍 `tools/artifact_guard.py` 列出 PresentFiles 白名單。
+    一律不准刪** —— 它們是產物面板的內容。2026-10-09 起交付產物已全部遷到
+    `deliverables/`（git 追蹤，見 89⑤），所以 **`_qa/` 底下不該再出現任何交付圖**；
+    若還看到，先搬走再談刪。刪 `_qa` 前必跑 `tools/artifact_guard.py` 列白名單。
     ④ **`.figma/` 的目標態**：只留 `raw/`（`frames/` 是編譯源）、`refs/pages/`（1:1 基準 +
     `_meta.json` 的 `S` 倍率）、`shots/p_<tag>.png`（34 張診斷基準）、少量手寫 json
     （`pager_routes` / `spy_anchors` / `style_fixes` / `file_meta`）與已被 git 追蹤的
@@ -624,5 +625,12 @@
     刪了 git 沒有，只剩 blob 庫可能還有一份。刪這類目錄前先跑 `tools/artifact_guard.py`
     印出白名單（它直接讀 artifact-index，並標出「白名單 ∩ 被 gitignore」這個高危交集），
     白名單裏的**一個都不許刪**。
-    ⑤ 長遠解法（待拍板）：把交付產物從 `_qa/` 挪到**會被 git 追蹤**的 `deliverables/`，
-    這樣即使誤刪也能從版本歷史撈回來。
+    ⑤ **已拍板並執行（2026-10-09）**：交付產物統一搬進**會被 git 追蹤**的 `deliverables/`
+    —— 28 張歷次調查的證據圖 + `README.md`（按主題列索引、記首次交付時間）+ 
+    `_recovered_from_blobs.json`（溯源清單），共 7.5 MB。往後誤刪能直接從版本歷史撈回，
+    不必再賭 blob 庫（它的「同尺寸唯一命中」還原法只救回 28/40）。
+    **搬遷必須同步改索引裏的 `uri`**：`artifact-index/<conv>.json` 記的是絕對路徑，
+    不改則面板上所有卡片一起變成死鏈。做法是**文字級字串替換**
+    （`"/_qa/xxx.png"` → `"/deliverables/xxx.png"`，帶結尾引號防誤傷），
+    **不要 `json.load` 再 `json.dump` 重寫**（會改排版）；改前先備份 `.bak-<日期>`。
+    此後 `_qa/` 只留工具讀寫固定路徑的三樣（88③），**新交付物一律直接寫 `deliverables/`**。
