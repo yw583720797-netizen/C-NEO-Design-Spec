@@ -603,8 +603,16 @@
       document.documentElement.style.setProperty('--page-h', p.h + 'px');
       var c = $('#content');
       c.className = 'content content--page';
+      /* 根 frame 的填充要畫在 .page 上（`.stage` 用的是 --c-bg，只有兩頁的 frame fill
+         不是它）。見 compile_pages.py 的 page_bg()：必須疊在 banner 之上的 .page
+         自己帶底色時，才不會把稿裡「白 0.80 + 背景模糊」的面板疊錯底襯。 */
+      var pbCss = '';
+      if (p.pageBg) {
+        pbCss = ';background:' + p.pageBg.css +
+          (p.pageBg.radius ? ';border-radius:' + p.pageBg.radius + 'px' : '');
+      }
       c.innerHTML = '<div class="page" style="position:relative;width:' + p.w + 'px;height:' + p.h +
-        'px;">' + p.body + '</div>';
+        'px' + pbCss + ';">' + p.body + '</div>';
       /* 稿裡的動圖（Figma gifRef）編譯時先放靜態首幀，這裡在「允許動效」時才切成 GIF。
          減少動態效果（prefers-reduced-motion / QA 的 --force-prefers-reduced-motion）
          下不切換，畫面停在稿中那張靜止幀，逐像素比對才可復現。 */

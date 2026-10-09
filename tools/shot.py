@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """用 Chrome headless 给任意路由截图。
 
+**本輪（重要）**：`shot()` 默認**委託給 `cshot.py`** —— 把站點裝進精確 W×H 的
+iframe 再截，畫布恆等於 `round(設計×S)`。原因見 `cshot.py` 檔頭：
+`--headless=new` 的 `--window-size` 是**外框**尺寸（實測 1920 給出 innerWidth=1906），
+而站點的 `applyFit()` 讀 `clientWidth` 算 `--fit`（`zoom` 整頁）→ 頁面在 0.985~1.0
+的**非 1 倍率**上渲染，逐像素讀數整體漂移；同一頁同一站點畫布出現過
+2966/3009/3010/3011 四種寬，`>32` 在 2.5% 與 10.3% 之間跳。
+
+要回到舊行為（做前後對照）設 `CNEO_SHOT_DIRECT=1`。
+
 用法: python shot.py <route> <W> <H> <out.png> [scale] [budget_ms]
       python shot.py color 1920 6860 .figma/shots/c.png
 """
@@ -60,6 +69,23 @@ def route_of(tag):
 
 
 def shot(tag, w, h, out, scale=1.0, budget=6000, extra="", timeout=180):
+    """截圖（默認：釘死佈局視口的 wrapper 路徑，可復現）。
+
+    `CNEO_SHOT_DIRECT=1` 回到舊的「直接 `--window-size` 截站點」路徑，
+    僅用於做「舊口徑 vs 新口徑」的前後對照；不要用來出正式讀數。
+    """
+    if os.environ.get("CNEO_SHOT_DIRECT"):
+        return shot_direct(tag, w, h, out, scale, budget, extra, timeout)
+    import cshot
+    return cshot.cshot(tag, w, h, out, scale, budget, extra, timeout)
+
+
+def shot_direct(tag, w, h, out, scale=1.0, budget=6000, extra="", timeout=180):
+    """【舊路徑 · 勿用於正式讀數】直接 `--window-size` 截 `site/index.html`。
+
+    畫布由 Chrome 的視窗外框決定，而 `applyFit()` 又會據 `clientWidth` 縮放整頁
+    —— 兩者皆不可控，讀數不可復現。保留只為了跟新口徑做對照。
+    """
     route = route_of(tag)
     o = out if os.path.isabs(out) else os.path.join(ROOT, out)
     d = os.path.dirname(o)

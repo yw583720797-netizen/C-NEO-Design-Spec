@@ -20,6 +20,8 @@ import time
 import numpy as np
 from PIL import Image
 
+import refscale          # 同目錄；倍率與 css 尺寸的唯一來源（見 refscale.py 檔頭）
+
 ROOT = r"C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06"
 REFS = os.path.join(ROOT, ".figma", "refs", "pages")
 SHOTS = os.path.join(ROOT, ".figma", "shots")
@@ -27,12 +29,12 @@ PY = sys.executable
 
 
 def ref_scale(tag, ref):
-    mp = os.path.join(REFS, "_meta.json")
-    if os.path.exists(mp):
-        m = json.load(open(mp, encoding="utf-8"))
-        if tag in m and m[tag].get("S"):
-            return float(m[tag]["S"])
-    return ref.size[0] / 1920.0
+    return refscale.ref_scale(tag, ref)
+
+
+def css_size(tag, ref, S):
+    """截圖用的 css 尺寸：優先用 _meta.json 的**設計尺寸**（見 refscale.css_size）。"""
+    return refscale.css_size(tag, ref, S)
 
 
 def main():
@@ -55,8 +57,7 @@ def main():
         raise SystemExit("缺参考图: " + rp + "（先跑 export_refs.py）")
     ref = Image.open(rp).convert("RGB")
     S = ref_scale(tag, ref)
-    W = int(round(ref.size[0] / S))
-    H = int(round(ref.size[1] / S))
+    W, H = css_size(tag, ref, S)
 
     if shot:
         sp = shot if os.path.isabs(shot) else os.path.join(ROOT, shot)
@@ -103,19 +104,39 @@ def main():
                 % (dw, dh, cur.size, ref.size, S))
     cw = min(cur.size[0], ref.size[0])
     ch = min(cur.size[1], ref.size[1])
+    raw = Image.open(rp)
+    # 參考圖的透明像素（Figma 匯出在右/下留的 1px 透明邊、圓角幀的四角）轉成 RGB 會變黑，
+    # 會被當成 255 級差異。透明 = 設計稿未指定 → 不計分。
+    has_a = raw.mode in ("RGBA", "LA") or (raw.mode == "P" and "transparency" in raw.info)
+    mask = None
+    if has_a:
+        al = np.asarray(raw.convert("RGBA").crop((0, 0, cw, ch)), np.uint8)[:, :, 3]
+        if (al < 250).any():
+            mask = al >= 250
     a = np.asarray(ref.crop((0, 0, cw, ch)), dtype=np.int16)
     b = np.asarray(cur.crop((0, 0, cw, ch)), dtype=np.int16)
     d = np.abs(a - b).max(axis=2)
 
+    def mrow(x, m=None):
+        v = x if m is None else x[m]
+        if v.size == 0:
+            return 0.0, 0.0, 0.0
+        return float(v.mean()), 100.0 * (v > 32).mean(), 100.0 * (v > 64).mean()
+
     print("== %s ==  倍率 S=%.5f  比对区 %dx%d" % (tag, S, cw, ch))
-    print("平均绝对差 %.2f    差异>32 占比 %.2f%%    差异>64 占比 %.2f%%"
-          % (d.mean(), 100.0 * (d > 32).mean(), 100.0 * (d > 64).mean()))
+    m0, p0, q0 = mrow(d, mask)
+    print("平均绝对差 %.2f    差异>32 占比 %.2f%%    差异>64 占比 %.2f%%" % (m0, p0, q0))
+    if mask is not None:
+        print("提示: 已忽略参考图透明像素 %d（%.3f%%）"
+              % (int(mask.size - mask.sum()), 100.0 * (mask.size - mask.sum()) / mask.size))
 
     band = int(round(40 * S))
     rows = []
     for y in range(0, ch, band):
         seg = d[y:y + band]
-        rows.append((seg.mean(), 100.0 * (seg > 32).mean(), y / S))
+        sm = None if mask is None else mask[y:y + band]
+        mm, pp, _ = mrow(seg, sm)
+        rows.append((mm, pp, y / S))
     rows.sort(reverse=True)
     print("\n差异最大的 %d 个横向条带（40 CSS px）：" % nb)
     for m, p, cy in rows[:nb]:
@@ -123,9 +144,10 @@ def main():
 
     seg = int(round(120 * S))
     print("\n横向分区（每 120 CSS px）：")
-    cols = d.mean(axis=0)
     for x in range(0, cw, seg):
-        print("  css x=%5.0f..%-5.0f %6.2f" % (x / S, min(x + seg, cw) / S, cols[x:x + seg].mean()))
+        mm, _, _ = mrow(d[:, x:x + seg],
+                        None if mask is None else mask[:, x:x + seg])
+        print("  css x=%5.0f..%-5.0f %6.2f" % (x / S, min(x + seg, cw) / S, mm))
 
     if heat:
         hm = np.zeros((ch, cw, 3), dtype=np.uint8)

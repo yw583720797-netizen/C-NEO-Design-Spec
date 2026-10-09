@@ -543,7 +543,49 @@ def radius_style(node):
     return ""
 
 
-def box(node, parent_org):
+def lin_of(node):
+    """節點 `relativeTransform` 的 (a,b,tx,c,d,ty)（行內序）；沒有則 None。
+
+    rt = [[a, b, tx], [c, d, ty]] 的語義是「**本地座標 → 父層座標**」：
+    x' = a·x + b·y + tx、y' = c·x + d·y + ty。所以 **平移 (tx, ty) 就是節點的局部原點
+    在父層的位置** —— 這比 `box()` 的「absoluteBoundingBox 相減」可靠：AABB 是
+    **旋轉後的外接矩形**，父層一旦帶變換，兩者就不再相等。
+    """
+    rt = node.get("relativeTransform")
+    if not rt or len(rt) < 2:
+        return None
+    return (rt[0][0], rt[0][1], rt[0][2], rt[1][0], rt[1][1], rt[1][2])
+
+
+def tf_lin(lm):
+    """線性部分是否非單位 —— 即這一層真的有旋轉／翻轉／縮放。
+
+    lm = (a, b, tx, c, d, ty)，線性部分是 a、b、c、d 四個（tx/ty 是平移，不算）。
+    """
+    if lm is None:
+        return False
+    eps = 1e-6
+    return not (abs(lm[0] - 1) < eps and abs(lm[1]) < eps
+                and abs(lm[3]) < eps and abs(lm[4] - 1) < eps)
+
+
+def box(node, parent_org, local=False):
+    """節點在**父層座標系**裡的盒子 (x, y, w, h)。
+
+    local=False：`absoluteBoundingBox − 父層 absoluteBoundingBox`（絕對座標差）。
+      只有整條祖先鏈都沒有變換時，它才等於局部座標。
+    local=True ：`relativeTransform` 的平移 ＋ 本地 `size`。
+
+    **為什麼要分兩路**：`.g` 容器是嵌套的，子節點的 `left/top` 是在父層的**局部**座標系
+    裡解釋的。父層一旦旋轉（`编组 7` 是 -90°）或翻轉，絕對差就不再是局部座標 ——
+    子節點會整體錯位（1083-354 的兩個 `编组 7`、各 15 條線，就是這樣被擺錯的）。
+    """
+    lm = lin_of(node)
+    if local and lm is not None:
+        sz = node.get("size") or {}
+        # 注意索引：lin_of 回的是扁平三元組 (a, b, tx, c, d, ty) —— tx=2、ty=**5**。
+        # 一度誤寫成 lm[3]（那是 c，線性部分的左下角），把 `top` 變成了 -1。
+        return lm[2], lm[5], sz.get("x", 0), sz.get("y", 0)
     bb = node.get("absoluteBoundingBox")
     if not bb:
         return None
@@ -554,13 +596,23 @@ def box(node, parent_org):
     return x, y, w, h
 
 
-def pos_css(node, bx):
+def pos_css(node, bx, local=False):
     x, y, w, h = bx
     css = "position:absolute;left:%spx;top:%spx;width:%spx;height:%spx;" % (
         n2(round(x, 3)), n2(round(y, 3)), n2(round(w, 3)), n2(round(h, 3)))
+    lm = lin_of(node)
+    if tf_lin(lm):
+        # 自身帶旋轉／翻轉：`origin 0 0` + 線性部分，盒子用**本地尺寸**（`box(local=True)`）。
+        # 台面的 `編組 7` 是 -90°，本地盒 420×480、AABB 卻是 480×420 ——
+        # 用 AABB 當盒子再繞中心轉，只有 90° 的整數倍才僥倖對得上。
+        css += "transform:matrix(%s,%s,%s,%s,0,0);transform-origin:0 0;" % (
+            n2(lm[0]), n2(lm[3]), n2(lm[1]), n2(lm[4]))
+        return css
     rot = node.get("rotation")
     if rot:
-        css += "transform:rotate(%sdeg);" % n2(rot)
+        # 兜底：沒有 relativeTransform 卻有 rotation。**REST 的 rotation 是弧度**
+        # —— 舊碼直接寫成 `rotate(<弧度>deg)`，-1.5708deg ≈ 0，等於整條旋轉被吞掉。
+        css += "transform:rotate(%sdeg);" % n2(round(math.degrees(float(rot)), 4))
     return css
 
 
@@ -988,14 +1040,17 @@ def card_route(node):
     return table.get(card_title(node))
 
 
-def emit(node, parent_org, depth, html):
+def emit(node, parent_org, depth, html, local=False):
     """包一層：總覽頁的卡片、頁腳翻頁條整個變成可點鏈接。
 
     用 <a class="card-link"> / <a class="pager-link">（CSS 走 display:contents，
     不產生盒子），所以被包住的絕對定位完全不受影響，截圖仍與稿 1:1。
+
+    local：見 `box()` —— 祖先鏈裡只要出現過變換，子孫的 `left/top` 就必須用
+    `relativeTransform`（局部座標）而不是絕對 AABB 差。
     """
     n0 = len(html)
-    _emit(node, parent_org, depth, html)
+    _emit(node, parent_org, depth, html, local)
     if len(html) == n0 + 1:
         pg = PAGER_NODES.get(str(node.get("id")))
         if pg:
@@ -1011,11 +1066,13 @@ def emit(node, parent_org, depth, html):
                         % (route, route, t, html[n0]))
 
 
-def _emit(node, parent_org, depth, html):
+def _emit(node, parent_org, depth, html, local=False):
     if should_skip(node):
         return
     t = node.get("type")
-    bx = box(node, parent_org)
+    # 自身帶變換 ⇒ 自己與子孫都改用局部座標定位。
+    klocal = local or tf_lin(lin_of(node))
+    bx = box(node, parent_org, klocal)
     if not bx:
         return
     x, y, w, h = bx
@@ -1034,7 +1091,7 @@ def _emit(node, parent_org, depth, html):
         return
 
     # 容器 / 矩形 / 椭圆
-    css = pos_css(node, bx)
+    css = pos_css(node, bx, klocal)
     op = node.get("opacity")
     if op is not None and float(op) < 0.999:
         css += "opacity:%s;" % n2(round(float(op), 4))
@@ -1092,15 +1149,15 @@ def _emit(node, parent_org, depth, html):
     if mask_idx:
         mi = mask_idx[0]
         mk = kids[mi]
-        mbx = box(mk, (parent_org[0] + x, parent_org[1] + y))
+        mbx = box(mk, (parent_org[0] + x, parent_org[1] + y), klocal)
         # mask 之前的兄弟正常繪製；mask 自身不繪製（它只負責裁切，畫出來會多一塊）
         for k in kids[:mi]:
-            emit(k, (parent_org[0] + x, parent_org[1] + y), depth + 1, inner)
+            emit(k, (parent_org[0] + x, parent_org[1] + y), depth + 1, inner, klocal)
         # mask 之后的兄弟统一放进带 mask-image 的容器
         if mi + 1 < len(kids):
             masked = []
             for k in kids[mi + 1:]:
-                emit(k, (parent_org[0] + x, parent_org[1] + y), depth + 1, masked)
+                emit(k, (parent_org[0] + x, parent_org[1] + y), depth + 1, masked, klocal)
             if mbx:
                 mfg = mk.get("fillGeometry") or []
                 paths = "".join('<path d="%s" fill="#fff" fill-rule="%s"/>'
@@ -1125,7 +1182,7 @@ def _emit(node, parent_org, depth, html):
 
     org = (parent_org[0] + x, parent_org[1] + y)
     for k in kids:
-        emit(k, org, depth + 1, inner)
+        emit(k, org, depth + 1, inner, klocal)
     if inner:
         html.append('<div class="g" style="%s">%s</div>' % (css, "".join(inner)))
     else:
@@ -1272,6 +1329,42 @@ def has_design_menu(doc):
     return False
 
 
+# tokens.css 的 --c-bg（頁面底色）。外殼的 .stage 就是用它打底，
+# 所以 frame fill 等於它時不需要 .page 再畫一遍。
+PAGE_BG_TOKEN = "#F9F9FB"
+
+
+def page_bg(doc):
+    """根 frame 自身的 SOLID 填充 —— 稿裡它是「頁面底色」，但編譯時一直沒被畫出來。
+
+    `.stage` 的背景用的是 tokens.css 的 `--c-bg`，**剛好等於 32/34 頁的 frame fill**，
+    所以那些頁看不出問題。剩下的兩頁不一樣，且都是 bare 頁：
+      · 1377-1762  告警管理-告警規則配置   #E7EBEB  r=26
+      · 2433-9043  背景圖                 #F8FEFD
+    這些頁裡大量面板是「白 0.80 + 背景模糊」，必須**疊在 frame fill 上**才對；
+    底襯錯了整體就偏亮 —— 1377-1762 因此全頁均勻 +8 級（設計 (246,248,248) 對
+    實拍 (254,254,254)），頁面 MAE 8.71 差不多全是這一項貢獻的。
+
+    只在「不等於 token」時輸出：.page 在外殼版式裡是**壓在 .banner 之上**的
+    （.layout 在 DOM 次序上晚於 .banner、且都沒有 z-index），
+    無條件上底色會把 banner 整塊蓋掉。
+    """
+    for f in (doc.get("fills") or []):
+        if f.get("type") != "SOLID":
+            continue
+        c = f.get("color") or {}
+        r = round(c.get("r", 0) * 255)
+        g = round(c.get("g", 0) * 255)
+        b = round(c.get("b", 0) * 255)
+        hexs = "#%02X%02X%02X" % (r, g, b)
+        op = f.get("opacity", 1)
+        if hexs.upper() == PAGE_BG_TOKEN.upper() and op >= 0.999:
+            return None
+        css = hexs if op >= 0.999 else "rgba(%d,%d,%d,%s)" % (r, g, b, n2(op))
+        return {"css": css, "radius": doc.get("cornerRadius")}
+    return None
+
+
 def compile_one(tag, order):
     doc = load(tag)
     CUR_TAG[0] = tag
@@ -1315,6 +1408,8 @@ def compile_one(tag, order):
         "navActive": nav_active,
         "order": order,
         "bare": bare,
+        # 根 frame 的填充（只在不等於 --c-bg 時才非空；見 page_bg 的註釋）
+        "pageBg": page_bg(doc),
         "body": body,
     }
     js = ("window.CNEO_PAGES=window.CNEO_PAGES||{};window.CNEO_PAGES[%s]=%s;\n"

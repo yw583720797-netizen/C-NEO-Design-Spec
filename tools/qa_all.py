@@ -21,6 +21,7 @@ from PIL import Image
 ROOT = r"C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06"
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from shot import shot  # noqa: E402
+import refscale          # noqa: E402  倍率與視窗尺寸的唯一來源
 
 REFS = os.path.join(ROOT, ".figma", "refs", "pages")
 SHOTS = os.path.join(ROOT, ".figma", "shots")
@@ -62,7 +63,13 @@ def mon(msg):
 
 
 def compare(tag, ref_path, cur_path):
-    ref = Image.open(ref_path).convert("RGB")
+    refi = Image.open(ref_path)
+    # 參考圖有透明像素（Figma 匯出會在右/下留 1px 透明邊；圓角幀的四個角也是）。
+    # 轉成 RGB 後那些像素變黑，會被當成「255 級的差異」白送一筆誤差。
+    # 透明 = 設計稿未指定 → 不該計分。
+    has_a = refi.mode in ("RGBA", "LA") or \
+        (refi.mode == "P" and "transparency" in refi.info)
+    ref = refi.convert("RGB")
     cur = Image.open(cur_path).convert("RGB")
     dw = abs(cur.size[0] - ref.size[0])
     dh = abs(cur.size[1] - ref.size[1])
@@ -77,17 +84,39 @@ def compare(tag, ref_path, cur_path):
     a = np.asarray(ref.crop((0, 0, w, h)), dtype=np.int16)
     b = np.asarray(cur.crop((0, 0, w, h)), dtype=np.int16)
     d = np.abs(a - b).max(axis=2)
+    mask = None
+    nskip = 0
+    if has_a:
+        al = np.asarray(refi.convert("RGBA").crop((0, 0, w, h)), np.uint8)[:, :, 3]
+        mask = al >= 250
+        nskip = int(mask.size - mask.sum())
+    if mask is not None and nskip:
+        print("   · 忽略参考图透明像素 %d（%.3f%%）" % (nskip, 100.0 * nskip / mask.size),
+              flush=True)
+
+    def sc(x, m=None):
+        v = x if m is None else x[m]
+        if v.size == 0:
+            return 0.0, 0.0, 0.0
+        return (float(v.mean()), float(100.0 * (v > 32).mean()),
+                float(100.0 * (v > 64).mean()))
+
+    m_all = None if (mask is None or not nskip) else mask
+    mean0, p32_0, p64_0 = sc(d, m_all)
     bands = []
     for y in range(0, h, 80):
         s = d[y:y + 80]
-        bands.append((float(s.mean()), float(100.0 * (s > 32).mean()), y // 2))
+        sm = None if m_all is None else m_all[y:y + 80]
+        bm, bp32, _ = sc(s, sm)
+        bands.append((bm, bp32, y // 2))
     bands.sort(reverse=True)
     return {
         "tag": tag, "w": w, "h": h,
         "size_delta": [dw, dh],
-        "mean": float(d.mean()),
-        "p32": float(100.0 * (d > 32).mean()),
-        "p64": float(100.0 * (d > 64).mean()),
+        "masked": nskip,
+        "mean": mean0,
+        "p32": p32_0,
+        "p64": p64_0,
         "worst": [{"y": y, "mean": round(m, 2), "p32": round(p, 2)} for m, p, y in bands[:5]],
     }
 
@@ -133,8 +162,10 @@ def main():
             continue
         S = float(meta.get(tag, {}).get("S") or 2.0)
         ref = Image.open(rp)
-        W = int(round(ref.size[0] / S))
-        H = int(round(ref.size[1] / S))
+        # 視窗尺寸取**設計尺寸**（見 refscale.css_size 的註釋）：用 `round(參考圖寬/S)`
+        # 反推會得到 1921 這種比版面寬 1px 的值，而 `.stage` 是 `margin:0 auto` 居中 ——
+        # 視窗多 1px 就讓整頁落到半像素上、全頁一起變糊。
+        W, H = refscale.css_size(tag, ref, S)
         sp = os.path.join(SHOTS, "q_%s.%s.png" % (tag, run_id))
         # 截图前后各记一行：Chrome 峰值只出现在 shot() 内部，若死机就落在这一对之间
         m0 = _mem()
@@ -148,13 +179,25 @@ def main():
         if not os.path.exists(sp):
             print("[%2d/%2d] %-12s 截图失败" % (i + 1, len(tags), tag), flush=True)
             continue
+        # 畫布必須恰好等於 `round(設計×S)`。這是「截圖器有沒有把佈局視口釘住」的
+        # 唯一可靠守衛：一旦視口飄了，站點的 `applyFit()` 就會把整頁 zoom 一下，
+        # 讀數整體漂移（實測同一頁畫布 2966/3009/3010/3011 四種、>32 在 2.5%~10.3% 跳）。
+        # 以前沒有這道檢查，所以「某一輪突然變差」只能靠人記得比對。
+        cur_sz = Image.open(sp).size
+        exp_sz = (round(W * S), round(H * S))
+        if cur_sz != exp_sz:
+            print("   ! 畫布 %dx%d != 期望 %dx%d（截圖器沒釘住視口，讀數不可信）"
+                  % (cur_sz[0], cur_sz[1], exp_sz[0], exp_sz[1]), flush=True)
         r = compare(tag, rp, sp)
         r["S"] = S
         r["css"] = [W, H]
+        r["canvas"] = [cur_sz[0], cur_sz[1]]
+        r["canvas_ok"] = list(cur_sz) == list(exp_sz)
         r["secs"] = round(time.time() - t0, 1)
         results.append(r)
-        print("[%2d/%2d] %-12s S=%.3f %5dx%-6d 均值=%6.2f  >32=%5.2f%%  >64=%5.2f%%  最差带 y=%s"
-              % (i + 1, len(tags), tag, S, W, H, r["mean"], r["p32"], r["p64"],
+        print("[%2d/%2d] %-12s S=%.3f %5dx%-6d %s 均值=%6.2f  >32=%5.2f%%  >64=%5.2f%%  最差带 y=%s"
+              % (i + 1, len(tags), tag, S, W, H, "畫布OK" if r["canvas_ok"] else "畫布偏!",
+                 r["mean"], r["p32"], r["p64"],
                  r["worst"][0]["y"] if r["worst"] else "-"), flush=True)
         dump()
 
@@ -175,6 +218,11 @@ def main():
                   (sum(r["mean"] for r in results) / len(results),
                    sum(r["p32"] for r in results) / len(results),
                    sum(r["p64"] for r in results) / len(results))]
+    bad_canvas = [r["tag"] for r in results
+                  if r.get("canvas_ok") is False]
+    if bad_canvas:
+        lines += ["", "畫布不等於 round(設計×S) 的頁（%d）：%s"
+                  % (len(bad_canvas), " ".join(bad_canvas))]
     if missing:
         lines += ["", "尚未校验(%d): %s" % (len(missing), " ".join(missing))]
     txt = "\n".join(lines)

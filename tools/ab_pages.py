@@ -17,6 +17,8 @@ import sys
 import numpy as np
 from PIL import Image
 
+import refscale          # 同目錄；倍率與 css 尺寸的唯一來源（見 refscale.py 檔頭）
+
 ROOT = r"C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06"
 PY = sys.executable
 REFS = os.path.join(ROOT, ".figma", "refs", "pages")
@@ -34,7 +36,8 @@ def ref_info(tag):
             S = float(m[tag]["S"])
     if not S:
         S = ref.size[0] / 1920.0
-    return ref, S, int(round(ref.size[0] / S)), int(round(ref.size[1] / S))
+    W, H = refscale.css_size(tag, ref, S)
+    return ref, S, W, H
 
 
 def shoot(tag, w, h, S, out, shadow=False):

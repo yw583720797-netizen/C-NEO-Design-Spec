@@ -19,6 +19,8 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import refscale          # 同目錄；倍率與 css 尺寸的唯一來源（見 refscale.py 檔頭）
+
 ROOT = r"C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06"
 REFS = os.path.join(ROOT, ".figma", "refs", "pages")
 SHOTS = os.path.join(ROOT, ".figma", "shots")
@@ -92,8 +94,7 @@ def run(tag, args):
         raise SystemExit("缺参考图: " + ref_p)
     ref = Image.open(ref_p).convert("RGB")
     S = ref_scale(tag, ref)
-    W = int(round(ref.size[0] / S))
-    H = int(round(ref.size[1] / S))
+    W, H = refscale.css_size(tag, ref, S)
     sp = ensure_shot(tag, W, H, S, "--use-cached" in args)
 
     cur = Image.open(sp).convert("RGB")

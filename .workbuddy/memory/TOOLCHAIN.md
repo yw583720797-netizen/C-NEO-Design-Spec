@@ -235,3 +235,84 @@ $PY tools/sync_shots.py [tag…]
 - **改動是否有效**要看同批次影子站點對照，別比不同批次的 `qa_all` 絕對值。
 - 每頁 `qa_all` 後 `.figma/shots/p_<tag>.png` **不會自動更新** —— 跑診斷前先
   `tools/sync_shots.py`，否則讀到的可能是十幾天前的截圖。
+
+## 截圖口徑（2026-10-08 第三輪 · 本輪最要緊的一項）
+
+- **`tools/cshot.py`（新）＝ 唯一可信的截圖入口**。把站點裝進**精確 W×H 的 iframe**
+  再走 CLI `--screenshot`，畫布恆等於 `round(設計×S)`，**可復現**（連截三次 md5 一致）。
+  用法：
+  ```
+  python tools/cshot.py <tag> <out.png> [scale] [budget]         # 從 _meta.json 自動取 S/尺寸
+  python tools/cshot.py <tag> <W> <H> <out.png> [scale] [budget] # 明確指定
+  ```
+  `CNEO_SITE=<影子站點>` 照樣生效（影子站點走 iframe，注入的 app.css / pageBg 全透明）。
+- **`tools/shot.py` 已改為委託 `cshot`**（`shot()` → `cshot.cshot()`），
+  所以 8 個走 CLI 的工具（`diff_page` / `ab_pages` / `ab_pager` / `ab_pagebg` /
+  `ab_nav_scope` / `block_diag` / `text_rows` / `corner_ab`）**零改動即受益**。
+  舊的「直接 `--window-size` 截站點」保留為 `shot_direct()`，
+  要出前後對照就設 **`CNEO_SHOT_DIRECT=1`**（**勿用於正式讀數**）。
+- **`tools/_probe/cdp_size.mjs`（新）＝ 查「實際佈局尺寸」的探針**。
+  用 CDP 的 `Page.getLayoutMetrics` + `Runtime.evaluate` 一次印出
+  `innerWidth/outerWidth/devicePixelRatio/documentElement.scrollWidth/cssContentSize/
+  contentSize/--fit/--page-w`。**任何「截圖尺寸不對」的問題先跑它。**
+  `CDP_OVERRIDE=1` 會加 `Emulation.setDeviceMetricsOverride` 做對照。
+  **注意**：它對**頂層**頁面有效；wrapper 要在**真實窗口**下跑（別加 override）。
+- **`tools/shoot.mjs`（新，未接入主鏈）＝ Node 自管 Chrome 的批量截圖器**。
+  已打通「一個實例跑一批 + 釘死視口 + 等字體/圖片就緒」，但
+  **CDP `Page.captureScreenshot` 在本機 11000px 級頁面上不返回**，故未採用；
+  留著是為了那套「等 `document.fonts.ready` + 圖片全解碼」的等待邏輯與
+  「不收尾用 kill、改用 `Browser.close`」的範式。
+- **`qa_all.py` 新增畫布守衛**：每頁比對 `畫布 == round(設計×S)`，
+  寫進報告的 `canvas` / `canvas_ok`，偏離就大聲印出來並在彙總裡列名單。
+  **看報告先看這一項** —— 它一紅，後面所有數字都不能用。
+- 排查時序：`cdp_size.mjs` 量事實 → `cshot.py` 重截 → `qa_all.py` 出讀數。
+
+## 文字殘差診斷工具（2026-10-09 第四輪）
+
+本輪把殘差拆到「文字 vs 圖形」之後新增的一組**文字專用**工具。共同前提：
+**文字類假設一律先用它們在同頁做單變量對照，不要憑推理下結論** ——
+文字區 MAE 的頁間散佈很大（1358-1091 12.3 / 1384-869 11.5 / 1831-8683 14.1），
+跨頁比數字會把要測的那點差異蓋掉。
+
+- **`tools/ab_text.py <tag> --css '<CSS>' [--css '<CSS2>']…`（主力）**
+  影子站點複製真實 `site/`，只在 `index.html` 的 `</head>` 前插一段 `<style>`（其餘位元組不動），
+  再走 `shot.py` 截圖，同時報四組數：全頁 `均值/>32%/>64%`（與 `qa_all` 同口徑）、
+  **文字區 MAE**（只統計 Figma TEXT 節點外框）、**16/400 區 MAE 與墨量比中位數**。
+  先建基準，之後每條印相對基準的 Δ。用法要點：不傳 `--css`（或傳 `''`）就是基準；
+  **務必帶一條正對照**（例 `--css '.page .t{letter-spacing:0.6px}'`），它必須讓數字大幅變動，
+  否則表示注入沒生效（曾因 `.prev` 目錄殘留導致注入靜默失效）。
+  影子站點 `_qa/site_abtext`，上一次的會被 Windows 原生 `rd /s /q` 清成 `.prev`。
+
+- **`tools/text_geom.py <tag> <fs> <fw> [--n N] [--css]`**
+  逐節點印墨跡外接框的四邊差 `Δx0 Δx1 Δy0 Δy1 Δw Δh`（native 或 CSS px）。
+  判讀：`Δx0≈Δx1≠0 ∧ Δw≈0` = 整體平移；`Δx0<0 ∧ Δx1>0` = 向兩側均勻外擴（字重/邊緣）；
+  `Δw` 隨行長單調 = 字距/字寬。文末自動算 `相關(設計行寬, Δw)` 給出傾向。
+
+- **`tools/glyph_probe.py <tag> <fs> <fw> [n]`**
+  對同一文字區掃一串閾值，列「設計暗像素 − 站點暗像素」。
+  **高閾值也多** = 字幹更粗；**只有低閾值多、高閾值持平** = 邊緣更軟。
+  實測 16/400：暗於 160 的佔比 設計 8.375% / 站點 8.839% → **總量幾乎相同**，
+  差的是分布 —— 這是「不是字重問題」的決定性證據。
+
+- **`tools/text_baseline.py <tag…> [--min N]`**
+  跨頁按 `(fontSize, lineHeight)` 彙總首行墨跡帶的 `Δy0`（CSS px），並**逐行**列出第 i 行的
+  偏移 —— 用來區分「基線擺放錯（常數）」與「行高算錯（隨行號累積）」。
+  實測 16/24：中位 −0.59 CSS px、**不隨行號增長**（0:−0.69 1:−0.59 … 8:0.00）。
+  ※ 讀 `p_<tag>.png`，必須先 `sync_shots.py`。
+
+- **`tools/subpix_reg.py <tag…> [--fs 16 --fw 400] [--minh 10]`**
+  把節點的墨量垂直投影做互相關、再用拋物線擬合峰值 ±1，量**亞像素**位移。
+  **為什麼不能用 `transform` 探**：有效位移被量化成整數設備像素 `round(Δcss×S)`
+  （S=2.0 時 +0.25 與 +0.5 同效、+0.75 與 +1.0 同效；S=1.7039 時 +0.29 無效、
+  +0.59 全效、+0.88 與 +0.59 逐位元組相同）。
+
+- **`tools/ink_ab.py <tag> [--fs 16 --fw 400] --flag "--x"…`**
+  同頁、逐 Chrome 旗標比墨量比中位數。實測 `--font-render-hinting=none`、
+  `--disable-lcd-text`、`--disable-font-subpixel-positioning` **三者都逐位元組零效果**。
+
+- **`tools/_probe/probe_linebox.mjs <siteUrl> <W> <H> <scale> [port]`**
+  逐 `.t` 印出「元素盒」與「首行行盒（`Range.getClientRects`）」的 CSS px 與**小數**設備 px，
+  用來分辨「行盒放錯」還是「基線柵格化差」。實測 16/24 的行盒頂在設備 px 上是**小數**
+  （2366.717），且 `lineTop − elemTop` 恰等於半行距 → 盒模型無誤。
+  **注意它要導航頂層 `site/index.html#/<route>`**：wrapper 的 `.t` 在 iframe 裡，
+  在 wrapper 上跑會一個都撈不到。
