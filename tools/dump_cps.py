@@ -23,5 +23,5 @@ for y, c in sorted(targets):
     out.append("  cps: " + " ".join(f"{ord(ch):04X}" for ch in c))
     out.append("  特殊: " + str(weird))
 
-open(os.path.join(ROOT, ".figma", "_cps.log"), "w", encoding="utf-8").write("\n".join(out))
+open(os.path.join(ROOT, ".figma", "dumps", "_cps.log"), "w", encoding="utf-8").write("\n".join(out))
 print("ok")

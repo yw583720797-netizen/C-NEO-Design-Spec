@@ -8,6 +8,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 KEY = "QoYmyWTteqHcPVSeld0tXE"
 OUTDIR = r"C:\Users\Administrator\WorkBuddy\2026-09-20-14-38-06\.figma"
 os.makedirs(OUTDIR, exist_ok=True)
+os.makedirs(os.path.join(OUTDIR, "preview"), exist_ok=True)
 H = {"User-Agent": UA, "Accept": "*/*", "Referer": f"https://www.figma.com/file/{KEY}/C-NEO-Design"}
 
 meta = json.load(open(os.path.join(OUTDIR, "file_meta.json"), encoding="utf-8"))
@@ -25,7 +26,7 @@ try:
     req = urllib.request.Request(tu, headers=H)
     with urllib.request.urlopen(req, timeout=30) as r:
         d = r.read()
-    p = os.path.join(OUTDIR, "thumb_full.webp")
+    p = os.path.join(OUTDIR, "preview", "thumb_full.webp")
     open(p, "wb").write(d)
     print("FULL_THUMB bytes", len(d), r.headers.get("Content-Type"), p)
 except Exception as e:

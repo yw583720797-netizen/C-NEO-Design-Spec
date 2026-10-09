@@ -57,7 +57,7 @@
     `List` 150×36 @(+43, +4)，內層膠囊 **149×36 r11.4**。
     Active 文字 `#1B8C8B` + blur(40) 柔光（稿中 `Lights`）／hover `#646464`／Default `#8D8D8D`，
     三態字重都是 500。Default 沒有膠囊 —— 所以底色不能鋪滿 196×44。
-    幾何原文見 `.figma/_menu.log`（`INSTANCE 菜单` / `VECTOR Vector` / `FRAME List`）。
+    幾何原文見 `.figma/dumps/_menu.log`（`INSTANCE 菜单` / `VECTOR Vector` / `FRAME List`）。
 22. **滾動聯動的基準線 `ANCHOR_GAP = 140`**：點擊定位與滾動判定共用同一條線
     （小節標題落到 viewport y=140 即算進入該節），「點一下」與「滾到這裡」才必然一致。
     滾到底要強制選中最後一節。**`queueSpy` 不能用 requestAnimationFrame** ——
@@ -594,10 +594,19 @@
     一律不准刪** —— 它們是產物面板的內容。2026-10-09 起交付產物已全部遷到
     `deliverables/`（git 追蹤，見 89⑤），所以 **`_qa/` 底下不該再出現任何交付圖**；
     若還看到，先搬走再談刪。刪 `_qa` 前必跑 `tools/artifact_guard.py` 列白名單。
-    ④ **`.figma/` 的目標態**：只留 `raw/`（`frames/` 是編譯源）、`refs/pages/`（1:1 基準 +
-    `_meta.json` 的 `S` 倍率）、`shots/p_<tag>.png`（34 張診斷基準）、少量手寫 json
-    （`pager_routes` / `spy_anchors` / `style_fixes` / `file_meta`）與已被 git 追蹤的
-    `_*.log` / `flat.txt` / `inventory.md`。
+    ④ **`.figma/` 的目標態**（2026-10-09 重整後，根目錄 40 項 → 11 項）：
+    子目錄 —— `raw/`（`frames/` 是編譯源）、`refs/pages/`（1:1 基準 + `_meta.json` 的 `S` 倍率）、
+    `shots/p_<tag>.png`（34 張診斷基準）、
+    `dumps/`（設計稿導出的一次性產物：30 個 `_*.log` + `flat.txt` + `queries.txt`，
+    32 檔 / 583 KB。**這些工具只寫不讀** —— 唯一例外是 `queries.txt` 是 `batch_brief.py` 的
+    輸入，`spy_evidence.py` 只在註釋裏提 `_menu.log`）、
+    `preview/`（`canvas_overview.webp`、`thumb_full.webp`）。
+    根目錄只留 4 個**工具要讀的手寫 json**（`file_meta` / `pager_routes` / `spy_anchors` /
+    `style_fixes` —— 後三個是 `compile_pages.py` 這條編譯鏈的輸入，**挪動風險大於收益，
+    故意不搬**）、`inventory.md`（筆記）、`token.txt`（憑證，gitignore）。
+    搬 `dumps/` 時要同步改 6 處輸出路徑（`batch_brief.py`×2、`dump_{cps,escapes,texts}.py`、
+    `dump_spec.bat`、`probe4.py` 的 `thumb_full.webp`）。**驗收法**：grep 無殘留舊路徑 +
+    `py_compile` 過 + 實跑 `batch_brief.py`，**輸出字節數與原檔一致即通過**（19702 B）。
     **一律可刪**：`crops/`（裁圖，`crop_zoom.py` 重跑即得）、`diff/`（`heatmap*.png`、`side_by_side.png`）、
     `shots/` 裏所有非 `p_<數字的 tag>` 的一次性探針圖（`anim_*` / `render*` / `viewport_test` /
     `scrolled2` / `weightprobe` / `width_1440` / `fontprobe` / `route_icon` / `p_color|p_overview|p_space`）、

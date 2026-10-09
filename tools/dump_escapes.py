@@ -17,5 +17,5 @@ def walk(n):
 
 
 walk(doc)
-open(os.path.join(ROOT, ".figma", "_escapes.log"), "w", encoding="utf-8").write("\n".join(out))
+open(os.path.join(ROOT, ".figma", "dumps", "_escapes.log"), "w", encoding="utf-8").write("\n".join(out))
 print("ok")

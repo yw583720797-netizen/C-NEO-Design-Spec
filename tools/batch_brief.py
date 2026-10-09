@@ -109,8 +109,8 @@ def it(n):
 
 
 def main():
-    qf = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, ".figma", "queries.txt")
-    of = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, ".figma", "_brief.log")
+    qf = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, ".figma", "dumps", "queries.txt")
+    of = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, ".figma", "dumps", "_brief.log")
     doc = list(json.load(open(TREE, encoding="utf-8"))["nodes"].values())[0]["document"]
     alln = list(it(doc))
     out = []

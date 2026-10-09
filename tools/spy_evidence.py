@@ -179,7 +179,7 @@ def nav_item(tag):
 
 def spec_panel():
     """按 Figma「菜單」組件 級別=二级 的三個變體 1:1 重繪。
-    幾何不是估的 —— .figma/_menu.log 裡該組件節點寫得很清楚：
+    幾何不是估的 —— .figma/dumps/_menu.log 裡該組件節點寫得很清楚：
       INSTANCE 菜单      196×44
         VECTOR Vector    15.4×20.8 @x+26.9  stroke #E0E1E6     ← 樹線
         FRAME  List      150×36    @(+43, +4)                  ← 膠囊所在

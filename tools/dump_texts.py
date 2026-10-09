@@ -19,5 +19,5 @@ def walk(n):
 
 
 walk(doc)
-open(os.path.join(ROOT, ".figma", "_texts.log"), "w", encoding="utf-8").write("\n".join(out))
+open(os.path.join(ROOT, ".figma", "dumps", "_texts.log"), "w", encoding="utf-8").write("\n".join(out))
 print("count", len(out))

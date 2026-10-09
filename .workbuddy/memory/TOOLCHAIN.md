@@ -370,7 +370,11 @@ git gc --quiet                              # 收緊 .git
 別用 `p_*.png` 通配**，會把基準一起掃掉）。`_qa/blocks/`（`block_diag.py` 輸出契約）也要留。
 **`_qa/` 的目標態只有三樣**：`qa_report.json`、`qa_report.txt`、`blocks/`（見 CONVENTIONS 88③）。
 其餘證據圖一律不留；要留檔就先把清單 `ls` 出來貼進當日日誌再刪。
-**`.figma/` 目標態**：`raw/` + `refs/pages/` + `shots/p_<tag>.png` + 手寫 json（見 88④）。
+**`.figma/` 目標態**（2026-10-09 重整，根 40 項 → 11 項）：子目錄 `raw/` + `refs/pages/` +
+`shots/p_<tag>.png` + `dumps/`（一次性 `_*.log`/`flat.txt`/`queries.txt`）+ `preview/`（2 張 webp）；
+根只留 4 個工具讀的手寫 json + `inventory.md` + `token.txt`（見 88④）。
+搬 `dumps/` 要同步改 6 處輸出路徑（`batch_brief.py`×2、`dump_{cps,escapes,texts}.py`、
+`dump_spec.bat`、`probe4.py` 的 `thumb_full.webp`）。
 **`site/` 只放交付物**：調試用 html 探針頁一律放 `tools/`（見 88⑤）。
 
 ### 交付產物住哪兒
