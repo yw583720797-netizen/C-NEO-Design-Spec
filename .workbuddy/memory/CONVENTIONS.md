@@ -584,8 +584,12 @@
     刪目錄一律 `cmd //c "rd /s /q <路徑>"`（沙箱會殺 `os.remove`/`shutil.rmtree`，見 40）；
     刪檔用 `cmd //c "del /q <glob>"`。**bash 的 `rm` 也被守衛殺**。
     **絕對不碰**：`.figma/{raw,refs/pages}`（編譯源 + 1:1 基準）、`site/assets/`（站點運行時素材）、
-    `_backup/fonts-src/`（字體源，沒有它無法重新子集化）。`_qa` 的 `*.json/*.txt` 報告與
-    被記憶引用的證據圖要留（跨版本比對的基準）。
+    `_backup/fonts-src/`（字體源，沒有它無法重新子集化）。
+    ③ **`_qa/` 的最終目標態只有三樣**：`qa_report.json`、`qa_report.txt`（跨版本比對的唯一基準）
+    和 `blocks/`（`block_diag.py` 的輸出契約）。**歷次調試的證據圖一律不留** ——
+    「before」狀態 git 裡都有（取出舊 commit 重渲染即得），證據圖只是懶人包，
+    留著就會無聲膨脹到 GB 級（2026-10-09 實測 `_qa` 從 2.2 GB 降到 22 MB）。
+    同工具需要「前一次結果」時，重跑一次即可。
     可放心刪的大頭：`.figma/shots/q_*.png`（688 張歷史 QA 截圖，2.3 GB；最新一輪已由
     `sync_shots.py` 同步成固定的 `p_<tag>.png`，那 37 張**必須留**）、`*.png.old` 陳舊基準、
     `.figma/refs/pages_scale_old`（舊倍率基準，已被 `refs/pages` 取代）、

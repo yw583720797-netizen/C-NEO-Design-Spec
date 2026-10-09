@@ -363,4 +363,5 @@ cmd //c "rd /s /q tools\__pycache__"
 
 **不要碰**：`.figma/{raw,refs/pages}`、`site/assets/`、`_backup/fonts-src/`、
 `.figma/shots/p_*.png`（37 張，診斷工具的固定讀取基準）。
-`_qa/blocks/`（`block_diag.py` 的輸出契約）與 `_qa` 下的 `*.json/*.txt` 報告也要留。
+**`_qa/` 的目標態只有三樣**：`qa_report.json`、`qa_report.txt`、`blocks/`（見 CONVENTIONS 88③）。
+其餘證據圖一律不留；要留檔就先把清單 `ls` 出來貼進當日日誌再刪。
