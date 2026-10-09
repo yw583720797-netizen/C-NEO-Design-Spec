@@ -358,10 +358,17 @@ cmd //c "rd /s /q _qa\_archive_2026-10-08"  # 舊歸档要自己刪，工具會�
 # 3) 大頭但零風險
 cd .figma/shots && cmd //c "del /q q_*.png" && cmd //c "del /q *.old"
 cmd //c "rd /s /q .figma\refs\pages_scale_old"
+cmd //c "rd /s /q .figma\crops"
+cmd //c "rd /s /q .figma\diff"
+cmd //c "del /q .figma_thumbnail.png"
 cmd //c "rd /s /q tools\__pycache__"
+git gc --quiet                              # 收緊 .git
 ```
 
 **不要碰**：`.figma/{raw,refs/pages}`、`site/assets/`、`_backup/fonts-src/`、
-`.figma/shots/p_*.png`（37 張，診斷工具的固定讀取基準）。
+`.figma/shots/p_<tag>.png`（34 張，診斷工具的固定讀取基準；**刪 shots 時務必按名逐個刪，
+別用 `p_*.png` 通配**，會把基準一起掃掉）。`_qa/blocks/`（`block_diag.py` 輸出契約）也要留。
 **`_qa/` 的目標態只有三樣**：`qa_report.json`、`qa_report.txt`、`blocks/`（見 CONVENTIONS 88③）。
 其餘證據圖一律不留；要留檔就先把清單 `ls` 出來貼進當日日誌再刪。
+**`.figma/` 目標態**：`raw/` + `refs/pages/` + `shots/p_<tag>.png` + 手寫 json（見 88④）。
+**`site/` 只放交付物**：調試用 html 探針頁一律放 `tools/`（見 88⑤）。

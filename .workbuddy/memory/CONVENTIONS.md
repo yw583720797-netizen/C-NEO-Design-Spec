@@ -590,6 +590,16 @@
     「before」狀態 git 裡都有（取出舊 commit 重渲染即得），證據圖只是懶人包，
     留著就會無聲膨脹到 GB 級（2026-10-09 實測 `_qa` 從 2.2 GB 降到 22 MB）。
     同工具需要「前一次結果」時，重跑一次即可。
+    ④ **`.figma/` 的目標態**：只留 `raw/`（`frames/` 是編譯源）、`refs/pages/`（1:1 基準 +
+    `_meta.json` 的 `S` 倍率）、`shots/p_<tag>.png`（34 張診斷基準）、少量手寫 json
+    （`pager_routes` / `spy_anchors` / `style_fixes` / `file_meta`）與已被 git 追蹤的
+    `_*.log` / `flat.txt` / `inventory.md`。
+    **一律可刪**：`crops/`（裁圖，`crop_zoom.py` 重跑即得）、`diff/`（`heatmap*.png`、`side_by_side.png`）、
+    `shots/` 裏所有非 `p_<數字的 tag>` 的一次性探針圖（`anim_*` / `render*` / `viewport_test` /
+    `scrolled2` / `weightprobe` / `width_1440` / `fontprobe` / `route_icon` / `p_color|p_overview|p_space`）、
+    `.figma_thumbnail.png`。
+    ⑤ **調試用的 `.html` 探針頁一律放 `tools/`**，絕不放 `site/`。`site/` 是會被發布到妙搭的
+    交付物，任何調試殘留都會跟著上線（`site/_fontprobe.html` 就是這樣混進去的，已 `git rm`）。
     可放心刪的大頭：`.figma/shots/q_*.png`（688 張歷史 QA 截圖，2.3 GB；最新一輪已由
     `sync_shots.py` 同步成固定的 `p_<tag>.png`，那 37 張**必須留**）、`*.png.old` 陳舊基準、
     `.figma/refs/pages_scale_old`（舊倍率基準，已被 `refs/pages` 取代）、
