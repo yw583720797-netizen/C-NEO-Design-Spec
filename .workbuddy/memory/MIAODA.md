@@ -18,8 +18,8 @@
 | 上傳集 | `_miaoda/upload/`（PNG/JPG→WebP q82） |
 | 映射 | `site/assets/js/img-map.js`（自動生成，勿手改） |
 | 首次發布 | 2026-10-08，commit `0eac4f4`，536 個檔 / 26.9MB 存儲 |
-| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`） |
-| 最近發布 | 2026-10-09 `6dda324`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD |
+| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`） |
+| 最近發布 | 2026-10-09 15:01 `488e4cd`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD，線上驗收 494/494 命中、src 22/22、`@font-face` 8/8 |
 
 ## 為什麼素材不進倉庫
 
@@ -139,8 +139,9 @@ stdout 空）→ 腳本第一步就報「✗ 找不到任何提交，先在本�
   （掃描要**跳過 `img-map.js` 自己** —— 它的註解裡有 `assets/fig/xxx.png` 這種佔位寫法。）
 - **B DOM 集成**：造影子倉庫（`_miaoda/_shadow_<pid>/`），把環境閘門 `return` 抹掉，
   再用 `file://` 加載 dump DOM，數替換條數。現狀：
-  - 真倉庫 `file://`（閘門生效）→ src 20 條**遠端 0**、字體 `<style>` **0 個**；
-  - 影子倉庫 → src 20 條**遠端 20、本地殘留 0**，poster 1/1，`@font-face` **8/8**。
+  - 真倉庫 `file://`（閘門生效）→ src 22 條**遠端 0**、字體 `<style>` **0 個**；
+  - 影子倉庫 → src 22 條**遠端 22、本地殘留 0**，poster 1/1，`@font-face` **8/8**。
+  - （2026-10-09 帳號界面上線後 src 由 20 → 22：新增的頭像 `<img>` 多出 2 條。）
 
 **兩個環境坑**：
 - Chrome 一定要給**唯一的 `--user-data-dir`**，否則新的 headless 會去附著本機常駐的
@@ -206,7 +207,7 @@ assets/fonts/SourceHanSansCN-400.woff2
    **上传输出文件第二行开头可能带 BOM**（`\ufeff`），naive 按 `\t` 拆會把 BOM 併進 key、
    下一輪匹配不上 → 一律用 `encoding='utf-8-sig'` 讀、並 `assert` key 裡沒有 `\ufeff`；
 4. `python tools/miaoda_build_map.py`（`img-map.js` 會被改 → **它是要提交的代碼**）；
-5. `python tools/check_miaoda_map.py` 免登入驗收（現狀：覆蓋 494/494、遠端 20/20、`@font-face` 8/8）；
+5. `python tools/check_miaoda_map.py` 免登入驗收（現狀：覆蓋 494/494、遠端 22/22、`@font-face` 8/8）；
 6. 再走下面的同步＋發布。
 
 判定「本地字體是否已經上線」的快速法：`md5sum` 比 `site/assets/fonts/X.woff2`
