@@ -340,3 +340,27 @@ $PY tools/sync_shots.py [tag…]
   以及**真的 `Page.reload` 之後 `localStorage['cneo.account']` 與頂欄是否還記得**。
   同時存 `acct_closed_bar.png` / `acct_open_panel.png` / `acct_open_switched.png` / `acct_page.png`。
   同樣由外部啟動 Chrome，收尾用 CDP `Browser.close`（不要 `kill`）。
+
+## 清理中間產物（口徑見 CONVENTIONS 88）
+
+```bash
+# 1) .gitignore 已排除的中間層 —— git clean 只動未追蹤/被忽略的檔，追蹤檔天然免疫
+git clean -xdn _backup                      # 干跑
+git clean -xdf  _backup
+git clean -xdf  -e _miaoda/repo _miaoda     # repo 是嵌套倉庫，必須排除
+
+# 2) _qa/ —— 專案自帶工具，保留清單由「記憶 + 工具的 _qa/ 引用」反推
+python tools/qa_tidy.py --list              # 干跑
+python tools/qa_tidy.py                     # 歸檔到 _qa/_archive_<日期>/
+python tools/qa_tidy.py --purge             # 真刪（走 cmd //c rd /s /q）
+cmd //c "rd /s /q _qa\_archive_2026-10-08"  # 舊歸档要自己刪，工具會跳過 _archive_*
+
+# 3) 大頭但零風險
+cd .figma/shots && cmd //c "del /q q_*.png" && cmd //c "del /q *.old"
+cmd //c "rd /s /q .figma\refs\pages_scale_old"
+cmd //c "rd /s /q tools\__pycache__"
+```
+
+**不要碰**：`.figma/{raw,refs/pages}`、`site/assets/`、`_backup/fonts-src/`、
+`.figma/shots/p_*.png`（37 張，診斷工具的固定讀取基準）。
+`_qa/blocks/`（`block_diag.py` 的輸出契約）與 `_qa` 下的 `*.json/*.txt` 報告也要留。

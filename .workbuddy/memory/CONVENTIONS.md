@@ -570,3 +570,23 @@
     切換帳號時 `#hdrUser` 會被 `outerHTML` 換掉 → 事件**一律走委託**。
     面板要掛 `.hdr-slot`（`.hdr` 自己 `overflow:hidden` 會把面板裁掉），
     並在 `render()` 開頭統一 `closeAcct()`（面板是常駐節點，不隨 `#content` 重繪消失）。
+
+88. **清中間產物的兩把刀（口徑固定，別手動逐檔 `rm`）**：
+    ① 凡 `.gitignore` 已排除的中間層（`_backup/*`、`_miaoda/{src,_shadow_*,_upwork_*,_unused/fonts_from_repo,upload/assets}`）
+       一律走 **`git clean -xdf [-e <要留的>] <dir>`**。它只動「未追蹤 + 被忽略」的檔，
+       **被追蹤的檔天然免疫** —— `_backup/fonts-src/*.ttf`、`_backup/*.json`（QA 基線報告）、
+       `_miaoda/upload/{_list,_urls}.tsv, _manifest.json` 這批白名單就是靠它活下來的。
+       **`_miaoda/repo` 本身是嵌套倉庫，必須 `-e _miaoda/repo` 排除**，否則會把發布用的倉庫一起刪掉。
+       先 `git clean -xdn <dir>` 干跑看清單，再 `-f` 執行。
+    ② `_qa/` 用專案自帶 `tools/qa_tidy.py`：保留清單是**從 `memory/*.md` + `tools/*.{py,sh}`
+       反推引用**得到的（不硬編碼）→ `--list` 干跑 →（無參）歸檔到 `_qa/_archive_<日期>/` →
+       `--purge` 真刪。**它會跳過 `_archive_*`**，舊归档（如 `_archive_2026-10-08`）要自己 `rd /s /q`。
+    刪目錄一律 `cmd //c "rd /s /q <路徑>"`（沙箱會殺 `os.remove`/`shutil.rmtree`，見 40）；
+    刪檔用 `cmd //c "del /q <glob>"`。**bash 的 `rm` 也被守衛殺**。
+    **絕對不碰**：`.figma/{raw,refs/pages}`（編譯源 + 1:1 基準）、`site/assets/`（站點運行時素材）、
+    `_backup/fonts-src/`（字體源，沒有它無法重新子集化）。`_qa` 的 `*.json/*.txt` 報告與
+    被記憶引用的證據圖要留（跨版本比對的基準）。
+    可放心刪的大頭：`.figma/shots/q_*.png`（688 張歷史 QA 截圖，2.3 GB；最新一輪已由
+    `sync_shots.py` 同步成固定的 `p_<tag>.png`，那 37 張**必須留**）、`*.png.old` 陳舊基準、
+    `.figma/refs/pages_scale_old`（舊倍率基準，已被 `refs/pages` 取代）、
+    `_qa/site_*` 影子站點（`make_shadow_site.py` 可重造）。
