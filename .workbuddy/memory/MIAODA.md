@@ -132,6 +132,31 @@ curl -s "https://cohlzhtweb.feishu.cn/page/BOGUSTOKEN123"
 
 診斷成品：`deliverables/miaoda_page_error_diagnosis.png`。
 
+### 復核：使用者「去飛書裡看沒問題，只是你給的鏈接有問題」（2026-10-09 15:40）
+
+**先把「鏈接」這條線釘死，結論：我給的鏈接與官方 API 逐字符一致，服務端行為正常。**
+
+```bash
+# 拿官方 token 與自己貼出去的字串直接比較（別靠肉眼）
+lark-cli apps +get --app-id app_17fmyhepege --as user --format json | grep meta_token
+# → VVejmLslDdBo3va6CS9cidWzned（27 位），與我給的完全一致
+# 對照組：另一個已發布應用 app_17ec183tstz「發版WEB · 產品發布中心」
+#   兩者 /page/<token> 都回 302 —— 同一類應用、同一種鏈接形式
+```
+
+要點：
+- **`+get` 不回 `is_published`（pretty 顯示 `<nil>`）**，別看到 `<nil>` 就以為「掉發布了」——
+  **判斷發布狀態要用 `+list`**（那張表有 `is_published` 列，我們的是 `true`）。踩過。
+- 無頭瀏覽器旁證（用完即刪，別忘了清 `_qa/live`）：
+  `chrome --headless=new --dump-dom "<線上鏈接>"` → 落到的正是「飛書 - 登錄」頁，
+  不是那串 JSON。**能用，但會生出 ~75 MB 的 chromeprof**，所以只當一次性核驗。
+- 若使用者那邊拿到的是 `200 + k_ec_000015`，那**他實際請求的 URL 必然與這條不同**
+  （截斷/改寫/少一字符）。定位只有一招：**讓他從飛書裡（能打開的地方）複製地址欄 URL，
+  逐字符對比**，別再猜環境。
+- 備選退路（不依賴妙搭任何環節）：整站打包成**單文件自包含 HTML**（圖/字體內聯）。
+  代價：`site/assets/` 152 MB（`fig/` 145 MB / 507 張）base64 後會膨脹到 ~200 MB，
+  要做得先壓圖（webp）。
+
 ## 已知邊界（別踩）
 
 - **可見範圍 CLI 查不到也改不了**：`+access-scope-get` 回 `40002 創意模式應用不支持查詢
