@@ -221,9 +221,9 @@ lark-cli apps +get --app-id app_17fmyhepege --as user --format json | grep meta_
    遠端位址查不到映射，天然冪等，也就自然允許後續改成本地素材時再換一次。
    （這個 bug 是驗收時靠「本地殘留 2 條」的數字抓出來的，肉眼看不出來。）
 
-## 驗收怎麼做（`tools/check_miaoda_map.py`）
+## 驗收怎麼做（`tools/check_miaoda_map.py` + `tools/check_asset_lossless.py`）
 
-分兩段，都不需要登入線上站：
+分三段，都不需要登入線上站：
 
 - **A 匹配覆蓋率**：把 `assets/pages/*.js`、`assets/js/*.js`、`index.html` 裡所有
   `assets/(fig|img|gif)/…` 引用撈出來逐條查映射表。現狀 **494/494 命中**。
@@ -233,6 +233,14 @@ lark-cli apps +get --app-id app_17fmyhepege --as user --format json | grep meta_
   - 真倉庫 `file://`（閘門生效）→ src 22 條**遠端 0**、字體 `<style>` **0 個**；
   - 影子倉庫 → src 22 條**遠端 22、本地殘留 0**，poster 1/1，`@font-face` **8/8**。
   - （2026-10-09 帳號界面上線後 src 由 20 → 22：新增的頭像 `<img>` 多出 2 條。）
+
+- **C 素材逐像素**（2026-10-12 新增）：`tools/check_asset_lossless.py` 解碼上傳集的 WebP
+  與 `site/assets/` 原檔逐像素比，**口徑是最大通道差必須為 0**（不設 PSNR 門檻）。
+  它同時驗「上傳集有沒有漏／多」。現狀：**530 條映射 → 518 條逐像素相同、12 條原樣直傳
+  （5 個字體 + 2 個 gif + 3 個 json + mp4/webm + 1 張無損反而更大的 jpg）、
+  0 條有像素差異、0 條缺失**；相同那批 145.9 MB → 83.6 MB（57%）。
+  這是回答「線上素材到底清不清楚」唯一可靠的辦法 —— 比 PSNR 更有意義，
+  也比「看 `download_url` 的 md5」可靠（那條要應用身份，無 cookie 只會拿到登錄頁）。
 
 **兩個環境坑**：
 - Chrome 一定要給**唯一的 `--user-data-dir`**，否則新的 headless 會去附著本機常駐的

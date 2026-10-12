@@ -408,6 +408,7 @@ deliverables/            # git 追蹤 —— 歷次調查裡 present_files 交�
 | `tools/_probe/banner_swap.mjs` | 換路由時的 banner 時序：逐元素（標題/底圖/圖標/視頻/內容）就緒時刻。判據是「**尚未完全正確的樣本數**」＋「四個元素是否同一時刻就緒」。 |
 | `tools/img_quality_probe.py` | PNG→WebP 各檔位的體積/PSNR 階梯 + 全站圖片的**顯示倍率**盤點。`--usage` 只跑倍率。**PSNR 只算可見像素**（見硬約定 91 的坑①）。 |
 | `tools/img_recompress_plan.py` | 全量算「每張原檔 vs 無損 WebP」的體積，`_miaoda/img_plan.json` + 分目錄匯總；用來給重壓方案定價（並找出「壓完反而更大」的少數）。 |
+| `tools/check_asset_lossless.py` | **素材有沒有被二次壓縮的逐像素判據**：讀 `_miaoda/upload/_list.tsv` 的映射，解碼上傳集的 WebP 與 `site/assets/` 原檔逐像素比。口徑是**最大通道差必須為 0**（不設 PSNR 門檻）。同時驗「上傳集有沒有漏／多」。 |
 
 兩個跑法（都已驗證）：
 
