@@ -674,20 +674,22 @@
     if (v) v.style.display = 'none';
   }
 
-  /* 依 banner 資料更新外殼（底圖 / 動效層 / 漸層遮罩 / 圖標 / 標題 / 副標題） */
+  /* 依 banner 資料更新外殼。
+     靜態層（底圖 / 動效圖層 / 漸層遮罩 / 圖標 / 標題 / 副標題）的**唯一實現**放在
+     `assets/js/banner-early.js` 的 CNEO_BANNER_APPLY_STATIC —— 那支必須早於本檔執行
+     （開機第一幀就要套用，見該檔頭部註解），所以不能住在這個 IIFE 裡。
+     這裡只補它管不到的部分：`<video>` 的載入與播放、`has-motion` 的加減。
+     兩邊共用同一個 useVideo 判斷，才不會在切頁時互相閃一下。 */
   function applyBanner(p) {
     var banner = $('#banner');
-    banner.style.display = '';
-    var bg = $('#bannerBg');
-    var motion = $('#bannerMotionImg');
     var video = $('#bannerMotion');
 
     /* 稿中這層「視頻」＝動圖。有動效素材的頁面直接播真影片（bg＋動效層已合成在片內），
        沒有動效素材的頁面維持稿件原樣的靜態圖層。 */
     var useVideo = !!(p.video && video && !reduceMotion());
 
-    if (p.bg && p.bg.url) { bg.src = p.bg.url; bg.style.display = ''; }
-    else { bg.style.display = 'none'; }
+    if (window.CNEO_BANNER_APPLY_STATIC) window.CNEO_BANNER_APPLY_STATIC(p, useVideo);
+    else banner.style.display = '';
 
     if (video) {
       if (useVideo) {
@@ -707,48 +709,6 @@
         banner.classList.remove('has-motion');
       }
     }
-
-    if (motion) {
-      if (p.motion && p.motion.url && !useVideo) {
-        motion.src = p.motion.url;
-        motion.style.cssText = 'position:absolute;left:' + p.motion.x + 'px;top:' + p.motion.y +
-          'px;width:' + p.motion.w + 'px;height:' + p.motion.h + 'px;';
-        motion.style.display = 'block';
-      } else {
-        motion.style.display = 'none';
-      }
-    }
-    var veil = $('.banner__veil');
-    if (p.veil) {
-      veil.style.cssText = 'position:absolute;left:' + (p.veil.x || 0) + 'px;top:' + (p.veil.y || 0) +
-        'px;width:' + p.veil.w + 'px;height:' + p.veil.h + 'px;opacity:' + (p.veil.opacity == null ? 1 : p.veil.opacity) + ';' +
-        (p.veil.css ? 'background:' + p.veil.css + ';' : '');
-    }
-    var overlay = $('#bannerOverlay');
-    if (overlay) {
-      if (p.overlay && p.overlay.css) {
-        overlay.style.cssText = 'position:absolute;left:' + (p.overlay.x || 0) + 'px;top:' + (p.overlay.y || 0) +
-          'px;width:' + p.overlay.w + 'px;height:' + p.overlay.h + 'px;opacity:' +
-          (p.overlay.opacity == null ? 1 : p.overlay.opacity) + ';background:' + p.overlay.css + ';';
-      } else {
-        overlay.style.cssText = 'display:none;';
-      }
-    }
-    var icon = $('.banner__icon');
-    if (p.icon) {
-      icon.src = p.icon;
-      icon.style.cssText = 'position:absolute;left:' + p.icon_x + 'px;top:' + p.icon_y +
-        'px;width:' + p.icon_w + 'px;height:' + p.icon_h + 'px;';
-      icon.style.display = '';
-    } else {
-      icon.style.display = 'none';
-    }
-    $('.banner__title').textContent = p.title || '';
-    var subEl = $('.banner__sub');
-    subEl.textContent = (p.sub || '').replace(/\u2028/g, '\n');
-    /* banner 副標題的行高按頁還原：稿中多數頁 19/32，但 1080-282 與 809-197 是
-       19/28.5。CSS token 只能寫一個值，差 3.5px 多行就整段累積位移（第 5 行差 16px）。 */
-    subEl.style.lineHeight = p.subLh ? (p.subLh + 'px') : '';
   }
 
   function renderCompiled(tag) {
@@ -949,6 +909,17 @@
       settleSpy();
       consumeDeepSub();
     } else if (navItemOf(route) || isAway(route)) {
+      /* 先把 banner 同步切到目標頁。頁面內容 JS（含整頁 body、幾十~幾百 KB）是
+         異步載入的，若等 renderCompiled 的回調才 applyBanner，這段等待期屏幕上
+         就是「上一頁的 banner + 內容區正在載入…」—— 慢網下實測可達 523ms。
+         banner-data.js 提供了同樣的資料，這裡同步套一次即可把窗口關掉；
+         等真實頁面資料回來時 applyBanner 會再套一次（幂等，且 video 那部分
+         只有完整流程才會做）。表裡沒有的路由（附錄幀）不動。 */
+      var early = window.CNEO_BANNER && window.CNEO_BANNER[route];
+      if (early) {
+        if (early.bare) $('#banner').style.display = 'none';
+        else applyBanner(early);
+      }
       $('#content').className = 'content content--page';
       $('#content').innerHTML = '<div class="page-loading">正在載入「' +
         ((navItemOf(route) || {}).title || route) + '」…</div>';
@@ -1204,7 +1175,11 @@
     renderHeader();
     renderNav();
     buildAcctPanel();
-    origSub = $('.banner__sub').textContent;
+    /* 顏色系統的副標題原文（切走再切回時還原用）。
+       banner-early.js 開機時可能已把 .banner__sub 換成目標路由的內容，所以優先讀
+       它動手前快照下來的那份；沒有才退回讀 DOM。 */
+    origSub = (window.CNEO_BANNER_STATIC && window.CNEO_BANNER_STATIC.sub) ||
+      $('.banner__sub').textContent;
     render();
     bind();
     window.addEventListener('hashchange', render);

@@ -397,3 +397,33 @@ deliverables/            # git 追蹤 —— 歷次調查裡 present_files 交�
   `--recover` 走「索引裡的 `size` → `~/.workbuddy/blobs/` 裡唯一同字節數 → magic 校驗」還原。
   `--conversation <id>` 指定索引。原理見 CONVENTIONS 89。
   2026-10-09：40 項誤刪還原回 28 項，`account_ui.png` 肉眼比對內容一致。
+
+## banner 首幀 / 素材畫質（2026-10-12 新增）
+
+| 工具 | 用途 |
+|---|---|
+| `tools/build_banner_table.py` | 抽 33 頁的 banner 欄位（約 25 KB）→ 內聯進 `site/index.html` 的 `<!-- BANNER-BOOT:BEGIN -->` 區塊。**改設計稿後要重跑**；`--check` 只比對（提交前用），`--dry-run` 印出區塊。硬約定 90。 |
+| `tools/banner_boot.js` | **建置輸入**（不是站點運行時檔）：boot 邏輯模板（含 `CNEO_BANNER_APPLY_STATIC`）+ 兩個佔位符，由上面那支讀取並替換。 |
+| `tools/_probe/banner_firstpaint.mjs` | 首幀 banner 逐幀採樣（`Page.addScriptToEvaluateOnNewDocument` 注入，早於任何頁面腳本）。場景：A 無節流 / C 有視頻 / E 冷緩存＋節流 400ms·120KB/s / F 空 hash（預設頁）/ G color / D 禁 JS 對照。看「**錯 banner 可見窗口**」這一行。 |
+| `tools/_probe/banner_swap.mjs` | 換路由時的 banner 時序：逐元素（標題/底圖/圖標/視頻/內容）就緒時刻。判據是「**尚未完全正確的樣本數**」＋「四個元素是否同一時刻就緒」。 |
+| `tools/img_quality_probe.py` | PNG→WebP 各檔位的體積/PSNR 階梯 + 全站圖片的**顯示倍率**盤點。`--usage` 只跑倍率。**PSNR 只算可見像素**（見硬約定 91 的坑①）。 |
+| `tools/img_recompress_plan.py` | 全量算「每張原檔 vs 無損 WebP」的體積，`_miaoda/img_plan.json` + 分目錄匯總；用來給重壓方案定價（並找出「壓完反而更大」的少數）。 |
+
+兩個跑法（都已驗證）：
+
+```bash
+# banner：驗「第一幀就是對的」與「換頁沒有中間態」
+python tools/build_banner_table.py --check          # 提交前確認 boot 區塊是最新的
+# 起 http server + 無頭 Chrome(唯一 --user-data-dir) 後：
+node tools/_probe/banner_firstpaint.mjs http://127.0.0.1:8801/index.html <outDir> <cdpPort>
+node tools/_probe/banner_swap.mjs       http://127.0.0.1:8804/index.html <outDir> <cdpPort>
+
+# 素材畫質：定價 → 重壓 → 逐像素驗收
+python tools/img_quality_probe.py                   # 質量階梯 + 顯示倍率
+python tools/img_recompress_plan.py --method 6      # 全量無損體積（並行，約 40s）
+python tools/prep_miaoda_assets.py                  # 重建上傳集（模式變更會自動全量重轉）
+```
+
+**顯示倍率的口徑**：本輪量到全站 445 張被引用圖片的「顯示寬 ÷ 源像素寬」中位數 **0.50×**
+——即**源圖全是 2× 超採樣，沒有一張被拉大**。所以「糊」不是分辨率不足，而是編碼質量；
+也**不要**為了省體積去降採樣（2× 屏正好 1:1 用上源像素）。

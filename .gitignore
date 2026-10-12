@@ -35,6 +35,8 @@ _qa/
 _miaoda/repo/
 # _miaoda/src ＝ site/ 去掉素材的鏡像，可由 site/ 重新生成
 _miaoda/src/
+# 全量素材體積盤點（tools/img_recompress_plan.py 產出，可重跑）
+_miaoda/img_plan.json
 # _unused 裡那份字體是 _backup/fonts-src 的重複（4.3 MB），只留 .unused 腳本
 _miaoda/_unused/fonts_from_repo/
 _miaoda/_upwork_*/

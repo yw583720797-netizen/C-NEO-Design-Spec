@@ -15,18 +15,19 @@
 | 倉庫分支 | `sprint/default`（發布從這條出，禁直推的是 `main`）。**`origin/main` 不是發布快照** —— 它是平台的 bootstrap 提交 `48a61c5 "init"`（作者 `force-devops-git@force.com`），整個分支只有 1 個檔 `README.md`。2026-10-09 實測 `git diff origin/main HEAD` 會說「44 files changed, 3216 insertions(+)」，那是假象，別拿它當「發布內容不對」的證據。 |
 | 本地倉庫 | `_miaoda/repo/`（clone 自 miaoda-git.feishu.cn） |
 | 源碼中間層 | `_miaoda/src/`（＝ `site/` 去掉素材） |
-| 上傳集 | `_miaoda/upload/`（PNG/JPG→WebP q82） |
+| 上傳集 | `_miaoda/upload/`（PNG/JPG → **無損 WebP**，2026-10-12 起；舊版是有損 q82，見硬約定 91） |
 | 映射 | `site/assets/js/img-map.js`（自動生成，勿手改） |
 | 首次發布 | 2026-10-08，commit `0eac4f4`，536 個檔 / 26.9MB 存儲 |
-| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`）→ `488e4cd` **重建發布**（release `7694561606982503626`，2026-10-09 15:31，為排查線上報錯而重發，內容相同） |
-| 最近發布 | 2026-10-09 15:31 `488e4cd`，release `7694561606982503626`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD（這次是使用者報「線上頁面報錯」後的重建發布，內容與 `7694559050600074439` 完全相同） |
+| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`）→ `488e4cd` **重建發布**（release `7694561606982503626`，2026-10-09 15:31，為排查線上報錯而重發，內容相同）→ `a85b6e3`（外殼 banner 早於首次繪製套用，消掉首幀/切頁的錯 banner；素材改**無損** WebP。release `7695583953054649539`，2026-10-12 09:19） |
+| 最近發布 | 2026-10-12 09:19 `a85b6e3`，release `7695583953054649539`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD。本次同時換掉了全部 530 個素材 object（`img-map.js` 裡 1059 條映射的 object id **更換率 100%**，指向的正是逐像素等於原圖的無損 WebP）。 |
 
 ## 為什麼素材不進倉庫
 
 平台規則明文：**圖片、字體、音視頻屬平台資源，不應提交到 git 倉庫、引用本地路徑
 或以 base64 內聯**。所以：
 
-- 507 張 `assets/fig/*.png`（154MB，壓成 22.4MB / WebP）、`assets/img/`、`assets/gif/`、
+- 507 張 `assets/fig/*.png`（150MB，**無損** WebP 壓成 86MB —— 逐像素相同、反而比 PNG 小 42%，
+  見硬約定 91）、`assets/img/`、`assets/gif/`、
   `assets/fonts/`（5 個檔）全部傳到應用存儲；
 - 倉庫裡只留 代碼（html/css/js/pages）—— **約 1.5MB**，字體目錄在倉庫裡是不存在的；
 - 頁面照舊寫 `assets/fig/xxx.png`，由 `img-map.js` 在**運行時**換成 `download_url`。
@@ -47,8 +48,8 @@
 ## 三個工具（tools/）
 
 ```bash
-# 1. 素材 → 上傳集（PNG/JPG→WebP q82；--fresh 才清目錄，默認續跑）
-python tools/prep_miaoda_assets.py            # 154MB → 22.4MB
+# 1. 素材 → 上傳集（PNG/JPG→**無損** WebP；--fresh 才清目錄，默認續跑。改過壓縮模式會自動全部重轉）
+python tools/prep_miaoda_assets.py            # 155MB → 90MB（無損；硬約定 91）
 # 2. 上傳集 + 字體 → 應用存儲，出 key<TAB>download_url
 bash   tools/miaoda_upload.sh --app-id app_17fmyhepege --conc 6
 # 3. 生成 site/assets/js/img-map.js
@@ -302,3 +303,25 @@ assets/fonts/SourceHanSansCN-400.woff2
 
 判定「本地字體是否已經上線」的快速法：`md5sum` 比 `site/assets/fonts/X.woff2`
 與 `_miaoda/upload/assets/fonts/X.woff2` —— 不一致就是還沒同步進上傳集。
+
+## 素材：q82 有損 → 無損（2026-10-12）
+
+使用者回報「圖片壓縮得太厲害、有點糊」。成因、量測與三個坑見**硬約定 91**，
+這裡只留操作要點：
+
+```bash
+python tools/prep_miaoda_assets.py    # 預設**無損**；模式指紋寫進 _miaoda/upload/_mode.json
+                                      # 指紋一變自動全部重轉（否則續跑會沿用舊的有損產物，靜默不生效）
+python tools/miaoda_list.py
+bash tools/miaoda_upload.sh --app-id app_17fmyhepege --conc 6   # 530/530 成功
+python tools/miaoda_build_map.py      # img-map.js 1059 條映射全指向新 object
+python tools/check_miaoda_map.py      # 覆蓋 494/494、遠端 22/22、@font-face 8/8
+```
+
+體積：**155.3 MB → 90.1 MB**（無損，逐像素相同，反而比原 PNG 小 42%）；舊的 q82 是 23.6 MB。
+配額 700 GiB，換無損後佔用仍僅 0.013% —— 這條線上不該用畫質換體積。
+
+**想驗證「線上真的換了圖」不要用 curl 那條 `download_url`**：`/spark/app/.../storage/object/...`
+需要**應用身份**，無 cookie 只會拿到 4 KB 的飛書登錄頁（四條 URL 全是 4 KB 且 md5 各不相同，
+很容易誤判成「內容不一致」）。可靠辦法是比對 `img-map.js` **前後版本的 object id 更換率** ——
+重傳必然產生新 id，100% 更換、且新 object 已逐像素驗過等於原檔，即可斷定線上生效。

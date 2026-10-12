@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1920">
-<title>颜色系统 · C-NEO Design</title>
-<meta name="description" content="C-NEO Design 設計規範 · 顏色系統（7颜色系统）1:1 HTML 還原">
+<title>C-NEO Design 設計規範</title>
+<meta name="description" content="C-NEO Design 設計規範 · 1:1 HTML 還原">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <!-- 妙搭應用存儲的素材映射（由 tools/miaoda_upload.js 生成）。
@@ -46,6 +46,165 @@
 
 C-NEO Design 系統采用安全感和專業性並存的青綠做為主色，並采用有梯度的字體顏色，讓整體界面更加有質感。</p>
   </div>
+
+  <!-- 外殼 banner 的「開機即套用」。
+       上面那份寫死的內容是「顏色系統」的：它同時是禁用 JS 時的兜底，以及 `#/color`
+       手寫分支的初始值。但硬加載 / 換路由時 hash 可能是別的頁，靠下面這段在
+       **首次繪製之前**把 banner 換成目標路由的樣子 —— 所以它是內聯的、不是
+       <script src>：外部腳本要等一個 RTT，等待期間瀏覽器會把上面那份畫出來。
+       內容由 tools/build_banner_table.py 生成（邏輯源：tools/banner_boot.js），
+       改設計稿後重跑該工具。 -->
+  <!-- BANNER-BOOT:BEGIN 由 tools/build_banner_table.py 生成，勿手改
+     內容 = tools/banner_boot.js（邏輯）+ 各頁 *_*.js 的 banner 欄位（資料）。
+     它是**內聯**而非 <script src>：外部腳本要等一個 RTT，等待期間瀏覽器
+     有機會把下面靜態寫死的那份 banner 畫出來。 -->
+<script>
+/* 外殼 banner 的「開機即套用」—— **建置輸入**，不是站點運行時檔案。
+ *
+ * 由 tools/build_banner_table.py 讀取本檔 + 抽出各頁 banner 元資料，
+ * 一起內聯寫進 `site/index.html` 的 `<!-- BANNER-BOOT:BEGIN -->` 區塊。
+ * 改完這裡要重跑：python tools/build_banner_table.py
+ *
+ * 為什麼要內聯而不是 `<script src>`：
+ *   修這個 bug 的關鍵是「早於**首次繪製**」。外部腳本要等一個 RTT，主線程空出來
+ *   的那段時間裡瀏覽器有機會把 index.html 靜態寫死的那份 banner（顏色系統）畫出來。
+ *   實測：外部腳本版本首幀仍是 «颜色系统»（t=34ms），要到 t=37ms 才換成 «框架»；
+ *   內聯後首幀直接就是 «框架»。
+ *
+ * 為什麼需要它：
+ *   外殼 banner（底圖 / 動效層 / 漸層遮罩 / 圖標 / 標題 / 副標題）的資料原本只存在於
+ *   **頁面內容 JS** 裡，而那個 JS 裝著整頁 body HTML、天生異步。於是：
+ *     ① `index.html` 靜態寫死的是「顏色系統」那份 —— 任何硬加載（刷新 / 直開分享
+ *        連結 / 首次進入）第一幀畫的都是它（冷緩存＋慢網實測約 1.4s）；
+ *     ② `render()` 換路由時不碰 banner，要等 `loadPage()` 回調才 `applyBanner()`，
+ *        那一瞬間屏幕上是「上一頁的 banner + 內容區正在載入…」（慢網實測 523ms）。
+ *
+ * 與 app.js 的分工（**靜態層只有這一份實現，別在 app.js 裡再抄一遍**）：
+ *   · 本檔 `CNEO_BANNER_APPLY_STATIC` —— 底圖 / 動效圖層 / 遮罩 / 圖標 / 文字；
+ *   · app.js `applyBanner()` —— 先調上面那個，再單獨處理 `<video>`（能不能播、
+ *     `has-motion` 的加減、play 失敗回退底圖）。
+ */
+window.CNEO_BANNER = {"1080-282":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/i883539451752.png","icon_h":480.0,"icon_w":576.0,"icon_x":1192.0,"icon_y":74.0,"sub":"字體決定著文字信息的獲取效率以及頁面整體的美觀度。也極大的影響著產品用戶體驗。合理的字體規則既能體現產品品質，也帶來了用戶滿意度。\n\nC-NEO Design 在字階、字重、顏色等方面對字體的使用做出了明確的規范，讓用戶能高效愉悅的瀏覽頁面、獲取信息。同時，我們使用 Webfont 來保證在不同系統和終端的顯示一致性。","subLh":28.5,"title":"字体","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1083-354":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i319817dc5a9f.png","icon_h":466.0,"icon_w":560.0,"icon_x":1180.0,"icon_y":81.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"圖標是信息圖形化簡要的表達方式。合理的濃縮著一定含義的圖標既能快速的向用戶傳達信息，也能平衡頁面的圖文比，創造出簡潔干淨的視覺效果。\n\nC-NEO Design 秉承著高效、安全、進步等原則，打造出簡潔美觀、易於理解的圖標規范。同時，充分考慮所在行業的特殊性，將一些專有名詞圖形化，進一步提升用戶的使用體驗。","subLh":32.0,"title":"图标","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1091-379":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/i904d423c0d47.png","icon_h":477.0,"icon_w":572.0,"icon_x":1194.0,"icon_y":71.0,"sub":"插畫既具有功能性，又體現出品牌性。合理的產品插畫能幫助用戶輕松快速的獲取信息，也是避免產品同質化，彰顯產品個性和創造記憶點的重要渠道。\n\nC-NEO Design 的插畫基於「清晰、一致、情感」的設計原則，利用本身的色彩體系和線面風格制作出插畫的規范。力求增加信息的清晰度和情感化的傳達，提升各產品線的一致性和用戶使用體驗。","subLh":32.0,"title":"插画","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"1102-445":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i539596433449.png","icon_h":499.9999694824219,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"可視化設計能夠反映出數據以及數據間的關系，清晰直觀，幫助用戶快速了解信息。圖表是一個組合型組件，由一些基礎的區塊構成，在此重新定義基礎區塊的規則，使其更清晰的使用圖表。 C-NEO Design 提供了一套圖表可視化的設計原則，能夠幫助設計師快速選擇和使用，並能在整個系統中達到和諧一致。","subLh":32.0,"title":"图表可视化","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1112-497":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/ibc2f55481794.png","icon_h":486.0,"icon_w":584.0,"icon_x":1188.0,"icon_y":86.0,"sub":"良好的動效能夠幫助產品構建良好的用戶體驗，同時增強界面活力，幫助用戶理解信息層級和交互關系。 \n\nC-NEO Design 秉承著自然高效的原則來對動效做了一定的規則和規范，最終目的是讓我們的產品有一個良好舒適的用戶體驗。","subLh":32.0,"title":"动效","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1122-538":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/i082323cf900d.png","icon_h":499.9999694824219,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"加載用於頁面和區域的渲染過程中使用，當頁面處於等待異步數據或正在渲染過程中時，合適的加載動效會有效緩解用戶的焦慮。\n\nC-NEO Design 的加載從整體場景中分為通用加載、骨架屏加載和自定義加載三種加載狀態，通過加載狀態的統一，從而提升各產品線的一致性和用戶使用體驗。","subLh":26.0,"title":"加载","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1129-572":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/idfa1121fc274.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"產品文案在界面設計中的重要性不可忽視。它不僅在向用戶傳遞信息時起到關鍵作用，還能保證界面的一致性和用戶體驗的連貫性。通過合適的文案，我們可以引導用戶操作，解釋功能，提供提示和反饋。良好的文案設計還能幫助用戶快速理解產品，並提升用戶對產品的信任感。因此，在界面設計中，我們制定了一些文案規范，確保它們與產品整體風格相匹配，並能准確、清晰地傳達信息。","subLh":32.0,"title":"文案","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"1160-910":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/ic1884a4f81a1.png","icon_h":452.0,"icon_w":542.0,"icon_x":1209.0,"icon_y":88.0,"sub":"設計模式是將零散的單個交互操作根據時間維度聚合起來，或是對常見的交互設計規則的歸類提煉，形成用戶在相同場景下，對信息的統一感知、獲取和處理操作。既幫助設計團隊快速搭建在特定場景下的設計元素，也提升了產品整體的一致性。\n如下為交互模式庫的全局框架，包括適配規則、信息傳達、導航、信息錄入等，未來將會持續更新。","subLh":32.0,"title":"总览","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1162-749":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/i157e9c747911.png","icon_h":465.0,"icon_w":558.0,"icon_x":1207.0,"icon_y":75.5,"sub":"在操作/行為的關聯預期時間內，第一時間傳達信息，給出反饋。如果失敗，應在反饋信息中給出詳細的失敗原因。\n也可以根據場景，利用其他類型的信息傳達建立防錯流程或是減少用戶損失。","subLh":32.0,"title":"信息传达","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"1358-1091":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/ib35e969a39ad.png","icon_h":488.1740785806069,"icon_w":582.7937685435609,"icon_x":1192.1475232655212,"icon_y":70.0,"sub":"3D 在 2D 的基礎上增加了一個維度，需要考慮的設計因素有了一個數量級的增長。正本清源，C-NEO 3D 的設計從 C-NEO Design 設計思想中抽取出對立體空間創造的基礎原則描述和要求，將建築的視覺要素和功能要素拆分後進行新空間的探索和重構。\n\n秉承著准確、美觀、高效的原則， 將所要展示的 3D 視覺、交互、技術以及呈現平台有機的結合起來，創造獨特的產品使用體驗。","subLh":32.0,"title":"模型通用规范","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1377-1762":{"bare":true,"title":"告警管理-告警规则配置"},"1384-869":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i317ddac74a9a.png","icon_h":527.0,"icon_w":632.0,"icon_x":1157.0,"icon_y":49.5,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"3D 設計在 2D 基礎上拓展了空間維度，設計復雜度大幅提升。C‑NEO 3D 依托 C‑NEO Design 核心思想，提煉空間設計原則與規范要求，建立適配 UE 平台的統一模型標准，明確模型精度、材質、結構與視覺表現規范。\n\n遵循准確、美觀、高效原則，結合 UE 平台特性與場景需求，制定分級交付標准，定義不同精度模型的交付要求與技術參數，保證 3D 資產質量統一、復用性強、迭代高效。","subLh":32.0,"title":"UE平台模型规范和分级交付标准","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1453-1005":{"bg":{"url":"assets/fig/ia4a70aaffc8c.png"},"icon":"assets/fig/ib35e969a39ad.png","icon_h":488.1740785806069,"icon_w":582.7937685435609,"icon_x":1192.1475232655212,"icon_y":70.0,"sub":"3D 設計在 2D 基礎上拓展了空間維度，設計復雜度大幅提升。C‑NEO 3D 依托 C‑NEO Design 核心思想，提煉空間設計原則與規范要求，建立適配WEB平台的統一模型標准，明確模型精度、材質、結構與視覺表現規范。\n\n遵循准確、美觀、高效原則，結合WEB平台特性與場景需求，制定分級交付標准，定義不同精度模型的交付要求與技術參數，保證 3D 資產質量統一、復用性強、迭代高效。","subLh":32.0,"title":"WEB-3D平台模型规范和分级交付标准","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1831-8683":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i8e68e8971313.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"B 端產品是為多個角色提供任務項或展示多維度信息，其中信息量和操作復雜度不一而定，而B端產品的信息架構是需要根據用戶場景、使用頻率、信息量、操作復雜度等多種因素來對應生成。\n而信息架構中很重要的一部分就是功能導航框架，我們針對不同產品對於功能框架的設計而總結一套適用於當前產品結構的功能導航框架。","subLh":32.0,"title":"导航","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1853-4713":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/i691ce98e184c.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"用戶進行頁面內信息的輸入系統稱為信息錄入，包括表單、文本框、彈窗錄入等形式。\n需根據錄入內容的信息類型采用不同的錄入方式。","subLh":32.0,"title":"信息录入","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1862-4810":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i46587b8c0571.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"表單作為數據展示和數據采集的重要形式，在產品中頻繁出現，是需要用戶明確當前需要完成的任務，幫助用戶進行數據錄入，完成任務。","subLh":32.0,"title":"表单","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1871-6048":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/i2d8b665b9b3f.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"圖表可視化默認遵從C-NEO設計原則，且保證友好的無障礙閱讀。在選取做可視化方案時，只需確定數據類型和可視化目的，然後選擇適當的圖表類型，就能幫助用戶快速分析數據並洞察業務趨勢，從而實現業務的改進與優化。\n目前要表達的類型主要有：比較類、佔比類、區間類、關聯類、趨勢類、時間類、地圖類等。","subLh":32.0,"title":"图表","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"1880-5334":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i0eda00c96cc0.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"搜索作為 B 端產品中常用的功能，但因其在不同的場景和內容中需要的能力都大相徑庭，所以梳理搜索不同場景的交互規則至關重要","subLh":32.0,"title":"搜索","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1902-12225":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/i751917b9c706.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"篩選組件的作用是幫助人們在面對大量信息時，通過更高效的篩選方式提升決策效率，本質上是為了幫助用戶能夠更快速的找到自己想要的信息。","subLh":32.0,"title":"信息选择","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"1951-35862":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/iea0612df9fa5.png","icon_h":524.0,"icon_w":628.0,"icon_x":1158.0,"icon_y":50.0,"sub":"表格作為基礎的數據展示形式之一，表格的行、列兩個維度是構成表格的基本元素，行、列相互獨立且又互相關聯。\n主要承載數據的歸納、展示與對比的功能。","subLh":32.0,"title":"表格","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"1957-36276":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/ib02d2e3239d6.png","icon_h":521.0,"icon_w":625.199951171875,"icon_x":1168.0,"icon_y":43.5,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"將物理世界中的「空間」、「設備」以數字化的手段線上化。\n以線上 2D 與 3D 兩種地圖視角的方式管理與查詢對象在現實世界中的分布情況、位置與關系等信息。","subLh":32.0,"title":"地图","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"1963-36551":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/ib10785715473.png","icon_h":500.0,"icon_w":600.0,"icon_x":1179.0,"icon_y":45.0,"sub":"制定適配方案目的：為了C-NEO系統在Web瀏覽器中適配各種分辨率，更好地呈現視覺效果，\n如果適配的范圍越廣、適配精細度越高，適配的開發成本就越大。針對我們的客戶畫像和主要使用場景，這裡我們重點探討筆記本電腦和台式電腦的適配方案。","subLh":32.0,"title":"适配","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"2-2":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i49964d783ca2.png","icon_h":500.0,"icon_w":600.0,"icon_x":1182.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"設計原則是根據C-NEO的價值觀延伸而來，它為我們的設計提供了最基礎的要求和方向上的指引，它貫穿於整個設計過程之中。","subLh":32.0,"title":"设计原则","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"2086-36806":{"bg":{"url":"assets/fig/ia4a70aaffc8c.png"},"icon":"assets/fig/ia171ca2da4e2.png","icon_h":510.0,"icon_w":612.0,"icon_x":1174.0,"icon_y":54.0,"sub":"抽屜本身的特征包含懸浮屬性，覆蓋在原頁面之上。而我們常見的側邊欄、側邊菜單並不能和抽屜畫上等號，因為他們會佔用畫布的實際顯示區域，和原有內容同層。\n抽屜通常是從頁面的右側展開，沒有遮擋左側的空間。","subLh":32.0,"title":"抽屉","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"2089-36968":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/ifc469e95363b.png","icon_h":532.0,"icon_w":638.0,"icon_x":1156.0,"icon_y":39.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"反饋，指產品系統對用戶行為給出的回應，以及用戶從該回應中獲取的信息。","subLh":32.0,"title":"信息反馈","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"2090-37176":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i3f67c297bc35.png","icon_h":500.0,"icon_w":599.0,"icon_x":1174.0,"icon_y":59.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"圖例用於解釋頁面內容中不同元素的分類維度信息，通過圖例從而幫助用戶理解圖表或地圖中的數據和信息。圖例通常包括與圖表中不同數據系列或分類相關聯的符號、顏色或圖形等。","subLh":32.0,"title":"图例","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"2433-9043":{"bare":true,"title":"背景图"},"248-84":{"bg":{"url":"assets/fig/ia4a70aaffc8c.png"},"icon":"assets/fig/i10b8ec1f988f.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"C-NEO 系列產品服務於智慧園區全場景用戶，本 UX 設計准則旨在為系列產品統一設計標准、明確實踐方法，助力提升園區管理類產品的用戶操作效率與體驗一致性。","subLh":32.0,"title":"C-NEO UX设计准则","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"2597-9011":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/ic1884a4f81a1.png","icon_h":452.0,"icon_w":542.0,"icon_x":1209.0,"icon_y":88.0,"sub":"C-NEO Design 是以一致性為核心的產品設計體系，基於組件規範與設計原則，覆蓋框架佈局、板式、間距、色彩、字體、圖標、插畫、數據可視化、動效、3D 設計、加載狀態等全場景維度。體系兼顧規範性與靈活性，既保障多產品線視覺與交互體驗統一、降低使用者認知成本，也能提升設計與研發效率，打造專業統一的產品體驗與品牌感知。","subLh":32.0,"title":"总览","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"425-445":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i9ea4db89790f.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"一致性規范是基於一致性報告和C-NEO Design組件的基本使用規范整理的規范，希望它能解決我們在設計時的疑惑，幫助設計師更好的實現產品中的交互、體驗層面的一致性，同時也希望能通過一致性減少不必要的開發資源浪費。","subLh":32.0,"title":"产品体验一致性规范","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"},"722-813":{"bg":{"url":"assets/fig/i50e9a1f27ed3.png"},"icon":"assets/fig/i2cde441828e7.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"框架是整套設計語言的基礎，合理的框架布局能夠提高產品的可學習性，降低用戶的認知成本，增強產品功能的可擴展性。進一步提升整體的用戶體驗。 C-NEO design 分別從布局、導航等方面，提出了清晰明確的規范，同時兼具布局的靈活性與一致性，讓不同產品線不僅有內在的聯系，也有外在的神韻。","subLh":32.0,"title":"框架","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.6000000238418579,"w":1460.0,"x":0.0,"y":0.0}},"809-197":{"bg":{"url":"assets/fig/idac2e4062dec.png"},"icon":"assets/fig/id8cfdc602732.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"sub":"歸納板式是為了在設計時能幫助設計師選擇合適的頁面導航和布局，並且讓用戶使用產品時快能速找到需要的功能以及理解我們產品的信息層級。\n提升設計一致性，降低開發成本；\n優化用戶操作效率，降低認知負荷；\n建立可復用的模塊化設計體系","subLh":28.5,"title":"版式","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.5,"w":1460.0,"x":0.0,"y":0.0}},"942-251":{"bg":{"url":"assets/fig/i4e9c36e0f8a1.png"},"icon":"assets/fig/i4201001a9310.png","icon_h":500.0,"icon_w":600.0,"icon_x":1180.0,"icon_y":64.0,"motion":{"h":623.0,"url":"assets/fig/i4f4711c7b4f7.png","w":1920.0,"x":0.0,"y":117.5},"overlay":{"css":"linear-gradient(180deg, #FBFFFE 0%, #F7FDFC 21.695%, rgba(247,253,252,0) 100%)","h":564.0,"opacity":1,"w":1920.0,"x":0.0,"y":0.5},"sub":"間距決定著頁面不同元素之間的排布規則。合理的間距，可以有效提升信息獲取的效率，而且它猶如音樂的美妙節奏，能給人帶來美的體驗。\n\nC-NEO Design 在斐波那契數列的基礎上，考慮良好的頁面適配，制定出具體的間距規則，讓看似無形的頁面元素關系，有著明確的內在聯系，也讓各產品線的一致性有了很好的保證。","subLh":32.0,"title":"间距","veil":{"css":"linear-gradient(90deg, #F4FEFC 0%, rgba(244,254,252,0.85) 50%, rgba(244,254,252,0) 100%)","h":564.0,"opacity":0.699999988079071,"w":1460.0,"x":0.0,"y":0.0},"video":"assets/img/banner-motion"}};
+window.CNEO_BANNER_DEFAULT = "2597-9011";
+
+(function () {
+  'use strict';
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var byId = function (id) { return document.getElementById(id); };
+
+  /* 與 app.js 的 reduceMotion() 同義。這裡獨立寫一份是因為本檔要早於 app.js 執行。 */
+  function reduceMotion() {
+    return !!(window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  /* 依 banner 資料設定「靜態層」。參數 useVideo 決定動效圖層（.banner__motion-img）
+     要不要讓位給影片 —— 與 app.js 的判斷保持同一個輸入，兩邊才不會互相閃。 */
+  window.CNEO_BANNER_APPLY_STATIC = function (p, useVideo) {
+    var banner = byId('banner');
+    if (banner) banner.style.display = '';
+
+    var bg = byId('bannerBg');
+    if (bg) {
+      if (p.bg && p.bg.url) { bg.src = p.bg.url; bg.style.display = ''; }
+      else { bg.style.display = 'none'; }
+    }
+
+    var motion = byId('bannerMotionImg');
+    if (motion) {
+      if (p.motion && p.motion.url && !useVideo) {
+        motion.src = p.motion.url;
+        motion.style.cssText = 'position:absolute;left:' + p.motion.x + 'px;top:' +
+          p.motion.y + 'px;width:' + p.motion.w + 'px;height:' + p.motion.h + 'px;';
+        motion.style.display = 'block';
+      } else {
+        motion.style.display = 'none';
+      }
+    }
+
+    /* 注意：稿中多數頁都有 veil，但沒有時**刻意不清空**（沿用上一次的值）——
+       這是 app.js 原本的行為，不要在這裡「順手修好」，否則顏色系統頁換出去時
+       會多一次遮罩閃動。 */
+    var veil = $('.banner__veil');
+    if (veil && p.veil) {
+      veil.style.cssText = 'position:absolute;left:' + (p.veil.x || 0) + 'px;top:' +
+        (p.veil.y || 0) + 'px;width:' + p.veil.w + 'px;height:' + p.veil.h +
+        'px;opacity:' + (p.veil.opacity == null ? 1 : p.veil.opacity) + ';' +
+        (p.veil.css ? 'background:' + p.veil.css + ';' : '');
+    }
+
+    var overlay = byId('bannerOverlay');
+    if (overlay) {
+      if (p.overlay && p.overlay.css) {
+        overlay.style.cssText = 'position:absolute;left:' + (p.overlay.x || 0) + 'px;top:' +
+          (p.overlay.y || 0) + 'px;width:' + p.overlay.w + 'px;height:' + p.overlay.h +
+          'px;opacity:' + (p.overlay.opacity == null ? 1 : p.overlay.opacity) +
+          ';background:' + p.overlay.css + ';';
+      } else {
+        overlay.style.cssText = 'display:none;';
+      }
+    }
+
+    var icon = $('.banner__icon');
+    if (icon) {
+      if (p.icon) {
+        icon.src = p.icon;
+        icon.style.cssText = 'position:absolute;left:' + p.icon_x + 'px;top:' + p.icon_y +
+          'px;width:' + p.icon_w + 'px;height:' + p.icon_h + 'px;';
+        icon.style.display = '';
+      } else {
+        icon.style.display = 'none';
+      }
+    }
+
+    var title = $('.banner__title');
+    if (title) title.textContent = p.title || '';
+
+    var sub = $('.banner__sub');
+    if (sub) {
+      sub.textContent = (p.sub || '').replace(/\u2028/g, '\n');
+      /* 行高按頁還原：多數頁 19/32，但 1080-282 與 809-197 是 19/28.5。
+         差 3.5px 多行就整段累積位移（第 5 行差 16px）。 */
+      sub.style.lineHeight = p.subLh ? (p.subLh + 'px') : '';
+    }
+  };
+
+  /* app.js 的 init() 會讀 .banner__sub 當「顏色系統副標題原文」。
+     本檔會把它改掉，所以先留一份原始字串給 app.js 用，免得起手就抓錯。 */
+  (function snapshotStatic() {
+    var sub = $('.banner__sub');
+    var title = $('.banner__title');
+    window.CNEO_BANNER_STATIC = {
+      title: title ? title.textContent : '',
+      sub: sub ? sub.textContent : ''
+    };
+  })();
+
+  /* ---------------------------------- 開機即套用 ---------------------------------- */
+  var hash = location.hash || '';
+  var m = /^#\/([\w-]+)/.exec(hash);
+  var route = m ? m[1] : (window.CNEO_BANNER_DEFAULT || '');
+
+  /* 顏色系統（color）刻意不走這條路：它的 banner 由 index.html 靜態提供、
+     由 app.js 的 color 分支（手寫版，已逐像素校對）維護，這裡動它只會引入漂移。 */
+  if (route && route !== 'color') {
+    var table = window.CNEO_BANNER || {};
+    var p = table[route];
+    /* 表裡沒有的路由（例如附錄幀 1377-1762 / 2433-9043 這種整幀照稿渲染的頁）
+       一律不動：它們由 app.js 決定隱藏 banner，這裡猜錯反而更糟。 */
+    if (p) {
+      if (p.bare) {
+        var b = byId('banner');
+        if (b) b.style.display = 'none';
+      } else {
+        window.CNEO_BANNER_APPLY_STATIC(p, !!(p.video && !reduceMotion()));
+      }
+    }
+  }
+})();
+</script>
+<!-- BANNER-BOOT:END -->
 
   <div class="layout">
 

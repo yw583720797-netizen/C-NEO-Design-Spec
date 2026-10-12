@@ -643,3 +643,54 @@
     （`"/_qa/xxx.png"` → `"/deliverables/xxx.png"`，帶結尾引號防誤傷），
     **不要 `json.load` 再 `json.dump` 重寫**（會改排版）；改前先備份 `.bak-<日期>`。
     此後 `_qa/` 只留工具讀寫固定路徑的三樣（88③），**新交付物一律直接寫 `deliverables/`**。
+
+90. **外殼 banner 的資料必須「內聯」在 index.html，並且早於首次繪製套用。**
+    用戶回報「切換頁面時總會先加載不對的 banner」——複現後是**兩個獨立成因**：
+    ① `index.html` 的 banner 靜態寫死成「顏色系統」那份（`banner-bg.png` / `banner-icon.png`
+    / title / sub），而 `_nav.js` 的 `default` 其實是 **2597-9011 總覽** —— 靜態 HTML 連預設頁
+    都對不上。任何硬加載（刷新／直開分享連結／首次進入）第一幀畫的都是它，冷緩存＋慢網
+    實測 **≈1.4 s** 才被換掉。
+    ② `render()` 的產物頁分支只把 `#content` 換成「正在載入…」，**完全不碰 banner**，
+    要等 `loadPage()` 的異步回調才 `applyBanner()`；慢網實測錯 banner 可見 **523 ms**。
+    而且四個元素還不同時到位（標題同步設、底圖/圖標要 fetch+decode，晚 7~19 ms）。
+    **解法**：`tools/build_banner_table.py` 把 33 頁的 banner 欄位（約 25 KB，剔掉整頁 body）
+    抽出來，與 `tools/banner_boot.js` 的邏輯一起寫進 `site/index.html` 的
+    `<!-- BANNER-BOOT:BEGIN -->` 區塊；`render()` 換路由時也先同步 `applyBanner(表裡的資料)`。
+    **必須內聯，不能用 `<script src>`** —— 這是本輪最關鍵的一條：外部腳本要等一個 RTT，
+    等待期間主線程空出來，瀏覽器就會把靜態那份畫出來。實測外部版**首幀仍是 «颜色系统»**
+    （t=34ms），t=37ms 才換成 «框架»；改成內聯後首幀直接是 «框架»。
+    兩個配套約定：**靜態層只有一份實現**（`CNEO_BANNER_APPLY_STATIC`，app.js 的
+    `applyBanner()` 只負責 `<video>` 與 `has-motion`，別再抄一遍那段 DOM 設置）；
+    **color 路由刻意不進表**（它的 banner 由靜態 + `render()` 的 color 手寫分支維護，
+    已逐像素校對，進表只會引入漂移，所以 boot 時 `route === 'color'` 直接 return）。
+    驗收口徑：`tools/_probe/banner_firstpaint.mjs`（A 無節流 / C 有視頻 / E 冷緩存＋節流 /
+    F 空 hash / G color）+ `tools/_probe/banner_swap.mjs`（換頁），看「**觀察窗內尚未完全正確
+    的樣本數**」而不是「第一條正確樣本出現在第幾毫秒」（後者含 CDP 往返，會被誤讀成有窗口）。
+    本輪結果：5 個首幀場景**全部 0 錯幀**；換頁 5 個場景**四個元素同一時刻就緒**（無中間態）。
+
+91. **線上素材一律無損 WebP；判據是「逐像素相同」，不是「PSNR 夠高」。**
+    `tools/prep_miaoda_assets.py` 原本把 PNG 轉 WebP **q82**，155 MB → 22.4 MB（13%）。
+    2026-10-12 回報「圖片壓得太厲害、有點糊」。實測（`tools/img_quality_probe.py`，
+    **PSNR 只算可見像素**，見下面的坑）：
+    ```
+                 體積佔原 PNG     PSNR（可見像素）
+      q82            13.4%        34.5 ~ 46.1 dB   ← 筆畫邊緣出現斑點狀髒化，中文小字最明顯
+      q95            25.6%        35.3 ~ 52.5 dB
+      無損           57.7%        ∞（逐像素相同）
+    ```
+    關鍵事實：**無損 WebP 反而比原 PNG 小 42%**（507 張 fig 圖 150.3 MB → 86.3 MB）——
+    這些是線條/純色為主的 UI 圖，PNG 的 zlib 對它們本來就不划算。全站 525 個素材只有
+    1 個（`banner-motion-poster.jpg`，照片類）無損後變大，**逐圖回退保留原檔**即可。
+    配額從來不是約束：平台應用存儲 **700 GiB**，q82 時代用不到 30 MB，換無損後約 89 MB
+    —— 仍只佔 0.012%。**這裡不值得用畫質換體積。**
+    三個坑：① **PSNR 必須只算 alpha>0 的像素** —— RGBA 圖裡 alpha=0 的隱藏 RGB 在 WebP
+    編碼時可能被清零，混進 PSNR 會把無損算成「34 dB」，甚至**假象出「q82 比無損還接近原圖」**；
+    WebP 無損要傳 `exact=True` 才連隱藏 RGB 一起保留。
+    ② 舊版回退條件是 `size >= size_in and size_in < 40000`，**40 KB 以上的圖壓完更大也照用** ——
+    `if6339419793f.png`（251 KB 的中文表格圖）被換成 286 KB 的有損 WebP，**更大且更糊**，
+    而它無損只要 79 KB。現在的回退是無條件的。
+    ③ 改壓縮模式後**必須讓續跑失效**：舊產物在 `_miaoda/upload/` 裡、mtime 比源檔新，
+    按續跑規則會被當成「已是最新」直接沿用，靜默地不生效。本版把模式指紋寫進
+    `_miaoda/upload/_mode.json`，指紋一變就自動全部重轉。
+    驗收：`tools/img_quality_probe.py`（質量階梯）＋ `tools/img_recompress_plan.py`（全量定價）
+    ＋ 產物與源檔的**逐像素比對**（本輪抽 13 張，最大通道差全為 0）。
