@@ -18,8 +18,8 @@
 | 上傳集 | `_miaoda/upload/`（PNG/JPG → **無損 WebP**，2026-10-12 起；舊版是有損 q82，見硬約定 91） |
 | 映射 | `site/assets/js/img-map.js`（自動生成，勿手改） |
 | 首次發布 | 2026-10-08，commit `0eac4f4`，536 個檔 / 26.9MB 存儲 |
-| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`）→ `488e4cd` **重建發布**（release `7694561606982503626`，2026-10-09 15:31，為排查線上報錯而重發，內容相同）→ `a85b6e3`（外殼 banner 早於首次繪製套用，消掉首幀/切頁的錯 banner；素材改**無損** WebP。release `7695583953054649539`，2026-10-12 09:19） |
-| 最近發布 | 2026-10-12 09:19 `a85b6e3`，release `7695583953054649539`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD。本次同時換掉了全部 530 個素材 object（`img-map.js` 裡 1059 條映射的 object id **更換率 100%**，指向的正是逐像素等於原圖的無損 WebP）。 |
+| 發布歷史 | `0eac4f4` → `633531f`（display 字體子集化）→ `4088803`（列表渲染＋全角標點修復，release `7694192572545830180`）→ `6dda324`（導航樹線連續＋卡面 inset 描邊、banner 行高按頁、pageBg、34 畫板重編譯，release `7694471495191710949`）→ `488e4cd`（新增切換帳號界面：頂欄下拉面板 + `#/account` 獨立頁，release `7694559050600074439`）→ `488e4cd` **重建發布**（release `7694561606982503626`，2026-10-09 15:31，為排查線上報錯而重發，內容相同）→ `a85b6e3`（外殼 banner 早於首次繪製套用，消掉首幀/切頁的錯 banner；素材改**無損** WebP。release `7695583953054649539`，2026-10-12 09:19）→ `03476f2`（側欄子項高亮索引的時序修復，release `7695611429655121113`，2026-10-12 11:05） |
+| 最近發布 | 2026-10-12 11:05 `03476f2`，release `7695611429655121113`，status=finished、`error_logs=[]`、`commit_id`＝本地 HEAD。本次只動了一個檔 `assets/js/app.js`（12 insertions / 7 deletions），素材與 `img-map.js` **未變**（故跳過上傳與重建映射，只跑了 `check_miaoda_map.py` 複核：494/494、22/22、`@font-face` 8/8）。線上地址仍 302 跳登錄 —— 可見範圍未變，屬預期。 |
 
 ## 為什麼素材不進倉庫
 
@@ -270,6 +270,29 @@ lark-cli apps +release-create --app-id app_17fmyhepege --as user --format json
 lark-cli apps +release-get --app-id app_17fmyhepege --release-id <id> --as user --format json
 #   核對三條：status=finished / error_logs=[] / commit_id == 本地 HEAD
 ```
+
+### 只改代碼、沒碰素材的短流程（2026-10-12 定版）
+
+改了 `app.js` / `css` / `index.html` 而**沒換圖也沒換字體**時，第 1、2 步全跳過
+（素材 object 沒變，`img-map.js` 也不會變），只跑：
+
+```bash
+python tools/check_miaoda_map.py                 # 發布前的門（本輪 494/494、22/22、@font-face 8/8）
+diff -rq site/assets/css   _miaoda/repo/assets/css     # 先看清到底差異在哪，別盲推
+diff -rq site/assets/js    _miaoda/repo/assets/js
+diff -rq site/assets/pages _miaoda/repo/assets/pages
+diff -q  site/index.html   _miaoda/repo/index.html
+for d in css js pages; do cp -r "site/assets/$d/." "_miaoda/repo/assets/$d/"; done
+cp site/index.html _miaoda/repo/index.html
+cd _miaoda/repo && git add -A && git commit -F <訊息檔> \
+  && git push origin refs/heads/sprint/default:refs/heads/sprint/default
+cd - && lark-cli apps +release-create --app-id app_17fmyhepege --as user --format json
+lark-cli apps +release-get --app-id app_17fmyhepege --release-id <id> --as user --format json
+```
+
+`+release-create` 先回 `status: "publishing"`，要再 `+release-get` 輪詢到 `finished`
+（本輪約 6~12 s）。**commit 訊息用 `-F <檔>`**：bash 裡 `-m $'...'` 之外的寫法容易把
+`@`、`#` 之類吃進去（08 那次踩過）。
 
 **`_urls.tsv` 只有 `--out` 指到它時才會被整檔覆寫** —— 增量上傳務必先
 `cp _urls.tsv _urls_prev.tsv`，跑完再合併（同 key 以新為準、廢棄的字體檔要**主動刪條目**）。
