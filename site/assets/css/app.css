@@ -189,6 +189,24 @@ img { display: block; max-width: 100%; }
   color: var(--c-ink-1);
   white-space: pre-line;
 }
+/* 換頁時 banner 的浮現（由 app.js 的 flashBanner() 掛 .is-swap，460ms 後自動拿掉）。
+   只作用於「換到另一頁」的那一刻：首屏不播（標題沒變＝不加 class）、reduced-motion 不播。
+   刻意**不讓底圖參與** —— .banner 的底色是白的，底圖一淡入就會先白一下；
+   底圖保持乾淨的一幀切換，過渡交給文字與圖標承擔。 */
+@keyframes bannerSwapIn {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.banner.is-swap .banner__title,
+.banner.is-swap .banner__sub,
+.banner.is-swap .banner__icon {
+  animation: bannerSwapIn 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner.is-swap .banner__title,
+  .banner.is-swap .banner__sub,
+  .banner.is-swap .banner__icon { animation: none; }
+}
 
 /* ==========================================================================
    三、版面骨架

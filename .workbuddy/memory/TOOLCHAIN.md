@@ -406,6 +406,8 @@ deliverables/            # git 追蹤 —— 歷次調查裡 present_files 交�
 | `tools/banner_boot.js` | **建置輸入**（不是站點運行時檔）：boot 邏輯模板（含 `CNEO_BANNER_APPLY_STATIC`）+ 兩個佔位符，由上面那支讀取並替換。 |
 | `tools/_probe/banner_firstpaint.mjs` | 首幀 banner 逐幀採樣（`Page.addScriptToEvaluateOnNewDocument` 注入，早於任何頁面腳本）。場景：A 無節流 / C 有視頻 / E 冷緩存＋節流 400ms·120KB/s / F 空 hash（預設頁）/ G color / D 禁 JS 對照。看「**錯 banner 可見窗口**」這一行。 |
 | `tools/_probe/banner_swap.mjs` | 換路由時的 banner 時序：逐元素（標題/底圖/圖標/視頻/內容）就緒時刻。判據是「**尚未完全正確的樣本數**」＋「四個元素是否同一時刻就緒」。 |
+| `tools/_probe/banner_glitch.mjs` | **換頁「視覺中間態」探針**（流暢度問題）。逐 8ms 採樣 `has-motion` / 底圖 `display` / `video.readyState` / **是否真有畫面**，判據是「**has-motion 開著但影片無畫面的樣本數**」（＝露白條數）。三種場景（冷啟動直開有視頻頁 / 無視頻→有視頻 / 有視頻→無視頻）。`--shots` 逐幀截 banner 區域存 jpg（給交付圖用）。⚠ **不要開 reduced-motion**（那會讓 `useVideo` 永遠 false，視頻路徑整條測不到）；⚠ **不要用整站限速**放大窗口（index.html 會被拖死，採樣全是 `«null»`）。 |
+| `tools/banner_swap_evidence.py` | **交付圖**：讀 `_qa/banner_shots/` 的逐幀 jpg，出「切頁過渡逐幀膠片條＋標題行放大」與「露白窗口修復前後時序對比」兩張。 |
 | `tools/img_quality_probe.py` | PNG→WebP 各檔位的體積/PSNR 階梯 + 全站圖片的**顯示倍率**盤點。`--usage` 只跑倍率。**PSNR 只算可見像素**（見硬約定 91 的坑①）。 |
 | `tools/img_recompress_plan.py` | 全量算「每張原檔 vs 無損 WebP」的體積，`_miaoda/img_plan.json` + 分目錄匯總；用來給重壓方案定價（並找出「壓完反而更大」的少數）。 |
 | `tools/check_asset_lossless.py` | **素材有沒有被二次壓縮的逐像素判據**：讀 `_miaoda/upload/_list.tsv` 的映射，解碼上傳集的 WebP 與 `site/assets/` 原檔逐像素比。口徑是**最大通道差必須為 0**（不設 PSNR 門檻）。同時驗「上傳集有沒有漏／多」。 |
@@ -418,6 +420,8 @@ python tools/build_banner_table.py --check          # 提交前確認 boot 區�
 # 起 http server + 無頭 Chrome(唯一 --user-data-dir) 後：
 node tools/_probe/banner_firstpaint.mjs http://127.0.0.1:8801/index.html <outDir> <cdpPort>
 node tools/_probe/banner_swap.mjs       http://127.0.0.1:8804/index.html <outDir> <cdpPort>
+node tools/_probe/banner_glitch.mjs     http://127.0.0.1:8806/index.html <outDir> <cdpPort> [--shots]
+python tools/banner_swap_evidence.py    # 交付圖（讀 _qa/banner_shots/shot_swap_to_video）
 
 # 素材畫質：定價 → 重壓 → 逐像素驗收
 python tools/img_quality_probe.py                   # 質量階梯 + 顯示倍率

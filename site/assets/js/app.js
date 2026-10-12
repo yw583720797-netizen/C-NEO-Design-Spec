@@ -670,8 +670,62 @@
      注意 `error` 事件不冒泡，所以監聽要掛在 video 上（見 init）。 */
   function videoFailed() {
     var b = $('#banner'), v = $('#bannerMotion');
+    clearMotionArm();
     if (b) b.classList.remove('has-motion');
     if (v) v.style.display = 'none';
+  }
+
+  /* ==================== 動效層的掛載時機（2026-10-12） ==================== */
+  /* `.banner.has-motion` 會把 `.banner__bg` 設成 display:none，而 `<video>` 此時
+     未必已有一幀（readyState<2）→ `.banner` 就露出自己的白底 `var(--c-white)`，
+     整個 banner 閃白一下。用 tools/_probe/banner_glitch.mjs 量到的窗口：
+       · 從無動效頁切到有動效頁：11~30ms；· 冷啟動直開有動效頁：約 42ms
+     —— 這還是**本機**（影片 93KB 走 localhost）；線上要再加上下載時間。
+     修法：等 `loadeddata`（已有第一幀）再掛 class，等待期間畫面停在該頁的靜態底圖。
+     12 個有動效的頁面**共用同一張** `i4e9c36…` 底圖，與影片同源，接上去看不出來。
+     350ms 兜底：網路太慢也不要一直卡在底圖（寧可閃一下，也不要 banner 一直不動）。 */
+  var motionTimer = 0, motionListener = null;
+  function clearMotionArm() {
+    if (motionTimer) { clearTimeout(motionTimer); motionTimer = 0; }
+    if (motionListener) {
+      var v = $('#bannerMotion');
+      if (v) v.removeEventListener('loadeddata', motionListener);
+      motionListener = null;
+    }
+  }
+  function armMotion(banner, video) {
+    clearMotionArm();
+    var armed = false;
+    function arm() {
+      if (armed) return;
+      armed = true;
+      clearMotionArm();
+      banner.classList.add('has-motion');
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function () { videoFailed(); });
+    }
+    /* 已經有一幀（播過／切回來）就直接切，不必多等一個事件循環 */
+    if (video.readyState >= 2) { arm(); return; }
+    motionListener = arm;
+    video.addEventListener('loadeddata', arm);
+    motionTimer = setTimeout(arm, 350);
+  }
+
+  /* ==================== 換頁時的 banner 浮現（2026-10-12） ==================== */
+  /* 原本 banner 切換是**硬切**：`<img>.src` 一換、`textContent` 一改，畫面整塊跳過去。
+     這裡給標題 / 副標題 / 圖標一段 0.34s 的浮現（不透明 + 7px 上浮）。
+     刻意**不讓底圖參與**：`.banner` 的底色是白的，底圖一淡入就會先白一下。
+     觸發條件是「標題真的變了」—— 首屏（banner-early.js 已在腳本執行時同步套好）
+     與同一頁重複套用都是 no-op；reduced-motion 下整段跳過，QA 的像素口徑不變。 */
+  var swapTimer = 0;
+  function flashBanner() {
+    var b = $('#banner');
+    if (!b || reduceMotion()) return;
+    b.classList.remove('is-swap');
+    void b.offsetWidth;                 /* 強制 reflow：連續切兩頁也能重播 */
+    b.classList.add('is-swap');
+    if (swapTimer) clearTimeout(swapTimer);
+    swapTimer = setTimeout(function () { b.classList.remove('is-swap'); swapTimer = 0; }, 460);
   }
 
   /* 依 banner 資料更新外殼。
@@ -683,6 +737,9 @@
   function applyBanner(p) {
     var banner = $('#banner');
     var video = $('#bannerMotion');
+    /* 記下套用前的標題，用來判斷「這次是真的換頁了」還是「冪等重套」（見 flashBanner） */
+    var titleEl = $('.banner__title');
+    var prevTitle = titleEl ? titleEl.textContent : '';
 
     /* 稿中這層「視頻」＝動圖。有動效素材的頁面直接播真影片（bg＋動效層已合成在片內），
        沒有動效素材的頁面維持稿件原樣的靜態圖層。 */
@@ -699,16 +756,18 @@
           try { video.load(); } catch (e) { /* 檔案缺失時下面會回退到靜態圖層 */ }
         }
         video.style.display = '';
-        /* 先掛上動效層（免得切頁時閃一下靜態底圖），放不出來再撤掉 */
-        banner.classList.add('has-motion');
-        var pr = video.play();
-        if (pr && pr.catch) pr.catch(function () { videoFailed(); });
+        /* 動效層**等第一幀解出來再掛**（見 armMotion）—— 直接 add('has-motion')
+           會讓底圖先被藏掉、影片又還沒畫面，banner 閃白一下。放不出來再撤掉。 */
+        armMotion(banner, video);
       } else {
+        clearMotionArm();
         try { video.pause(); } catch (e) { /* 未載入時忽略 */ }
         video.style.display = 'none';
         banner.classList.remove('has-motion');
       }
     }
+
+    if (titleEl && titleEl.textContent !== prevTitle) flashBanner();
   }
 
   function renderCompiled(tag) {
@@ -901,6 +960,7 @@
         ic.style.display = '';
       }
       $('#banner').style.display = '';
+      var colorPrevTitle = $('.banner__title').textContent;
       $('.banner__title').textContent = D.copy.title;
       $('.banner__sub').textContent = (D.copy.bannerSub || origSub);
       $('#content').className = 'content';
@@ -908,6 +968,8 @@
       buildSpy('color');
       settleSpy();
       consumeDeepSub();
+      /* 顏色系統走手寫分支（不經 applyBanner），過渡要自己補上 */
+      if ($('.banner__title').textContent !== colorPrevTitle) flashBanner();
     } else if (navItemOf(route) || isAway(route)) {
       /* 先把 banner 同步切到目標頁。頁面內容 JS（含整頁 body、幾十~幾百 KB）是
          異步載入的，若等 renderCompiled 的回調才 applyBanner，這段等待期屏幕上

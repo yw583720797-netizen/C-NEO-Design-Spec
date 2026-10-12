@@ -754,3 +754,31 @@
     修法：把作廢移到 `renderCompiled()` **之前**。異步路徑時間線不變（回調本來就晚於作廢），
     所以站點像素零變化（`qa_all` 复核）。**推廣**：凡「異步回調裡重建、調用點之後清理」
     的寫法，都要先問一句「這個回調在同一次會話裡會不會變成同步的」。
+
+94. **banner 換頁的「不流暢」是兩個獨立缺陷，都不是「慢」（2026-10-12 修）**。
+    用戶回報「banner 怎麼還是切換不流暢」。先量再說：本機切頁 banner **8.5ms 就全部就緒**
+    （標題 / 底圖 / 圖標 / 內容），這速度不可能被感知為不流暢 —— 所以問題不在時延。
+    拆出兩個**互相獨立**的成因：
+    ① **露白**：`applyBanner()` 一進來就 `banner.classList.add('has-motion')`，
+       而 CSS 有 `.banner.has-motion .banner__bg { display: none }` → 底圖**立刻**被藏；
+       可 `<video>` 此刻還沒有一幀（`readyState=0`）→ `.banner` 露出自己的
+       `background: var(--c-white)`，**整塊 banner 閃白**。
+       本機量到 11~30ms、冷啟動直開約 42ms；線上要再加上影片下載時間（webm 93KB）。
+       **修法：等 `loadeddata` 再掛 class**（`armMotion()`，350ms 兜底別卡死）——
+       12 個有動效的頁面**共用同一張底圖 `i4e9c36…`**，與合成影片的底同源，
+       頂著完全看不出來。離開時要 `clearMotionArm()` 清掉 timer 與 listener。
+    ② **硬切**：`bg.src` / `icon.src` / `title.textContent` 都是直接賦值，零過渡。
+       **修法：`flashBanner()`** —— 標題 / 副標題 / 圖標 0.34s 上浮 7px + 淡入。
+       **底圖刻意不參與**：`.banner` 底色是白的，底圖一淡入就會先白一下（＝製造一個新的露白）。
+    觸發判據是「**標題真的變了**」—— 首屏（`banner-early.js` 已在腳本執行時同步套好）
+    與同頁重複套用都是 no-op；`prefers-reduced-motion` 下整段跳過 ⇒ QA 的像素口徑不變
+    （`flashBanner()` 的 CSS 動畫另有一道 `@media (prefers-reduced-motion: reduce){animation:none}` 兜底）。
+    `render()` 的 **color 手寫分支不走 `applyBanner()`**，過渡要自己補（記 `colorPrevTitle` 比對）。
+    量測工具：`tools/_probe/banner_glitch.mjs` —— 逐 8ms 採樣 `has-motion` / 底圖 `display` /
+    `video.readyState` / **是否真有畫面**（`readyState>=2 && videoWidth>0`），判據是
+    「**has-motion 開著但影片無畫面的樣本數**」（＝露白條數），修前 2~3 條、修後三種場景皆 0。
+    ⚠ 探針裡**不要開 reduced-motion**：那會讓 `useVideo` 永遠是 false，視頻路徑整條測不到。
+    ⚠ 別用「整站限速」放大窗口（`emulateNetworkConditions` 會把 index.html 都拖死，
+    採樣全是 `«null»`）；要放大就只延遲影片請求。
+    交付圖：`tools/banner_swap_evidence.py` → `deliverables/banner換頁過渡_逐幀.png`、
+    `banner切視頻頁_露白修復.png`。
