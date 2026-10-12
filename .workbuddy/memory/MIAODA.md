@@ -325,3 +325,47 @@ python tools/check_miaoda_map.py      # 覆蓋 494/494、遠端 22/22、@font-fa
 需要**應用身份**，無 cookie 只會拿到 4 KB 的飛書登錄頁（四條 URL 全是 4 KB 且 md5 各不相同，
 很容易誤判成「內容不一致」）。可靠辦法是比對 `img-map.js` **前後版本的 object id 更換率** ——
 重傳必然產生新 id，100% 更換、且新 object 已逐像素驗過等於原檔，即可斷定線上生效。
+
+## 兜底路線：離線單文件版（2026-10-12）
+
+**存在的理由**：線上地址要**登錄**才打得開（`k_ec_000015` 那條線的結論），而「可見範圍」
+CLI 改不了（40002），只能等使用者在後台點。在那之前，對外分享走這條：
+**一個 HTML、零外部依賴、雙擊即開、可直接發給別人**。
+
+⚠️ **這條路線與妙搭的「不許 base64 內聯」規則不衝突，因為它根本不進妙搭倉庫。**
+`dist/` 已在 `.gitignore` 裡，**永遠不要**把它或任何 base64 版塞進 `_miaoda/repo/`
+（那會違平台規則，且 122 MB 的單檔會把 clone/push 拖死）。
+
+```bash
+# 產物：dist/C-NEO-Design-Spec.html（2× 無損，122.2 MB）
+python tools/build_bundle.py                      # 默認 2× 無損；掃引用 → 並行編碼 → 組裝
+python tools/build_bundle.py --scale 1 --quality q90 --out dist/x.html   # 要小就降到 1× q90（40 MB）
+
+# 驗收三件套（缺一不可）
+python tools/bundle_check.py dist/C-NEO-Design-Spec.html            # 靜態體檢（10 項）
+node tools/_probe/bundle_check.mjs file:///.../dist/C-NEO-Design-Spec.html _qa/bundle 9333   # 35 條路由逐條回歸
+node tools/_probe/bundle_shot.mjs  file:///.../dist/C-NEO-Design-Spec.html _qa/bundle 9334   # 截圖為證
+python tools/bundle_evidence.py                    # 與站點並排 + 差異熱力圖（交付圖）
+```
+
+**五檔定價**（被引用圖片原檔 145.9 MB；工具 `tools/bundle_size_probe.py` 全量重算）：
+
+| 檔位 | 圖片 WebP | 單文件 |
+|---|---|---|
+| **2× 無損（交付）** | **83.8 MB** | **122 MB** |
+| 2× q95 | 35.8 MB | 52 MB |
+| 2× q90 | 26.9 MB | 40 MB |
+| 1× 無損 | 37.2 MB | 54 MB |
+| 1× q95 | 15.5 MB | 25 MB |
+
+**為什麼取 2× 無損**：站點源圖全是 2× 超採樣（顯示寬 ÷ 源像素寬中位數 0.50×，全站無一張被拉大），
+2× 屏正好 1:1 用上源像素；降到 1× 在 HiDPI 上會軟。而本項目的既有結論是
+**「這條線上不該用畫質換體積」**（硬約定 91）—— 單文件是唯一真正在乎體積的場景，
+但 122 MB 在微信/郵件裡仍可傳，就沒必要犧牲畫質。
+
+**六個坑**（全部踩過）見**硬約定 92**；本次順帶修掉的站點自身 bug（`renderCompiled()` 回調
+在資料已緩存時是同步的）見**硬約定 93**。
+
+**驗收結論（本輪）**：靜態 10 項全 OK、35/35 路由零報錯、非內聯圖片 0、
+首屏 5 場景錯幀 0、與站點原版 4 路由像素 **MAE ≤ 0.096**。
+

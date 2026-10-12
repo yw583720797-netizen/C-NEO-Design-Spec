@@ -14,6 +14,10 @@
 *.token
 *credential*
 
+# --- 離線單文件打包產物 ---------------------------------------------------
+# tools/build_bundle.py -> dist/。幾十 MB 的 base64，可由 site/ 一鍵重生成。
+dist/
+
 # --- 由 Figma API 重新導出 -------------------------------------------------
 # tools/export_images.py  -> site/assets/fig/
 # tools/fetch_frames.py   -> .figma/raw/frames/

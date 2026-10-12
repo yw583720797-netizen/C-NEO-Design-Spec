@@ -920,6 +920,15 @@
         if (early.bare) $('#banner').style.display = 'none';
         else applyBanner(early);
       }
+      /* 作廢上一頁的滾動索引。**必須在 renderCompiled 之前**：
+         renderCompiled 的回調建索引並上色，而這個回調**不保證是異步的** ——
+         頁面資料已在 window.CNEO_PAGES 裡（同一次會話裡回頭訪問同一頁）時，
+         loadPage 直接同步回調。順序若寫成「回調先建、之後再作廢」，
+         後面的作廢會把剛建好的索引清掉：側欄子項高亮沒了、keepNavVisible
+         也不會把選中項帶回視野（實測單文件打包版每次都復現）。 */
+      spy.secs = [];
+      spy.active = -1;
+      spy.tag = route;
       $('#content').className = 'content content--page';
       $('#content').innerHTML = '<div class="page-loading">正在載入「' +
         ((navItemOf(route) || {}).title || route) + '」…</div>';
@@ -937,6 +946,9 @@
       spy.active = -1;
       spy.tag = route;
     } else {
+      spy.secs = [];
+      spy.active = -1;
+      spy.tag = route;
       $('#banner').style.display = 'none';
       $('#content').className = 'content';
       $('#content').innerHTML = buildPlaceholder(route, null);
@@ -950,13 +962,6 @@
     paintNav($('#navSearch').value || '');
     /* 沒有子項的頁面不會有人來認領待定位的小節，清掉免得留給下一頁 */
     if (!item || !(item.children || []).length) pendingSub = null;
-    if (route !== 'color') {
-      /* 產物是異步載入的，索引在 renderCompiled 的回調裡重建；
-         這裡先把舊索引作廢，免得上頁的節點還被拿去判定 */
-      spy.secs = [];
-      spy.active = -1;
-      spy.tag = route;
-    }
     window.scrollTo(0, 0);
     syncSpy();
   }

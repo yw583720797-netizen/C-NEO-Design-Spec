@@ -427,3 +427,32 @@ python tools/prep_miaoda_assets.py                  # 重建上傳集（模式�
 **顯示倍率的口徑**：本輪量到全站 445 張被引用圖片的「顯示寬 ÷ 源像素寬」中位數 **0.50×**
 ——即**源圖全是 2× 超採樣，沒有一張被拉大**。所以「糊」不是分辨率不足，而是編碼質量；
 也**不要**為了省體積去降採樣（2× 屏正好 1:1 用上源像素）。
+
+## 離線單文件打包（2026-10-12 新增）
+
+背景與定價見 **MIAODA.md「兜底路線：離線單文件版」**，六個坑見**硬約定 92**。
+
+| 工具 | 用途 |
+|---|---|
+| `tools/build_bundle.py` | **構建器**。掃 `site/` 的引用 → 並行編碼成 `data:` URI → 組裝單檔 HTML。`--scale`（1/2）`--quality`（無損 / q95 / q90…）`--jobs` `--out` `--no-video`。內含兩處**構建期斷言**（佔位符必須只出現一次；`node --check` 逐段驗 JS），斷言失敗直接 `sys.exit` 不產出。 |
+| `tools/bundle_mapper.js` | **構建輸入**（不是站點運行時檔）：`window.CNEO_ASSET(path)` 的運行時映射器 + `MutationObserver` 兜底改寫 `src/poster/inline-style`。三張表的佔位符**只在三行 `var` 上各出現一次**（註釋裡寫字面量會讓替換把它們也灌滿 base64）。 |
+| `tools/bundle_check.py` | **靜態體檢**（不開瀏覽器）：骨架無 `src/href="assets/…"`、無外部 `http(s)`、無 `<link>`、無 U+FFFD、`<style>` ≥ 2、頁面預載 ≥ 34、有 URI 池。退出碼 0/1/2。正則帶 `(?<![\w-])` 前綴，否則會命中自己寫的 `data-src="assets/css/…"`。 |
+| `tools/bundle_size_probe.py` | **定價**：掃引用集 → 量 6 個檔位的「圖片 WebP / 單文件」體積。拿不準就選檔位、或改完壓縮模式後重跑。 |
+| `tools/_probe/bundle_check.mjs` | **逐路由無頭回歸**。路由表以 `window.CNEO_NAV` 為準（32 項）＋ `away` 2 ＋ `account` 1 ＝ 35；逐條統計 `banner / loading / contentLen / imgs / notInlined / emptySrc / errN`，抓 `Runtime.exceptionThrown` ＋ `Log.entryAdded(error)`。輸出 `bundle_check.json`。 |
+| `tools/_probe/bundle_shot.mjs` | **截圖為證**：`file://` → `bundle_<route>.png`，`http(s)://` → `site_<route>.png`。全程 reduce-motion 凍結動畫。 |
+| `tools/bundle_evidence.py` | **交付圖**：讀 `_qa/bundle/{bundle,site}_<route>.png`，出「並排 + 差異熱力圖（×12）」與「規格＋驗收」兩張。 |
+
+```bash
+python tools/build_bundle.py
+python tools/bundle_check.py dist/C-NEO-Design-Spec.html
+node tools/_probe/bundle_check.mjs <file://或http://> _qa/bundle 9333
+node tools/_probe/bundle_shot.mjs  <file://或http://> _qa/bundle 9334
+python tools/bundle_evidence.py            # 默認讀 _qa/bundle
+```
+
+**兩個相鄰 Chrome 要各起獨立 profile/port**：探針跑完會把瀏覽器實例帶走，
+同一條命令裡連跑兩個探針必報 `CDP port not ready` —— 分兩條命令、各起一次。
+
+**截圖比對的前提是「同一輪」**：`bundle_shot.mjs` 必須在同一命令輪內先後截兩邊，
+否則兩張圖來自不同輪次，MAE 會混進噪聲。`bundle_evidence.py` 已加尺寸一致性斷言。
+

@@ -694,3 +694,63 @@
     `_miaoda/upload/_mode.json`，指紋一變就自動全部重轉。
     驗收：`tools/img_quality_probe.py`（質量階梯）＋ `tools/img_recompress_plan.py`（全量定價）
     ＋ 產物與源檔的**逐像素比對**（本輪抽 13 張，最大通道差全為 0）。
+
+92. **「發給別人、對方雙擊就能看」＝ 離線單文件 `tools/build_bundle.py`，不是妙搭。**
+    妙搭那條線要登錄態（可見範圍 CLI 改不了，回 40002，見「已知邊界」），所以對外分發走
+    這條：`dist/C-NEO-Design-Spec.html`，**零外部依賴**，`file://` 直接開。
+    站點是 hash 路由 SPA 且**零 fetch/XHR**（頁面數據走 `<script src>` 注入），所以單文件化
+    ＝把 css / js / pages / fonts / 圖片 / 影片全部內聯，**不需要改一行運行時邏輯**。
+    體積開關只有兩個（`tools/bundle_size_probe.py` 定價，被引用圖片原檔 145.9 MB）：
+
+    ```
+                        圖片 WebP      單文件
+      2x 無損             83.8 MB     122 MB   ← 現在交付的口徑
+      2x q95              35.8 MB      52 MB
+      2x q90              26.9 MB      40 MB
+      1x 無損             37.2 MB      54 MB
+      1x q95              15.5 MB      25 MB
+    ```
+    **原圖是 2× 超採樣**（顯示寬 ÷ 源像素寬中位數 0.50×，全站沒有一張被拉大），所以
+    「降到 1×」是一條有效路線；但領導剛說糊，1× 在 HiDPI 屏上會軟，預設取 2× 無損。
+
+    六個踩過的坑（都有斷言/工具兜底）：
+    ① **映射表必須是「URI 池 + 下標表」**。最初寫成 EXACT / STEM 兩張**各存一份 data URI**
+       的映射表，同一張圖的 base64 存了兩份，19.4 MB 的表變 38.8 MB（122 MB 版會變 ~220 MB）。
+    ② **模板裡要被替換的占位符只允許出現一次**。`bundle_mapper.js` 的**註解**裡也寫了
+       `__EXACT__`/`__STEM__` 字面量 → 替換時連註解一起灌滿 base64，實測 4 份、77 MB。
+       構建腳本現在對每個占位符都斷言 `count == 1`。
+    ③ **行內 `style` 的 `url(...)` 必須在建置期就地換掉**，不能只靠運行時觀察者：
+       `style="background-image:url('assets/fig/p942266.png')"` 是「解析即取」，
+       瀏覽器在 MutationObserver 跑到之前就發請求了 —— 產物裡唯一一條 console 報錯就是它
+       （全站只有 1 處，在 `942-251.js`，就地換沒有重複膨脹的代價）。
+       ⚠ **替換時引號必須沿用原文的**：那段文字住在頁面 JS 的**字串字面量**裡（HTML 是 `\"`
+       轉義存的），改用雙引號會插進一個未轉義的 `"` → 整個 `<script>` 語法錯誤。
+    ④ **`<video src>` 是唯一「同步就要地址」的路徑**：`applyBanner` 設完 src 立刻
+       `load()`+`play()`，等不到觀察者（`play()` 的 promise 先被拒 → 退回靜態層）。
+       構建時把 `pickVideoSrc()` 的兩個 return 改成先過 `window.CNEO_ASSET()`（映射器暴露的
+       同步解析），並斷言兩個分支各恰好 1 處。
+    ⑤ **CSS 內聯別忘了 `<style>` 包裹**（漏了會把 CSS 當純文本渲到頁面上）。
+    ⑥ **必須有 JS 語法自檢**。一個語法錯誤會讓整個 `<script>` **靜默失效**：外殼照樣渲染、
+       banner 照樣對，只是 `CNEO_PAGES` 全空、導航沒有、內容全空 —— 肉眼極難察覺。
+       `build_bundle.py` 現在對內聯的每一段 JS 跑 `node --check`（>8 MB 的生成池跳過）。
+       自檢要檢查「我們生成的 JS 文字」而不是「從產物回切 `<script>` 區塊」：
+       `index.html` 的註解裡出現過字面量 `<script src>`，用正則回切會切錯位置。
+
+    驗收三件套：`tools/bundle_check.py`（靜態體檢：骨架無 `src/href="assets/…"`、無外部
+    `http(s)`、無 `<link>`、無 U+FFFD、頁面 34 頁全預載）；`tools/_probe/bundle_check.mjs`
+    （逐路由 35 條：banner 正確 + 內容非空 + 非內聯圖片 0 + 零報錯）；
+    `tools/_probe/bundle_shot.mjs` 對**同一路由**分別截產物與站點圖再逐像素比
+    （本輪 4 條路由 MAE 0.001~0.096）。
+
+93. **`renderCompiled()` 的回調不保證是異步的 —— 任何「回調之後再清理」的順序都是錯的。**
+    `render()` 原本在 `renderCompiled(route)` **之後**才 `spy.secs=[]; spy.active=-1;`
+    （「先把舊索引作廢，回調裡重建」）。但 `loadPage()` 在 `window.CNEO_PAGES[tag]` 已存在時
+    **直接同步回調**（`app.js` 的 `if (window.CNEO_PAGES[tag]) return cb(...)`）——
+    於是同步路徑下順序顛倒：回調**先**建好索引並上色，**之後**那句作廢把它清掉，
+    `syncSpy()` 從此再也沒東西可同步。症狀是**側欄子項高亮消失**，而且因為 `paintSpy()`
+    沒跑，`keepNavVisible()` 也不會把選中項帶回視野（側欄滾動位置也跟著不對）。
+    **站點上「離開再回到同一頁」就會復現**（第二次訪問命中緩存 → 同步回調）；
+    **單文件打包版因為 34 頁全部預載，每次都命中**，就是這樣被發現的。
+    修法：把作廢移到 `renderCompiled()` **之前**。異步路徑時間線不變（回調本來就晚於作廢），
+    所以站點像素零變化（`qa_all` 复核）。**推廣**：凡「異步回調裡重建、調用點之後清理」
+    的寫法，都要先問一句「這個回調在同一次會話裡會不會變成同步的」。

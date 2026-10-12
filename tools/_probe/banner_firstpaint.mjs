@@ -46,6 +46,13 @@ class Cdp {
 // 注入得極早：連 documentElement 都可能還沒建好，所以每一步都要防護。
 const EARLY = `(function(){
   window.__s = []; window.__t0 = performance.now();
+  /* 打包產物把素材換成 data: URI，檔名已無意義；顯示成 data:<長度> 才看得出「換了沒有」。 */
+  function tag(v){
+    if(!v) return null;
+    v = String(v);
+    if (v.indexOf('data:') === 0) return 'data#' + v.length;
+    return v.split('/').pop();
+  }
   function snap(){
     try{
       var ti  = document.querySelector('.banner__title');
@@ -57,8 +64,8 @@ const EARLY = `(function(){
       window.__s.push({
         t: +(performance.now() - window.__t0).toFixed(1),
         title: ti.textContent,
-        icon: ic ? String(ic.src||'').split('/').pop() : null,
-        bg: bg ? String(bg.src||'').split('/').pop() : null,
+        icon: tag(ic && ic.src),
+        bg: tag(bg && bg.src),
         veil: veil ? (veil.style.cssText || '').length : 0,
         loading: !!(c && c.querySelector('.page-loading')),
         ready: document.readyState
@@ -148,9 +155,11 @@ const main = async () => {
   P("站點 " + siteUrl);
   const out = [];
   const bannerState2 = () => ev(
-    "JSON.stringify({title:document.querySelector('.banner__title').textContent," +
-    "bg:String(document.querySelector('#bannerBg').src||'').split('/').pop()," +
-    "ic:String(document.querySelector('.banner__icon').src||'').split('/').pop()})");
+    "(function(){function tag(v){if(!v)return null;v=String(v);" +
+    "return v.indexOf('data:')===0?('data#'+v.length):v.split('/').pop();}" +
+    "return JSON.stringify({title:document.querySelector('.banner__title').textContent," +
+    "bg:tag(document.querySelector('#bannerBg').src)," +
+    "ic:tag(document.querySelector('.banner__icon').src)});})()");
 
   // D 靜態首幀：關掉 JS 就沒有競態 —— 看到的就是 index.html 寫死的那一份 banner。
   const staticPair = async (hash, expect) => {
