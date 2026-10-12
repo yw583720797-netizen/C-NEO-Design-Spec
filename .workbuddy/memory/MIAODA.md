@@ -296,7 +296,13 @@ cd _miaoda/repo && git add -A && git commit -F <訊息檔> \
   && git push origin refs/heads/sprint/default:refs/heads/sprint/default
 cd - && lark-cli apps +release-create --app-id app_17fmyhepege --as user --format json
 lark-cli apps +release-get --app-id app_17fmyhepege --release-id <id> --as user --format json
+lark-cli apps +release-list --app-id app_17fmyhepege --as user --format json   # 確認本次是最新一條
 ```
+
+**`+release-list` 與 `+release-get` 的分工**：`list` 只給 `release_id / status / created_at /
+creator`，**沒有 `commit_id`**；要核對「這次發布對應哪個 commit」必須用 `get`。
+想確認「我有沒有同步成功、最新一條是不是我這次」用 `list`（一次就能看到全歷史，
+`has_more: false` 表示這就是全部）。`created_at` 是**毫秒**時戳。
 
 `+release-create` 先回 `status: "publishing"`，要再 `+release-get` 輪詢到 `finished`
 （本輪約 6~12 s）。**commit 訊息用 `-F <檔>`**：bash 裡 `-m $'...'` 之外的寫法容易把
