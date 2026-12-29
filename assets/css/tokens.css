@@ -1,0 +1,178 @@
+/* ==========================================================================
+   C-NEO Design — Design Tokens
+   来源：Figma 文件 QoYmyWTteqHcPVSeld0tXE / 7颜色系统 (1023:374)
+   数值均为从节点树直接提取的原始值，未做近似。
+   ========================================================================== */
+
+/* ---------- 自帶字體（保證離線環境下仍能 1:1 呈現） ---------- */
+/* 思源黑體 CN：僅打包站點實際用到的字符，三個字重共約 1MB（保留 hinting）。
+   必須自托管 —— Windows 把思源黑體註冊成 "Source Han Sans CN Regular/Medium/Bold"
+   三個獨立家族，直接寫 font-family:"Source Han Sans CN" 會匹配不到而靜默回退，
+   700 會退化成 Medium（粗體偏細）。
+   也必須保留 hinting：去掉 hinting 後小字號（13~14px）的 CJK 會被渲得偏粗。 */
+@font-face {
+  font-family: "C-NEO Sans";
+  src: url("../fonts/SourceHanSansCN-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "C-NEO Sans";
+  src: url("../fonts/SourceHanSansCN-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "C-NEO Sans";
+  src: url("../fonts/SourceHanSansCN-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "DingTalk JinBuTi";
+  /* 原本是未壓縮的 TTF（2.08 MB）直傳應用存儲 —— 首屏最大的一塊。
+     改用 tools/subset_display_fonts.py 按站點實際用字子集化後的 woff2（126 KB）。
+     子集保留了 `--notdef-outline`，缺字行為與原字體逐像素一致。 */
+  src: url("../fonts/DingTalkJinBuTi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Alimama ShuHeiTi";
+  /* 同上：1.33 MB TTF -> 79 KB woff2。源 TTF 留在 _backup/fonts-src/。 */
+  src: url("../fonts/AlimamaShuHeiTi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* 別名：稿中字體族名就叫「Source Han Sans CN」。若不顯式聲明，Windows 會去匹配
+   系統裡那個唯一的 “Source Han Sans CN Normal”(w350)，400/500/700 全被就近映射並
+   合成粗體，正文整體偏粗；換台沒裝思源的機器更會掉到微軟雅黑。這裡把它指到同一份子集。 */
+@font-face {
+  font-family: "Source Han Sans CN";
+  src: url("../fonts/SourceHanSansCN-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Source Han Sans CN";
+  src: url("../fonts/SourceHanSansCN-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Source Han Sans CN";
+  src: url("../fonts/SourceHanSansCN-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* 一律使用真字重，禁止瀏覽器合成假粗體（避免 500/700 被 faux bold 撐粗） */
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
+  /* ---------- 中性色 ---------- */
+  --c-ink-1: #202020;          /* 一級文本 / 標題 */
+  --c-ink-2: #646464;          /* 二級文本 / 導航項 */
+  --c-ink-3: #8D8D8D;          /* 三級文本 / 佔位符 */
+  --c-ink-4: #ABADAF;          /* 分類色-灰 */
+  --c-line: #E8E8E8;           /* 分割線 */
+  --c-bg: #F9F9FB;             /* 頁面底色 */
+  --c-white: #FFFFFF;
+  --c-field: #F0F0F3;          /* 輸入框底 */
+
+  /* ---------- 灰階（重点强调色展示順序 / Frame 22） ---------- */
+  --c-gray-1: #F0F0F3;
+  --c-gray-2: #E0E1E6;
+  --c-gray-3: #CDCED6;
+  --c-gray-4: #B9BBC6;
+  --c-gray-5: #8B8D98;
+  --c-gray-6: #80838D;
+
+  /* ---------- 主色 ---------- */
+  --c-teal: #22B4B3;           /* Primary Color / C-NEO 青11 */
+  --c-teal-deep: #1B8C8B;      /* 選中態文字 */
+  --c-teal-1: #E9F9F9;
+  --c-teal-2: #D4F4F4;         /* 選中態底 */
+  --c-teal-3: #BDEEEE;
+  --c-green: #17EE91;          /* C-NEO 綠10 */
+
+  /* ---------- 頂欄光暈 / 卡片裝飾色 ---------- */
+  --c-halo-cyan: #22C3F1;
+  --c-halo-blue: #516CF7;
+  --c-halo-grass: #4AC06F;
+  --c-halo-violet: #9251F7;
+
+  /* ---------- 字體 ---------- */
+  --ff: "C-NEO Sans", "Source Han Sans CN", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ff-display: "DingTalk JinBuTi", "C-NEO Sans", "Source Han Sans CN", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ff-top: "Alimama ShuHeiTi", "Alimama ShuHeiTi Bold", "C-NEO Sans", "Source Han Sans CN", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ff-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Courier New", monospace;
+
+  /* ---------- 字階（Figma 文字樣式，共 23 種，取實際使用項） ---------- */
+  --t-display: 400 48px/56px var(--ff-display);      /* 主標題 ls 1 */
+  --t-h1: 500 24px/31px var(--ff);                   /* 區塊標題 */
+  --t-h2: 500 20px/30px var(--ff);                   /* 小節標題 */
+  --t-lead: 500 16px/24px var(--ff);                 /* 引導語 */
+  --t-body: 400 16px/24px var(--ff);                 /* 正文 */
+  --t-intro: 400 19px/32px var(--ff);                /* banner 副標題 */
+  --t-cardname: 500 20px/20px var(--ff);             /* 色卡名稱 */
+  --t-hex: 400 16px/24px var(--ff);                  /* 大卡片色值 */
+  --t-small: 400 14px/22px var(--ff);                /* 小字 / 色階標註 */
+  /* 導航主項：稿中標註 500，但思源黑體 Medium 在 Chrome 14px 下比 Figma 渲得粗，
+     實測（與設計稿同解析度逐像素 MAE）改 400 更貼合稿面觀感，故取 400。 */
+  --t-nav: 400 14px/22px var(--ff);                  /* 導航主項（一級菜單） */
+  --t-navsub: 500 13px/20px var(--ff);               /* 導航子項 */
+  --t-tab: 700 18px/26px var(--ff);                  /* 頂欄選項卡 */
+  --t-brand: 700 18px/18px var(--ff);                /* logo 文字 ls 1 */
+  --t-cap: 700 10px/16px var(--ff);                  /* 管理員 */
+  --t-top: 700 12px/20px var(--ff-top);             /* TOP */
+
+  /* ---------- 圓角 ---------- */
+  --r-nav: 26px;
+  --r-hdr: 30px;
+  --r-item: 12px;
+  --r-card: 14px;
+  --r-search: 48px;
+
+  /* ---------- 陰影 / 材質 ---------- */
+  --sh-hdr: 0 10px 60px rgba(71, 97, 94, 0.15);
+  --sh-nav: 0 10px 60px rgba(71, 97, 94, 0.10);
+  --sh-card: 0 12px 32px rgba(32, 32, 32, 0.16);
+  --sh-top: 0 30px 30px -30px rgba(64, 74, 72, 0.10);
+  /* 側欄二級菜單選中/懸停的柔光（稿中 `Lights`：RADIAL #8BCCC1→#3BA397
+     + LAYER_BLUR 40 + op .48）。別把「blur 40」直譯成 0 0 40px —— Figma 那層
+     是**徑向漸層**，離膠囊越遠越淡；box-shadow 卻是膠囊邊緣就到 50% 不透明度，
+     照抄會得到一圈又大又實的光暈。這裡用「近處一層微光 + 極淡外暈」近似徑向感。
+     可用 tools/nav_glow_tune.py 出對照圖調它。 */
+  --nav-glow: 0 0 4px rgba(139, 204, 193, 0.38), 0 0 16px rgba(139, 204, 193, 0.16);
+
+  /* ---------- 版面基準（Figma 絕對座標換算） ---------- */
+  --page-w: 1920px;
+  --page-h: 6860px;
+  --hdr-w: 1400px;
+  --hdr-h: 64px;
+  --hdr-top: 20px;
+  --hdr-left: 260px;
+  --nav-w: 228px;
+  --nav-h: 956px;
+  --nav-left: 20px;
+  --nav-top: 104px;
+  --nav-pad: 16px;
+  --col-w: 1200px;
+  --col-left: 360px;
+  --gap-section: 60px;   /* 區塊之間的間隔 */
+  --gap-block: 20px;     /* 區塊內元素間隔 */
+  --gap-inner: 16px;     /* 卡片內間隔 */
+  --banner-h: 564px;
+  --veil-h: 100px;       /* 頂部遮罩高度（遮罩 2257:21211） */
+  --veil-blur: 32px;     /* 遮罩 BACKGROUND_BLUR 起始半徑（漸進到 0） */
+}

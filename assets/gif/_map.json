@@ -1,0 +1,24 @@
+{
+ "3cc589a94a58250afdcc0b5017b3e76e6e9d49be": {
+  "f": "3cc589a94a58250afdcc0b5017b3e76e6e9d49be.gif",
+  "w": 366,
+  "h": 386,
+  "mode": "FILL",
+  "frames": 7,
+  "bytes": 188814,
+  "pages": [
+   "1112-497"
+  ]
+ },
+ "9443abf98cf7ddd591802e84f3642cdf073da694": {
+  "f": "9443abf98cf7ddd591802e84f3642cdf073da694.gif",
+  "w": 366,
+  "h": 386,
+  "mode": "FILL",
+  "frames": 5,
+  "bytes": 99574,
+  "pages": [
+   "1112-497"
+  ]
+ }
+}
