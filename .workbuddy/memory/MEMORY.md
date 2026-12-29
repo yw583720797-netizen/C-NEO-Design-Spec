@@ -13,6 +13,9 @@
 - **有 git**：只收「人手寫的＋改不動的小檔」→ `.gitignore` 排除
   `.figma/{raw,refs,shots,crops,diff}`、`site/assets/fig/`、`_qa/`、`_miaoda/{repo,src,upload}`。
 - 線上版：妙搭 `app_17fmyhepege`（見 `MIAODA.md`）。
+- GitHub 公開倉：`yw583720797-netizen/C-NEO-Design-Spec`（2026-12-29 首推；只收 git 追蹤的那部分，
+  `site/assets/fig/` 與 `dist/` 未入庫）。推送歷史重寫過：`2026-09-20.md` 裡曾明文寫著 Figma token，
+  已於全歷史抹成 `<REDACTED: see .figma/token.txt>` —— **不要再把憑據原文寫進 memory**。
 
 ## 最高頻的坑（其餘看 CONVENTIONS.md）
 1. **沙箱刪檔**：`rm`/`os.remove`/`shutil.rmtree` 會被守衛殺進程；改用 `cmd //c "rd /s /q"`。
