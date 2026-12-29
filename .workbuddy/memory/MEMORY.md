@@ -16,6 +16,9 @@
 - GitHub 公開倉：`yw583720797-netizen/C-NEO-Design-Spec`（2026-12-29 首推；只收 git 追蹤的那部分，
   `site/assets/fig/` 與 `dist/` 未入庫）。推送歷史重寫過：`2026-09-20.md` 裡曾明文寫著 Figma token，
   已於全歷史抹成 `<REDACTED: see .figma/token.txt>` —— **不要再把憑據原文寫進 memory**。
+- GitHub Pages 在線站：`https://yw583720797-netizen.github.io/C-NEO-Design-Spec/`。
+  源是 `gh-pages` 分支（`site/` 全量快照含 145 MB 素材 + `.nojekyll`，已摘掉 `img-map.js` ——
+  它在非 localhost 會把素材改寫成妙搭遠端地址）。改完 `site/` 後跑 `python tools/ghpages_publish.py` 重建。
 
 ## 最高頻的坑（其餘看 CONVENTIONS.md）
 1. **沙箱刪檔**：`rm`/`os.remove`/`shutil.rmtree` 會被守衛殺進程；改用 `cmd //c "rd /s /q"`。

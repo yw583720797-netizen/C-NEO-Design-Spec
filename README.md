@@ -3,6 +3,11 @@
 把 Figma 文件「C-NEO Design」按 1:1 还原成原生 HTML / CSS / JS 的多页静态站：
 34 个画板 + 1 个 `#/account` 账号页，hash 路由 `#/<画板 tag>`，无框架、无运行时依赖。
 
+**在线站（GitHub Pages）**：<https://yw583720797-netizen.github.io/C-NEO-Design-Spec/>
+
+> Pages 站由 `gh-pages` 分支提供（`site/` 的完整快照，含 `assets/fig/` 素材，已摘掉 `img-map.js`）；
+> `main` 是源码分支。改完 `site/` 后重建：`python tools/ghpages_publish.py`
+
 ## 目录
 
 | 目录 | 内容 |
